@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13T19:09:36.803Z",
+  "projects": [
+    {
+      "path": "",
+      "collection": "codebase_f1bf498c00ab",
+      "state": "NOT-INDEXED",
+      "error": "Qdrant is not available. Run codebase_index first to set up infrastructure."
+    }
+  ]
+}

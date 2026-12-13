@@ -6,6 +6,8 @@
 <title>Phone Agent | Noesis Project</title>
 <meta name="description" content="Phone Agent, a side project built on Noesis's methods and memory research: a private personal-assistant system with an encrypted tool server on a phone and a home daemon as its system of record.">
 <link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -50,12 +52,13 @@
 
     <h2>Architecture</h2>
     <figure>
-<pre><code>desktop AI clients ── HTTPS, pinned certificate + bearer token ──▶ phone: MCP server
-                                                                       │
-phone (paired UI) ── mutual TLS, both sides pinned, after QR pairing ──▶ home daemon
-                                                                       │
-                                     store · runtime knowledge graph · connectors ·
-                                     AI sessions · background agent · recall</code></pre>
+<pre class="mermaid">
+flowchart TB
+  D[Desktop AI clients] -- "HTTPS · pinned certificate + bearer token" --&gt; P["Phone: MCP server"]
+  U["Phone (paired UI)"] -- "mutual TLS · both sides pinned · after QR pairing" --&gt; HD[Home daemon]
+  P -- forwards --&gt; HD
+  HD --- X["Store · runtime knowledge graph · connectors&lt;br/&gt;AI sessions · background agent · recall"]
+</pre>
       <figcaption><b>Figure 1.</b> The two doors: the phone's MCP server as built, and the daemon it now forwards to.</figcaption>
     </figure>
     <ul>

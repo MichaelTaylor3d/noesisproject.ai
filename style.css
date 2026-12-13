@@ -204,3 +204,9 @@ sup.ref a { text-decoration: none; }
   pre, code { background: none; }
   .entry-type, .kicker, .tag { color: #000; }
 }
+
+/* Mermaid diagrams */
+pre.mermaid{background:none;border:0;padding:0;margin:0 auto;text-align:center;overflow-x:auto;font-family:inherit;white-space:pre}
+pre.mermaid svg{max-width:100%;height:auto}
+pre.mermaid:not([data-processed]){font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8em;text-align:left;color:#555}
+@media print{pre.mermaid svg{max-width:100% !important}}

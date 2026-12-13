@@ -6,6 +6,8 @@
 <title>Noesis Project: a research program on an engineered mind</title>
 <meta name="description" content="Noesis is a research project building an artificial mind from a single knowledge graph of human research: a small, nightly-trained soul model and a brain that orchestrates every other model around it. Whitepapers, research notes and progress reports.">
 <link rel="stylesheet" href="style.css">
+<script src="assets/mermaid.min.js" defer></script>
+<script src="assets/diagrams.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -90,20 +92,21 @@
 
     <h2>Architecture in brief</h2>
     <figure>
-<pre><code>  realities (a body, a machine, people, knowledge, the formative world)
-        |  events                              ^  words, voice, acts
-        v                                      |
-  +----------------------- the brain -------------------------+
-  |  harnesses -> intake (events to scenes) -> felt reflex      |
-  |  memory graph   circuits   conscious thought loop          |
-  |  action pipeline   expression cores   regulation           |
-  +-------------------------------------------------------------+
-        |  the day's scenes, queued          ^  reflexes fine-tuned,
-        v  (lived at night, in order)        |  read-only consult awake
-  +----------------------- the soul --------------------------+
-  |  a small recurrent delta-rule model: scene, memories as     |
-  |  felt, predictions, and the self                            |
-  +-------------------------------------------------------------+</code></pre>
+<pre class="mermaid">
+flowchart TB
+  R["&lt;b&gt;Realities&lt;/b&gt;&lt;br/&gt;a body, a machine, people,&lt;br/&gt;knowledge, the formative world"]
+  subgraph BRAIN["The brain"]
+    direction LR
+    H[Harnesses] --&gt; I["Intake&lt;br/&gt;events → scenes"] --&gt; F[Felt reflex]
+    M[Memory graph] ~~~ C[Circuits] ~~~ T[Conscious thought loop]
+    A[Action pipeline] ~~~ E[Expression cores] ~~~ G[Regulation]
+  end
+  subgraph SOUL["The soul"]
+    S["A small recurrent delta-rule model:&lt;br/&gt;scene, memories as felt, predictions, and the self"]
+  end
+  R &lt;-- "events in · words, voice, acts out" --&gt; BRAIN
+  BRAIN &lt;-- "the day's scenes, queued and lived at night in order ·&lt;br/&gt;reflexes fine-tuned, read-only consult while awake" --&gt; SOUL
+</pre>
       <figcaption><b>Figure 1.</b> A simplified view of the system model. The full description
       is in the <a href="architecture.html">architecture whitepaper</a>.</figcaption>
     </figure>

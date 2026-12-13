@@ -6,6 +6,8 @@
 <title>Architecture | Noesis Project</title>
 <meta name="description" content="The Noesis system design: a nightly-trained soul core, a brain of cores and circuits that orchestrates every other model, harnesses to the world, governance outside the weights, and an examiner outside the mind.">
 <link rel="stylesheet" href="style.css">
+<script src="assets/mermaid.min.js" defer></script>
+<script src="assets/diagrams.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -46,22 +48,20 @@
     fine-tunes the brain's reflexes. The brain trains the soul; the soul steers the brain.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
 
     <figure>
-<pre><code>realities ──events──▶ harnesses ──▶ intake: events → scenes, novelty gate
-                                        │
-                     ┌──────────────────┼──────────────────┐
-                     ▼                  ▼                  ▼
-               felt reflex ───▶ conscious thought ───▶ action pipeline
-            (every 100 ms tick)  (gate, workspace,     (affordances, arbitration,
-                     │            inner speech)         act gate, routing)
-                     │                                       │
-       each closed scene, with how it felt                   ▼
-                     ▼                              expression cores ──▶ harnesses
-               the day queue
-                     │  at night: lived in order
-                     ▼
-                 the soul  ──── fine-tunes every reflex ────▶ felt reflex
-                     ▲
-     awake: at most one read-only consult per thought</code></pre>
+<pre class="mermaid">
+flowchart TD
+  R[Realities] -- events --&gt; H[Harnesses]
+  H --&gt; I["Intake&lt;br/&gt;events → scenes · novelty gate"]
+  I --&gt; F["Felt reflex&lt;br/&gt;&lt;i&gt;every 100 ms tick&lt;/i&gt;"]
+  F --&gt; T["Conscious thought&lt;br/&gt;&lt;i&gt;gate · workspace · inner speech&lt;/i&gt;"]
+  T --&gt; A["Action pipeline&lt;br/&gt;&lt;i&gt;affordances · arbitration · act gate · routing&lt;/i&gt;"]
+  A --&gt; E[Expression cores]
+  E --&gt; H2[Harnesses]
+  F -- "each closed scene,&lt;br/&gt;with how it felt" --&gt; Q[The day queue]
+  Q -- "at night: lived in order" --&gt; S((The soul))
+  S -- "fine-tunes every reflex" --&gt; F
+  T -. "awake: at most one read-only&lt;br/&gt;consult per thought" .-&gt; S
+</pre>
       <figcaption><b>Figure 1.</b> The main loops. Governance, the keeper, regulation and the examiner sit
       around this picture and are described below.</figcaption>
     </figure>
