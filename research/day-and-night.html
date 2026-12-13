@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The day and the night: the living cycle | Noesis Project</title>
+<meta name="description" content="How Noesis turns moments into scenes, scenes into a queued day, and a day into a trained, gated and sealed soul: the data flow of the living cycle, the runtime recall graph, the keeper and continuity, and the state of the dress rehearsal.">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: System Design</div>
+      <h1>The day and the night: the living cycle</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · state of the repository on 1 December 2026</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Noesis splits the life of its mind into a day, in which nothing that learns is
+        written, and a night, in which a copy of the soul is trained on the day just lived and is
+        accepted only if it passes a series of gates. This report follows the data through that
+        cycle: from a 100 ms tick to a closed scene, a signed day queue, a replay in order, a
+        guarded training run on a shadow copy, an identity gate, a seal by the keeper, and a swap at
+        waking. It also describes the runtime recall graph, which keeps what happened while the soul
+        keeps how it felt, and the keeper, which makes the cycle survive crashes and restarts. The
+        cycle has been run end to end in a three-day acceptance test; its first full dress
+        rehearsal stopped at the night, and the fix is specified but not yet built.</p>
+      </div>
+    </header>
+
+    <h2>The rule that shapes the cycle</h2>
+    <p>On 24 November 2026 the design fixed one rule: the soul never trains while awake. A model
+    that changes its weights while it is being used to act is hard to make safe, reproducible or
+    recoverable; training only a copy, offline, behind gates, makes every change inspectable and
+    reversible before it takes effect, and it matches the spike's finding that replay consolidates
+    a day. The decision is recorded as V224, and invariant I-13 adds that no dreamed content enters
+    any training window.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+
+    <h2>The data flow</h2>
+    <figure>
+<pre class="mermaid">
+sequenceDiagram
+  participant H as Harnesses
+  participant B as Brain (tick, reflex, thought)
+  participant S as Intake (scene, gate)
+  participant K as Keeper (day queue, seals)
+  participant N as Night (shadow copy)
+  participant G as Gates
+  Note over B: awake: one reflex pass per 100 ms tick
+  H-&gt;&gt;B: events
+  B-&gt;&gt;S: deltas, felt state, thoughts, acts
+  S-&gt;&gt;S: close scene at a boundary, manifest, score
+  S-&gt;&gt;K: lived scene record, signed, appended at once
+  Note over B,K: sleep pressure crosses its threshold
+  B-&gt;&gt;K: sleep onset: close the day and queue it whole
+  K-&gt;&gt;N: the day's scenes, in order
+  N-&gt;&gt;N: replay passes on the shadow copy<br/>anchor + collapse guard + stopping check
+  N-&gt;&gt;G: candidate soul
+  G-&gt;&gt;G: shape refusal, identity battery
+  alt accepted
+    G-&gt;&gt;N: distil the reflex core from the new soul
+    N-&gt;&gt;K: seal the new pair, reopen it, mark the day trained
+    K-&gt;&gt;B: swap the pair at a tick boundary, wake
+  else refused
+    G-&gt;&gt;B: keep the old pair, wake as before
+  end
+</pre>
+      <figcaption><b>Figure 1.</b> The living cycle from the awake tick to waking. Built on the
+      spike core and exercised in tests and in a three-day acceptance run; dream windows and the
+      morning canary are specified but not built.</figcaption>
+    </figure>
+
+    <h2>The day</h2>
+    <p><strong>The tick.</strong> Awake, the felt state of each 100 ms tick is computed by the
+    reflex (see <a href="models.html">the models</a>); a conscious thought, when one is called,
+    runs beside the tick with a 12-second deadline, and a thought that does not arrive is recorded
+    as such. The soul's slow weights are not touched.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p><strong>The scene.</strong> Intake closes a scene at an event boundary. Each closed scene
+    becomes one typed <em>lived scene record</em>: its percepts, every conscious thought (the
+    prompt, the address of the workspace snapshot, the words), the per-tick trace of the felt
+    state, attention and acts. The soul's part of the record holds numbers only; text and media
+    stay on the brain's side. A record is written through the keeper and signed; a scene from an
+    untrusted source is recorded but quarantined from training. Each record is budgeted at 256 KB
+    compressed. That budget was not enforced at write time, which mattered in the dress
+    rehearsal (below).</p>
+    <p><strong>The day queue.</strong> A day is the ordered list of its scenes. Each scene is
+    appended and signed as soon as it closes, so a crash loses nothing; at sleep onset the day is
+    closed and queued whole. Days wait in order, and a day is marked trained only when the pair it
+    trained has been committed.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+
+    <h2>The night</h2>
+    <p><strong>Onset.</strong> Sleep follows the two-process model of sleep regulation (Daan,
+    Beersma and Borbély, 1984). Sleep pressure rises from waking with the standard time constant of
+    18.2 hours; sleep begins when it reaches 0.55 inside a night window, or 0.65 anywhere, or by
+    the operator's schedule. The thresholds and the window are proposals. A night lasts eight hours,
+    of which a 390-minute window is for training.</p>
+    <p><strong>Order.</strong> The night runs in fixed parts:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Part</th><th>Share</th><th>What happens</th><th>Status</th></tr>
+        <tr><td>N0 onset</td><td>minutes</td><td>day closed and queued; regulation sets the night's allocation; snapshot</td><td>built</td></tr>
+        <tr><td>N1 slow-wave replay</td><td>about 78%, five cycles</td><td>the day replayed forward and in order, time-compressed; extras never reorder it; training on the shadow copy under the stopping check</td><td>built on the spike core</td></tr>
+        <tr><td>N2 dream windows</td><td>about 22%, rising toward morning</td><td>replay of high-affect scenes at lowered arousal; perturbed replay; one dream on a fork, recorded and never trained</td><td>specified</td></tr>
+        <tr><td>N3 rest</td><td>minutes</td><td>fast weights decay toward rest</td><td>partial</td></tr>
+        <tr><td>N4 gates</td><td>last 45 minutes</td><td>identity battery on the shadow; anchoring battery, held-out canary and drift report</td><td>identity gate built; the rest specified</td></tr>
+        <tr><td>N4r/N4f reflex night</td><td>after N4</td><td>distil the new soul into the reflex core; fidelity per family</td><td>felt family built</td></tr>
+        <tr><td>N5 waking</td><td>one tick</td><td>swap soul and reflex as one pair at a tick boundary, or drop the candidate</td><td>built</td></tr>
+      </table>
+    </div>
+    <p><strong>Training.</strong> Each day pass trains every slow weight of the shadow copy with
+    AdamW at a learning rate of 10<sup>−3</sup>, one scene per step, for at most four passes. Three
+    terms keep the night honest. An <em>anchor</em> penalises movement away from yesterday's
+    weights in proportion to each weight's importance (a diagonal-Fisher penalty after Kirkpatrick
+    et al., 2017), four times more strongly on the self bank and the identity vectors; it holds a
+    night to yesterday, never to the seed. A <em>collapse guard</em> adds the shape term on a
+    fixed-stride batch of the replay's targets, so a one-stream night cannot shrink its own targets
+    to a constant. A <em>stopping check</em> after each pass reads learning inside the state on
+    held-out scenes (every tenth scene) and keeps only the last good pass. The composer limits how
+    much of a batch may be the system's own generated content and caps runs of strongly negative
+    scenes, deferring rather than dropping or softening them.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <figure>
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --&gt; Queued
+  Queued --&gt; Replaying: sleep onset
+  Replaying --&gt; Replaying: pass kept (stopping check rises)
+  Replaying --&gt; Judged: check falls, or 4 passes
+  Judged --&gt; Refused: variance below half, or rank below 0.8 of pre-night
+  Judged --&gt; IdentityGate: shape kept
+  IdentityGate --&gt; Refused: a probe moves past the bound
+  IdentityGate --&gt; ReflexNight: within bound
+  ReflexNight --&gt; Sealed: pair sealed and reopened
+  Sealed --&gt; [*]: swap at waking, day marked trained
+  Refused --&gt; [*]: old pair kept, day handled by the accounting rule
+</pre>
+      <figcaption><b>Figure 2.</b> The fate of one night's candidate. A refused night keeps no core:
+      no swap, no reflex night, and the carried state stays as it was.</figcaption>
+    </figure>
+    <p><strong>The identity gate.</strong> Six fixed probe situations, each run on its own fork from
+    an empty state, are read as cosines between final residual streams and between self-head
+    matrices. A candidate whose readout moves any probe past the bound is refused. The bound starts
+    at 0.3, a value chosen between the 0.05 to 0.15 measured on one untrained core and the 0.38 to
+    0.70 on another; after three accepted nights it becomes three times the median move of the last
+    seven accepted nights, held between 0.02 and 0.3. A refused night is not recorded, so a refusal
+    never widens the bound.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <p><strong>The seal.</strong> After an accepted night the keeper seals the new pair beside the
+    old seal, reopens it through the same load path a restart uses, and only then lets it take its
+    place. Writes go to a new name, are synced, and are then renamed, so that no commit trusts the
+    storage medium. A refused night leaves the old seal untouched. A morning canary, which would
+    hold yesterday's core for an hour and swap it back on a breach of the baseline, is specified but
+    not built.</p>
+
+    <h2>Continuity: the keeper and restarts</h2>
+    <p>The keeper owns snapshots, restore, a write-ahead journal and the continuity store. Living
+    state is kept at sleep onset, at waking and at a stop. Every waking from kept state, including a
+    restart after a crash, goes through one function, so a restart resets nothing that a night's
+    waking would keep, and the elapsed downtime is registered as such. The keeper restores only the
+    soul's own lineage (invariant I-13), checks every weight file against a signed manifest at load,
+    and is the only writer of the soul's folder. A kept history is never silently reset.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+
+    <h2>The runtime recall graph</h2>
+    <p>Distinct from the design graph described in <a href="knowledge-graph.html">the cognitive
+    knowledge graph</a> is the system's own long-term memory: a brain-side store of addressed,
+    signed, versioned notes. It is separate from the soul by design. Memory holds what happened; the
+    soul holds how it felt, so a memory's content can fade while its feeling remains in the
+    weights. Memory reaches the soul only as recall events that pass through intake like any other
+    event.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+    <figure>
+<pre class="mermaid">
+classDiagram
+  class MemoryStore {
+    &lt;&lt;trait&gt;&gt;
+    encode(record) Address
+    revise(address, record)
+    version_at(address, t)
+    fetch(address)
+    recall(cue, effort, now) Events
+  }
+  class Record {
+    kind RecordKind
+    content MeaningCode
+    time
+    importance 0..1
+    learned sources, reality, taint
+    dreamed bool
+  }
+  class RecordKind {
+    &lt;&lt;enumeration&gt;&gt;
+    Scene
+    Fact
+    Person
+    Commitment
+    Lesson
+    Behaviour
+    Machine
+    SelfNote
+  }
+  class InMemoryGraph {
+    notes: Address to versions
+    aliases: mention to Address
+    timeline
+    uses: activation history
+    inhibitions
+    labile windows
+    updates edges
+  }
+  MemoryStore &lt;|.. InMemoryGraph
+  InMemoryGraph "1" o-- "*" Record : versions
+  Record --&gt; RecordKind
+</pre>
+      <figcaption><b>Figure 3.</b> The recall graph as built: a trait, an in-memory implementation and
+      eight kinds of record. The designed storage tiers (files, SQLite indexes, in-memory structures,
+      append-only ledgers) and eighteen rebuildable index stores are specified; only the in-memory
+      store exists.</figcaption>
+    </figure>
+    <p><strong>Addressing.</strong> Every note has a stable 64-bit address, and a fetch by address is
+    a lookup, not a search. Mentions of people and things resolve to addresses through aliases, and
+    resolution never creates a note. A change to a fact is a new version with its own valid time, so
+    the graph can answer what was believed true at any earlier moment.</p>
+    <p><strong>Edges.</strong> A general typed-edge vocabulary is designed but not built. As built,
+    notes are related implicitly by shared meaning symbols, which spreading activation follows; by
+    the life timeline (scenes and the gaps of sleep and downtime, with landmarks such as "just now"
+    and "before I slept"); and by one explicit edge kind, <code>updates</code>, which links a note
+    opened for reconsolidation to the scenes lived while it was open.</p>
+    <p><strong>Recall is an event.</strong> Recall is an activation competition (described with its
+    equation in <a href="models.html">the models</a>), bounded by effort, and every result is an
+    event with provenance <em>recall</em>. Remembering changes the store: the recalled note is
+    strengthened, rivals that lost are briefly suppressed, and a surprising recall opens a labile
+    window. The archival record is never rewritten by recall (invariant I-8); reconstruction and
+    judgments about sources may still err, as human memory does. A battery of twenty probes against
+    human findings (forgetting curves, serial position, spacing, testing effects, false memory) is
+    specified and not yet run.</p>
+
+    <h2>Where the cycle stands</h2>
+    <p>The project defined "living" as six clauses holding at once in one running process: a real
+    sealed core, thought beside the tick, feeling by reflex reaching the workspace, sleep with
+    offline training and a gated swap, continuity across days and restarts, and every hard rule
+    live. The first run is to be a <em>rehearsal</em> on an untrained seed core in a folder of its
+    own, never the intended persona's.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+    <ul>
+      <li><strong>28 November.</strong> A three-day acceptance test on the real (tiny) core passed in
+      both of two runs; the third night was refused by the identity gate both times, which is the gate
+      doing its job.</li>
+      <li><strong>29 November.</strong> The first dress rehearsal was stopped for a linear memory
+      leak: the awake passes ran through automatic differentiation. Fixed, and a memory cap added to
+      the container.</li>
+      <li><strong>30 November to 1 December.</strong> The rerun's awake half passed; the night
+      trained nothing. One long, quiet scene of about 55,000 ticks had never closed and inflated past
+      the keeper's 64 MiB read bound, and 162 scenes broke the 256 KB budget that nothing enforced at
+      write time. The verdict was no-go.</li>
+    </ul>
+    <p>The fix was written into the specifications first: a scene also closes at a size bound; the
+    budget is enforced when a record is kept; one unreadable scene costs only itself, not the whole
+    day; and the night counts failed days and skipped scenes so that a silent failure cannot recur.
+    These units are planned. The first living day is held until a rerun passes. The journal's
+    <a href="../blog/2026-12-01-road-to-a-first-living-day.html">progress report</a> tells the same
+    story in narrative form.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, decision V224; invariant <code>inv.I-13</code>; <code>knowledge/specs/spec.reflex-feeling.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.living-day.md</code> (partial, 14 of 15 rows); <code>crates/noesis-soul/src/lib.rs</code> (<code>TICK_MS</code>). <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, <code>knowledge/specs/spec.lived-scene-record.md</code> (built, LS-R1 to LS-R11); <code>spec.experience-pipeline.md</code>; <code>crates/noesis-keeper/src/days.rs</code> (<code>DayQueue</code>). <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, <code>knowledge/specs/spec.night-run.md</code>, <code>spec.night-onset-and-order.md</code>, <code>spec.night-collapse-guard.md</code>, <code>spec.night-held-out-scenes.md</code>; <code>crates/noesis-core-adapter/src/spike.rs</code> (<code>SpikeSoul::night_once</code>); <code>crates/noesis-core-spike/src/protect.rs</code>; <code>crates/noesis-experience/src/{composition,replay,night}.rs</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, <code>crates/noesis-core-spike/src/core/identity.rs</code>; <code>crates/noesis-types/src/identity.rs</code>; <code>crates/noesis-mind/src/{waking,sleeping}.rs</code>; <code>knowledge/specs/spec.soul-model-architecture.md</code> ARCH-R10. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.keeper.md</code> (KP-R1, KP-R6, KP-R9), <code>spec.living-restart.md</code> (built); <code>crates/noesis-mind/src/{container,sealed}.rs</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Noesis repository, <code>knowledge/specs/spec.memory.md</code> (partial, 18 of 32 rows); <code>spec.technology-inventory.md</code> (T01 to T03); <code>crates/noesis-memory/src/{lib,timeline,prospective}.rs</code>; invariant <code>inv.I-8</code>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-8">Noesis repository, <code>knowledge/hubs/hub.critical-path-living.md</code>; decision V241, V260; <code>TODO.md</code> as of 1 December 2026. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="knowledge-graph.html">Previous: The cognitive knowledge graph</a>
+      <a href="cores-and-orchestration.html">Next: Cores, slots and orchestration</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

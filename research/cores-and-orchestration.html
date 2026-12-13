@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cores, slots and orchestration | Noesis Project</title>
+<meta name="description" content="How the Noesis brain orchestrates swappable model cores: expression layers, slots and route classes, the licence gate and the local-first capability planner, the connectome's routing rules, the ten generic mechanisms, harnesses over mutual TLS, and the container.">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: System Design</div>
+      <h1>Cores, slots and orchestration</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · state of the repository on 1 December 2026</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Every competence in Noesis other than the soul (language, voice, thought, hearing,
+        seeing, reading people) is a separate model, a <em>core</em>, sitting in a <em>slot</em>
+        behind a stable <em>expression layer</em>. Cores never call one another; the brain routes
+        every passage between them along a declared wiring, the connectome. Any core can be
+        replaced by another existing model, local or hosted, chosen per call by a capability planner
+        under a licence gate, except one: the soul's slot has no swap path at all. This report
+        describes the layers, the slots and their route classes, the placement rules, the routing
+        invariants, the ten generic mechanisms the brain is built from, and the harnesses and
+        container through which it touches the world.</p>
+      </div>
+    </header>
+
+    <h2>Cores and expression layers</h2>
+    <p>A core is a separate model for one competence. The design names four kinds: the
+    <strong>soul core</strong> (observing, feeling, wanting); <strong>expression cores</strong>
+    (language, voice, motor, face, image, mathematics, tools); <strong>intake cores</strong>
+    (hearing, seeing, reading); and <strong>cognitive cores</strong> (thinking, imagination,
+    reading people, compaction, recall planning). A fifth model, the reflex core, sits in no slot:
+    it is distilled from the soul each night and is swapped only together with it. Only the soul
+    core learns from experience.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>An expression layer is the only way into or out of a core. Its inner face speaks the core's
+    own codes; its outer face speaks meaning in the system's own frame, as typed records (intents,
+    thoughts, speech, meaning, paths). The checks that make a core's output acceptable sit at the
+    layer, not in the core: an ownership round trip (the output's gist must match the intent behind
+    it, or it is registered as "not what I meant"), the injection guard, the licence and privacy
+    gates, and provenance. The specification's eight rows, all proved, are:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Row</th><th>Rule</th></tr>
+        <tr><td>CA-R1</td><td>Every core sits behind an expression layer.</td></tr>
+        <tr><td>CA-R2</td><td>Cores never call each other; the brain routes.</td></tr>
+        <tr><td>CA-R3</td><td>Only typed meaning crosses a layer.</td></tr>
+        <tr><td>CA-R4</td><td>Every speaking layer performs the ownership round trip.</td></tr>
+        <tr><td>CA-R5</td><td>A slot keeps its layer across a swap of the model in it.</td></tr>
+        <tr><td>CA-R6</td><td>The soul's slot has no swap path; it changes only by grounded experience, and restore loads only its own lineage.</td></tr>
+        <tr><td>CA-R7</td><td>No core's outputs are training targets for the soul.</td></tr>
+        <tr><td>CA-R8</td><td>The soul core is never trained to produce language: no tokenizer, vocabulary or next-token objective.</td></tr>
+      </table>
+    </div>
+
+    <h2>Slots and route classes</h2>
+    <p>A slot is a place in the fabric with a fixed layer, identified by a route class. A slot is
+    filled by a discrete swap between existing models, local or hosted, with rollback. The route
+    classes in code are: rules only (no model), fast, appraise, social, imagine, think, speak,
+    voice, motor, image, self-change, tool, world, judge, sense (local only, in the sensing
+    sidecar), and route (the optional routing model). Several were unrouted on 1 December because no
+    model met the licence gate for them: voice, motor, image, sense, tool and route. Shared
+    production, staged takeover of a slot, and a language core trained by the system itself are
+    deferred.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <figure>
+<pre class="mermaid">
+flowchart TB
+  subgraph FABRIC["The brain's fabric"]
+    direction TB
+    RT["router&lt;br/&gt;(data rules; optional routing model)"]
+    subgraph SL["slots, each behind its expression layer"]
+      direction LR
+      T["think"] ~~~ SP["speak"] ~~~ AP["appraise"] ~~~ J["judge"] ~~~ HE["hearing / reading"]
+    end
+    WS["workspace"]
+    MEM["recall graph"]
+    GOV["governance&lt;br/&gt;stop · gates · act tier"]
+  end
+  SOUL["soul core&lt;br/&gt;(no swap path)"]
+  RT &lt;--&gt; SL
+  RT &lt;--&gt; WS
+  RT &lt;--&gt; MEM
+  GOV -. "control edge to every node" .-&gt; RT
+  RT -- "deltas, scenes" --&gt; SOUL
+  SOUL -- "intents, pulls, need to think, readouts" --&gt; RT
+</pre>
+      <figcaption><b>Figure 1.</b> The fabric in outline. All passage goes through the router; the
+      soul is reached only by deltas and scenes (and, at night, by training from the experience
+      pipeline), and speaks only in intents, pulls, a need to think and readouts.</figcaption>
+    </figure>
+
+    <h2>Placement: open models, local first</h2>
+    <p>The runtime uses only models served through Ollama; any other provider is refused at load.
+    A <strong>licence gate</strong> admits a model only with a recorded licence, from a verified
+    source and date, inside an allowlist; live metadata stating a different licence is refused.
+    The model map names, among others, GLM, DeepSeek, gpt-oss and Gemma families under MIT or
+    Apache-2.0 licences, with ladders per class (for thinking, three models in order). Local
+    sentence embedders, checked by SHA-256, read text into vectors for intake. The commercial coding
+    agents used to develop the project are never part of the runtime, and nothing development tooling
+    produces is ever training input.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p>A <strong>capability planner</strong> places each call. It is local first; host strain moves a
+    call to a hosted model at once; the way back requires a margin and a calm dwell, so placement
+    does not oscillate; the GPU reservation of the soul is never given to a local model; and every
+    switch is logged. A spend governor rations hosted calls by budget. The planner's state machine,
+    as specified:</p>
+    <figure>
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --&gt; Local
+  Local --&gt; Hosted: host strain, or no local server
+  Hosted --&gt; Dwell: strain falls below the margin
+  Dwell --&gt; Local: calm for the dwell time
+  Dwell --&gt; Hosted: strain returns
+  Hosted --&gt; Fallback: hosted model unavailable
+  Fallback --&gt; Degraded: second model also unavailable
+  Degraded --&gt; Local: capability restored
+  note right of Degraded
+    the class loses its capability;
+    no canned output is substituted
+  end note
+</pre>
+      <figcaption><b>Figure 2.</b> Placement of one route class, after the model-routing
+      specification (MR-R9, MR-R13, MR-R16). Loss of the hosted service removes a capability rather
+      than substituting a scripted response.</figcaption>
+    </figure>
+    <p>Tiers decide what may leave the machine. Always local: the soul's runtime and training, scene
+    construction and the novelty gate (no scene embedding leaves), the recall graph and the keeper,
+    governance and its keys, and any raw camera or microphone signal. Hosted, after governance: the
+    rendered workspace of a single thought turn, a change summary for self-change, and the wording of
+    speech. The largest regular disclosure of inner state is that rendered workspace, and it is
+    governed by redaction rules.</p>
+
+    <h2>Routing: the connectome as a contract</h2>
+    <p>The connectome is the brain's wiring, declared as data: 82 nodes and 235 typed, directed
+    edges, each with a kind, a route rule, a latency budget, a priority, gates and a plasticity
+    bound. "An edge that is not declared does not exist." The loader refuses any wiring that breaks
+    its invariants:</p>
+    <ol>
+      <li>No edge joins two cores directly; all passage goes through the router (CN-R1).</li>
+      <li>The soul receives only <code>delta</code> and <code>scene</code>, and <code>training</code>
+      only from the experience pipeline (CN-R2); it emits only <code>intent</code>,
+      <code>pull</code>, <code>need-to-think</code> and <code>readout</code> (CN-R3).</li>
+      <li>Gates sit on edges and cannot be removed, and the stop reaches every node (CN-R4).</li>
+      <li>Protected edges never weaken (CN-R5); every node is placed in a region or network from the
+      circuit catalogue (CN-R6).</li>
+      <li>Every routing decision is logged (CN-R7). A routing model may choose only among allowed
+      paths, routing works with no model at all, and the model returns a means without changing the
+      intent or its addressee (CN-R8 to CN-R10).</li>
+    </ol>
+    <p>The network modules after which the wiring is organised are the human large-scale networks
+    (default mode, salience, executive control, dorsal and ventral attention, language, somatomotor,
+    sensory, limbic), with the workspace in the role of the rich-club hub and the router as a
+    thalamus-like relay. Edge weights adapt by use at night, as described in
+    <a href="models.html">the models</a>.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+
+    <h2>Ten generic mechanisms</h2>
+    <p>The brain is specified as ten generic mechanisms, and every component is an instance of one:
+    a <em>harness</em> (every source or sink emits events and accepts intents); a <em>scene</em>
+    (every input to the soul is a scene built by one module); a <em>soul step</em>; an
+    <em>intent</em> (only an intent of the soul acts); an <em>expression</em>; an
+    <em>experience</em> (every learning is a gated training update from a novel scene, made lasting
+    in sleep); a <em>record</em> (addressed, signed, one graph); <em>regulation</em> (measured
+    control loops); <em>governance</em> (every hard rule outside the soul's weights, at a boundary);
+    and a <em>circuit</em> (every aspect of the persona is a brain circuit behind one interface). A
+    single test proves that all ten are present. The design rule behind them is that the simplest
+    and most generic mechanism is preferred, and that a component needing bespoke code is a design
+    smell.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+
+    <h2>Harnesses and the container</h2>
+    <p>Each harness connects one reality to the brain: an inner body (never swapped, detached or
+    remote), a sensory body, an inner world, communication with people, the host machine, a coding
+    workshop, a commons of knowledge, and a simulated formative world. Each is its own process on its
+    own network port, with an operator-issued identity, mutual TLS, least privilege, rate limits, a
+    content-free audit log, and the stop on every link. A versioned protocol leads with a hello and a
+    capability manifest (channels, acts, a summary of the world, and the reality's rules, including
+    what can go wrong in it); heartbeats run both ways. Raw camera and microphone processing stays in a
+    separate sidecar that emits only derived bands, never frames, audio or biometric templates.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    <p>The mind itself (soul, brain, inner harness, keeper and model port) runs in a container with no
+    privileged mode, no host network, process or IPC namespace, no container-runtime socket, no added
+    capability beyond a GPU reservation, a read-only root and a non-root user. It refuses to start
+    without its TLS material, holds no soul in its image, reaches the outside only through an egress
+    forwarder on an internal network, and has its memory capped, a rule added on 29 November after an
+    unbounded-growth incident in the dress rehearsal. The container never decides who the mind is;
+    that comes from the keeper.</p>
+
+    <h2>What is not yet built</h2>
+    <p>The core architecture, the connectome, the expression and perception models, the container and
+    the technology inventory are built. Model routing is partial (23 of 25 rows), as are the harness
+    framework and tier placement. Not built: shared production and staged takeover of a slot; a
+    routing model in use (the route class is unrouted); route learning that strengthens paths carrying
+    useful co-activation; and the generic rule by which the brain learns any new harness from its
+    manifest alone.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, <code>knowledge/specs/spec.core-architecture.md</code> (built, 8 of 8 rows; first commit 23 November 2026); decision V185; <code>crates/noesis-models/src/slot.rs</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, <code>crates/noesis-models/src/lib.rs</code> (<code>RouteClass</code>, <code>Filler</code>); <code>config/model-map.txt</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, <code>knowledge/specs/spec.model-routing.md</code> (MR-R1 to MR-R25); <code>spec.tiers-and-placement.md</code>; <code>config/embedders.json</code>; invariant I-9. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, <code>knowledge/specs/spec.connectome.md</code> (CN-R1 to CN-R10); <code>config/connectome.toml</code>; <code>crates/noesis-mind/src/{connectome,fabric}.rs</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, <code>knowledge/specs/spec.mechanisms.md</code> (built overview), <code>spec.loops.md</code>; <code>crates/noesis-mind/src/lib.rs</code> (<code>tests::the_ten_mechanisms</code>); assumption A21. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.harness-framework.md</code> (HF-R1 to HF-R9), <code>spec.sidecars.md</code>, <code>spec.container.md</code> (CT-R1 to CT-R11); <code>crates/noesis-harness/src/runner.rs</code>; invariants I-4, I-11. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="day-and-night.html">Previous: The day and the night</a>
+      <a href="../phone-agent/system-design.html">Next: Phone Agent system design</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

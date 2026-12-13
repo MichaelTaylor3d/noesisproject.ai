@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cognitive knowledge graph | Noesis Project</title>
+<meta name="description" content="The design of the Noesis knowledge graph: note types, the closed edge vocabulary, id conventions, the circular references between graph and code, the 34 rules of the checker, the spec tree, context packs, and a worked chain from a proposition to a passing test.">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: System Design</div>
+      <h1>The cognitive knowledge graph</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · state of the repository on 1 December 2026</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Noesis keeps its whole design, from the research it rests on to the requirement rows
+        its tests prove, in one graph of 5,311 small Markdown notes joined by a closed vocabulary
+        of typed edges. The code is not copied into the graph. Instead the graph names the code
+        by symbol and the code names the graph in its documentation comments, and a checker
+        written in Rust verifies that the two references agree, in both directions, on every
+        commit. This report specifies the graph's schema, its id rules, the circle between graph
+        and code, the checker's 34 rules, the tree that orders the specifications, and the
+        context packs that feed the graph to agents; it then follows one real chain from a
+        proposition to a passing test.</p>
+      </div>
+    </header>
+
+    <h2>Why a graph, and why normative</h2>
+    <p>A project that encodes a theory of mind in code has a characteristic failure: the theory,
+    the specification and the code drift apart, and nobody can say which is authoritative. Noesis
+    answers by making the graph normative. The rule is <em>spec first</em>: change the graph, then
+    build the code to it; code that contradicts a specification is a defect even if it works. Two
+    rules govern every note: one concept per note, and an id never changes. Requirements
+    traceability of this kind has a literature (Ramesh and Jarke, 2001), and checking a declared
+    model against code is the reflexion-model technique; the project's research notes cite
+    both.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Measure (1 December 2026)</th><th>Value</th></tr>
+        <tr><td>Notes</td><td>5,311</td></tr>
+        <tr><td>Specifications</td><td>183: 40 built, 61 partial, 81 planned, 1 superseded</td></tr>
+        <tr><td>Requirement rows</td><td>1,689, of which 985 proved (58%)</td></tr>
+        <tr><td>Research notes</td><td>3,602; none ungrounded (1,806 grounded directly, 1,791 through a theme, 3 set aside by decision)</td></tr>
+        <tr><td>Code</td><td>30 crates, 434 source files, about 2,238 test functions</td></tr>
+      </table>
+    </div>
+
+    <h2>The schema</h2>
+    <h3>Node types</h3>
+    <p>A note's type is its id prefix and its folder. Adding a type is one line in the schema and
+    one in the checker's table.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Prefix</th><th>One note is</th><th>Count</th></tr>
+        <tr><td><code>res.</code></td><td>research: foundations, a domain synthesis, a theme, one finding, one gap, or one source with a verification mark</td><td>3,602</td></tr>
+        <tr><td><code>dec.</code></td><td>one decision: a directive with its originator's words, a steward proposal, or a resolved conflict</td><td>574</td></tr>
+        <tr><td><code>term.</code></td><td>one glossary term; with a "converging influences" section it is a node of the convergent web</td><td>375</td></tr>
+        <tr><td><code>built.</code></td><td>the record of one merged unit of work: what was built, what review changed, what is not verified</td><td>247</td></tr>
+        <tr><td><code>q.</code></td><td>one question with its status</td><td>195</td></tr>
+        <tr><td><code>spec.</code></td><td>one normative specification node, with numbered requirement rows</td><td>183</td></tr>
+        <tr><td><code>prop.</code></td><td>one proposition of the philosophy: statement, sources, opposing views, position and confidence</td><td>75</td></tr>
+        <tr><td><code>process.</code></td><td>how the work is done; audit records</td><td>30</td></tr>
+        <tr><td><code>inv.</code></td><td>one hard rule, with its enforcement point and its test</td><td>15</td></tr>
+        <tr><td><code>hub.</code></td><td>a map of content, with no design content of its own</td><td>15</td></tr>
+      </table>
+    </div>
+
+    <h3>Ids</h3>
+    <p>The filename is the id: <code>&lt;prefix&gt;.&lt;stable-slug&gt;.md</code>, lower-case ASCII
+    with hyphens, except where a historical identifier is the id (<code>prop.P12a</code>,
+    <code>inv.I-5</code>, <code>dec.V104</code>, <code>q.Q-S1</code>). The human title lives in the
+    front matter, so renaming a concept changes its title and never its id, and no link breaks. An
+    id is never reused; a replaced note stays, marked <code>superseded</code> with a link to its
+    successor. A glossary term is <code>term.</code> rather than <code>con.</code> because
+    <code>con</code> is a reserved device name on Windows. Inside specifications, requirement rows
+    carry ids of the form <code>&lt;PREFIX&gt;-R&lt;n&gt;[a]</code> (for example
+    <code>MEM-R4</code>, <code>EG-R3a</code>) and units of work carry their lane in the id:
+    <code>-S</code> for a spike, <code>-K</code> for the skeleton, <code>-H</code> for a harness
+    (for example <code>RF-S14</code>, <code>KG-K6</code>).</p>
+
+    <h3>The closed edge vocabulary</h3>
+    <p>An edge is a front-matter field whose value is a list of quoted wikilinks. Eight kinds
+    exist, and no others are accepted:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Edge</th><th>This note …</th><th>From → to</th></tr>
+        <tr><td><code>defines</code></td><td>is where the term is defined or introduced</td><td>prop, spec → term</td></tr>
+        <tr><td><code>specifies</code></td><td>says how the target is to be realised</td><td>spec → prop, inv</td></tr>
+        <tr><td><code>implemented_in</code></td><td>is realised by these source symbols</td><td>spec, inv → a source address</td></tr>
+        <tr><td><code>grounded_in</code></td><td>rests on the target as evidence</td><td>prop, spec, inv, term → res</td></tr>
+        <tr><td><code>decided_by</code></td><td>exists or reads as it does because of the target</td><td>any → dec</td></tr>
+        <tr><td><code>supersedes</code> / <code>superseded_by</code></td><td>replaces / is replaced by</td><td>same type</td></tr>
+        <tr><td><code>depends_on</code></td><td>cannot be understood or changed without the target</td><td>any → any</td></tr>
+        <tr><td><code>answers</code></td><td>settles the target question</td><td>any → q</td></tr>
+      </table>
+    </div>
+    <p>Reverse edges are never written by hand; the checker derives them. The one relation
+    written on both sides on purpose is the circle between a note and the code. Links in prose
+    are ordinary relative Markdown links, so that the graph reads on any Git host; a wikilink in
+    prose is a checker finding.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <figure>
+<pre class="mermaid">
+erDiagram
+  RESEARCH ||--o{ PROPOSITION : "grounds"
+  PROPOSITION ||--o{ SPEC : "is specified by"
+  INVARIANT ||--o{ SPEC : "is specified by"
+  DECISION ||--o{ SPEC : "decides"
+  SPEC ||--o{ TERM : "defines"
+  SPEC ||--|{ REQUIREMENT_ROW : "holds"
+  SPEC }o--o{ CODE_SYMBOL : "implemented_in / spec: tag"
+  REQUIREMENT_ROW }o--o{ TEST : "proved by (proves: tag)"
+  SPEC ||--o{ BUILT_RECORD : "anchors"
+</pre>
+      <figcaption><b>Figure 1.</b> The core of the schema. Code symbols and tests are not notes:
+      they are addressed by symbol, and they point back with tagged documentation comments.
+      Hubs, concepts' web rows and process notes are omitted for clarity.</figcaption>
+    </figure>
+
+    <h3>Status as a computed property</h3>
+    <p>A specification's status is not asserted; the checker recomputes it.
+    <code>planned</code> means no <code>implemented_in</code>; <code>partial</code> means it has
+    code and at least one proving test, but at least one requirement row is unproved;
+    <code>built</code> means every row is proved. A row is proved only when a
+    <code>#[test]</code> function that is not ignored carries a <code>proves:</code> tag naming
+    that specification and that row, and the row belongs to that specification's own table, not to
+    a parent's or a child's. An <em>overview</em> specification, which maps rather than requires,
+    has no requirement table and is still built only with code and one proving test. Research
+    notes carry a verification mark, and an unverified source may ground nothing.</p>
+
+    <h2>The circle between graph and code</h2>
+    <p>The crates stay outside the graph; the two sides cite each other. From the graph to the
+    code, a specification lists the source that realises it by symbol, never by line number,
+    because lines rot and symbols do not:</p>
+    <pre><code>implemented_in:
+  - "crates/noesis-scene/src/gate.rs"                         # a module
+  - "crates/noesis-scene/src/gate.rs#HabituatingGate"         # a type
+  - "crates/noesis-scene/src/gate.rs#tests::exact_repeat_is_filtered_by_manifest"</code></pre>
+    <p>From the code to the graph, documentation comments carry tags at three levels: module
+    docs (<code>//! spec: [[id]]</code>), item docs (<code>/// spec:</code>,
+    <code>/// proves: [[id]] ROW-IDS</code> on tests only), and line comments
+    (<code>// [[id]] why this line</code>) for a threshold, a formula or an invariant check. The
+    tag grammar is a single regular expression; a line that looks like a tag but does not match it
+    is itself a finding. Every crate denies missing documentation, public and private, so every
+    item says what it does and why.</p>
+    <p>The checker enforces the circle in five clauses: every <code>implemented_in</code> target
+    exists and its symbol resolves; every citation in code resolves to a live note; every addressed
+    symbol cites its note back; every tagged item is listed by the note it cites; and every module
+    has at least one <code>spec:</code> tag.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+
+    <h2>The checker</h2>
+    <p>The checker (<code>noesis-kg</code>) is a deterministic, offline Rust program and a crate
+    of the same workspace. It loads every note, every Rust source file (module docs, item docs,
+    comments and the item tree), every crate manifest, and the root README, which serves as a
+    living whitepaper. The same inputs always give the same sorted findings. Its main types are
+    <code>Kg</code> (the loaded world), <code>Note</code>, <code>Finding</code> and
+    <code>Address</code>; there is no edge type, because edges are front-matter fields read on
+    demand. Its subcommands include <code>check</code>, <code>impact</code> (everything that
+    depends on a note or symbol, in both directions), <code>coverage</code>,
+    <code>gen-whitepaper</code> (regenerates the README's marked sections from the graph),
+    <code>link</code>, <code>stats</code> and the context-pack commands.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <p>All 34 rules are built. Grouped by what they protect:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Rules</th><th>Protect</th></tr>
+        <tr><td>1–7</td><td>Notes: id equals filename and matches its folder; front matter uses only the 23 schema fields and valid statuses; no dangling link; edges join permitted types; defined terms exist; supersession chains mirror and end active; a directive carries its originator's words.</td></tr>
+        <tr><td>8–14</td><td>The circle: <code>implemented_in</code> targets exist; code citations resolve and obey the tag law; both mirrors hold; every module has a <code>spec:</code> tag; status is accounted against proofs; every invariant is proved by a test or declared untestable.</td></tr>
+        <tr><td>15–20</td><td>Code and whitepaper: every crate denies missing docs; README links resolve; generated sections are current; code symbols in prose are linked; no prose wikilinks; the crate-boundary table matches each crate's dependencies.</td></tr>
+        <tr><td>21–26</td><td>Content hygiene: one-line gists stamped with the hash of the note's head; unverified sources ground nothing; open web rows are named as gaps; table syntax; built records placed under their spec and sized; no stale "unread" claims on read sources.</td></tr>
+        <tr><td>27–34</td><td>The tree: a parent's list of children matches each child's own line word for word; a node fits its window (40 KB body, 3 KB head); one id is the first cell of exactly one row; nothing outside the checker reads a spec file by id; justification lines are well formed; research themes have their processing child; "used in" links reach their source.</td></tr>
+      </table>
+    </div>
+    <p>The repository also records the checker's own known gaps, among them that repeated
+    front-matter keys can silently drop an edge (caught by a separate script in the merge gate)
+    and that the rule on a directive's wording is a heuristic. Planned checks include a
+    <code>parent:</code> field in front matter and the remaining rules of the convergent web.</p>
+
+    <h2>From specification to proof</h2>
+    <p>A design change flows through the graph in a fixed order, and the history shows it:
+    a commit titled "(red)" that adds a failing test, followed by one titled "(green)" that makes
+    it pass. Before any commit four gates must pass: formatting, the linter with warnings as
+    errors, the full test suite, and the graph check at zero findings.</p>
+    <figure>
+<pre class="mermaid">
+flowchart TB
+  D["1. Decide&lt;br/&gt;dec. note with its originator's words"] --&gt; S["2. Edit the spec&lt;br/&gt;(and proposition or invariant)&lt;br/&gt;add decided_by"]
+  S --&gt; I["3. Ask for the impact&lt;br/&gt;noesis-kg impact spec.id"]
+  I --&gt; R["4. Red: a failing test&lt;br/&gt;tagged proves: [[spec]] ROW"]
+  R --&gt; G["5. Green: code tagged spec: [[spec]]"]
+  G --&gt; C["6. Close the circle&lt;br/&gt;implemented_in ↔ tags"]
+  C --&gt; GATE{"gate:&lt;br/&gt;fmt · clippy -D warnings ·&lt;br/&gt;cargo test · noesis-kg check"}
+  GATE -- "any finding" --&gt; R
+  GATE -- "0 findings" --&gt; ST["status recomputed:&lt;br/&gt;planned → partial → built"]
+  ST --&gt; W["README sections regenerated"]
+</pre>
+      <figcaption><b>Figure 2.</b> The pipeline from a decision to a proved requirement row. The
+      merge gate adds a duplicate-key fixer, a conflict-marker check, link and whitepaper
+      regeneration, and the feature-gated test suites.</figcaption>
+    </figure>
+
+    <h2>A worked chain: from a proposition to a passing test</h2>
+    <p>The following chain was checked link by link in the repository. It starts from a
+    proposition of the philosophy and ends at a test that runs on every commit.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <ol>
+      <li><strong>Proposition P12</strong>, "To experience is to be changed by something new":
+      an experience is the model changing; a scene the system fully predicts is lived and leaves
+      it as it was; experience has two phases, the moment and consolidation in sleep. It defines
+      the terms <em>novelty</em> and <em>experience</em>, and its position records that the gate
+      is graded, not a switch.</li>
+      <li><strong>Specification</strong> <code>spec.learning-from-experience</code> (partial)
+      carries <code>specifies: [[prop.P12]]</code>. It is grounded in a research theme on learning
+      from experience (episodic control, error-driven learning at several time scales, regret as a
+      learning signal) and in sources including Gershman and Daw (2017) on reinforcement learning and
+      episodic memory, and Schultz, Dayan and Montague (1997) on prediction-error signals.</li>
+      <li><strong>Requirement row LX-R3</strong>, "Surprise teaches": the lesson weight is
+      δ(1 + <em>i</em>) + <em>R</em>, for prediction error δ, felt intensity <em>i</em> and regret
+      <em>R</em>; below the write level the closing stays an episode; an expected outcome writes no
+      lesson.</li>
+      <li><strong>Code</strong>: <code>crates/noesis-circuits/src/lesson.rs</code>, the lesson rule
+      of circuit B29, with <code>LessonRule::weight</code> computing the weight and regret as
+      max(0, <em>v</em>(foregone) − <em>v</em>(chosen)), and <code>LessonDay::draw</code> returning
+      an episode or a lesson. Both items carry <code>/// spec: [[spec.learning-from-experience]]</code>,
+      and the specification lists both in <code>implemented_in</code>.</li>
+      <li><strong>Test</strong>: <code>an_expected_outcome_writes_no_lesson_and_a_surprise_does</code>,
+      tagged <code>/// proves: [[spec.learning-from-experience]] LX-R1, LX-R3</code>. A closing with zero
+      error draws an episode; an error of 0.6 draws a lesson; a felt closing weighs more. Coverage
+      lists LX-R3 as proved (13 of the specification's 30 rows are).</li>
+    </ol>
+    <figure>
+<pre class="mermaid">
+flowchart TB
+  RES["res.theme-44: learning from experience&lt;br/&gt;+ sources (Gershman &amp; Daw 2017 …)"]
+  P["prop.P12&lt;br/&gt;to experience is to be changed by something new"]
+  SPEC["spec.learning-from-experience&lt;br/&gt;(partial, 13 of 30 rows proved)"]
+  ROW["row LX-R3: surprise teaches&lt;br/&gt;weight = δ(1 + i) + R"]
+  CODE["lesson.rs&lt;br/&gt;LessonRule::weight · LessonDay::draw"]
+  TEST["test: an_expected_outcome_writes_no_lesson_and_a_surprise_does"]
+  SPEC -- specifies --&gt; P
+  SPEC -- grounded_in --&gt; RES
+  SPEC -- holds --&gt; ROW
+  SPEC -- implemented_in --&gt; CODE
+  CODE -- "spec: tag" --&gt; SPEC
+  TEST -- "proves: LX-R1, LX-R3" --&gt; ROW
+  SPEC -- implemented_in --&gt; TEST
+</pre>
+      <figcaption><b>Figure 3.</b> One real chain. Rule 10 checks that the code and the test cite the
+      specification back; rule 11 checks that the specification lists them; the tag law checks that
+      LX-R3 is that specification's own row.</figcaption>
+    </figure>
+    <p>A second chain is instructive for what it lacks. The novelty gate at intake
+    (<code>spec.perception-event-to-scene</code>, row PE-R6, code in
+    <code>crates/noesis-scene/src/gate.rs</code>, five proving tests) realises the same idea, but
+    its specification does not formally cite P12; the connection runs only through the concept
+    <code>term.novelty</code>. The graph makes such gaps visible rather than hiding them.</p>
+
+    <h2>The spec tree and its frame</h2>
+    <p>The specifications form one tree rooted at <code>spec.system</code>, with thirteen domain
+    specifications at the first level. Every node has the same shape: Place in the tree, Purpose,
+    Justification, Roll-up, Mechanism, Interfaces, Invariants, Children, and Requirements where it
+    owns behaviour. A parent claims nothing that no child carries.</p>
+    <figure>
+<pre class="mermaid">
+flowchart TB
+  A["base assumptions A1–A24"] -.-&gt; ROOT
+  E["target emergent properties E1–E12"] -.-&gt; ROOT
+  ROOT["spec.system (overview)"]
+  ROOT --&gt; D1["substrate · 10"] &amp; D2["brain · 15"] &amp; D3["soul · 25"] &amp; D4["feeling · 13"] &amp; D5["thought · 22"]
+  ROOT --&gt; D6["action · 7"] &amp; D7["memory · 4"] &amp; D8["body · 16"] &amp; D9["self · 10"]
+  ROOT --&gt; D10["social · 4"] &amp; D11["learning · 29"] &amp; D12["governance · 7"] &amp; D13["tooling · 19"]
+</pre>
+      <figcaption><b>Figure 4.</b> The thirteen domains and the number of specifications in each
+      subtree, including the domain node.</figcaption>
+    </figure>
+    <p>Above the root stand two frames: 24 base assumptions (A1 to A24), each marked as an axiom, a
+    hypothesis or a rule, and 12 target emergent properties (E1 to E12). Every specification's
+    Justification section names which assumptions it serves, which human capacity it reproduces
+    (with its research), which emergent properties it takes part in, and whether it is
+    <em>core</em>, <em>supporting</em> or <em>scaffolding</em>. The checker verifies that a
+    parent's ids cover its subtree. No checker result is treated as evidence that any emergent
+    property has arisen; both frames are listed in the <a href="hypotheses.html">register</a>.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+
+    <h3>The convergent web</h3>
+    <p>Feelings and processes do not get specifications. Each is a <em>web node</em>: a concept
+    note with ten fixed sections, whose central section is a table of converging influences, one
+    row per influence, written once at its target. A row gives the source node, the type
+    (excitatory, inhibitory, modulatory, dividing, or none), what it acts on, its strength, a
+    timescale band (T1 to T7), an evidence grade (A to D, or U), and what in the system realises
+    it. Rows are organised by level, from W1 (lived experience) to W5 (local circuits and
+    neuromodulators). On 1 December the web held 54 nodes and 683 influence rows, graded A 65,
+    B 249, C 130, D 219 and U 3.</p>
+
+    <h2>Feeding the graph to agents: context packs</h2>
+    <p>A graph of several thousand notes is too large to hand to any agent whole. Given a target (a
+    row, a note, a file, a symbol or a diff), the checker assembles a bounded <em>context
+    pack</em> in five layers: local (the target, its siblings, its proving tests and citing code),
+    vertical (ancestors and children), horizontal (dependencies, definitions, web rows), research,
+    and the big picture (decisions and invariants). One ranking law scores each item as the best
+    product of edge weights over paths of up to four steps, times a layer multiplier and an
+    evidence factor; items under 0.05 are dropped and counted. Token budgets are per profile (from
+    10,000 for research to 32,000 for planning), and every pack ends with a list of what was left
+    out and how to fetch it. Quality is measured against hand-labelled gold sets: the
+    deterministic stage recalls 0.77 of must-have items and 0.78 of cited items, against a floor of
+    0.75 enforced by a ratchet test; the 0.90 target for the full pipeline is unproven.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+
+    <h2>Limits of the method</h2>
+    <p>The checker proves that the circle is closed, not that the specification is right: coverage
+    proves tests, not specs. A requirement row can be proved by a test that checks too little, and
+    a specification's prose can be wrong while every link resolves. Several facts in the graph run
+    ahead of the code, and some status fields lag behind it. The method's defence against these is
+    procedural rather than mechanical: twice-daily reconcile audits that compare every
+    specification with the code and every directive with the design, and a recorded list of the
+    checker's own gaps.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, <code>knowledge/SCHEMA.md</code>; <code>knowledge/specs/spec.knowledge-graph.md</code>; research notes <code>res.synthesis-tooling</code> and <code>res.F207</code>. Counts from <code>noesis-kg stats</code> and <code>coverage</code> on the tree of 1 December 2026 (commit <code>af201bc28</code>). <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, <code>knowledge/SCHEMA.md</code> sections 1 to 5; decision V187 (relative links in prose). <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, <code>knowledge/SCHEMA.md</code> section 6; <code>crates/noesis-kg/src/source.rs</code> (tag grammar, <code>is_requirement</code>). <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, <code>knowledge/specs/spec.kg-checker.md</code> ("Rules of check"); <code>crates/noesis-kg/src/{main,lib,note,check}.rs</code>; <code>knowledge/specs/spec.kg-upkeep.md</code> sections 9, 11 and 12; <code>knowledge/process/process.tdd.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, <code>knowledge/propositions/prop.P12.md</code>; <code>knowledge/specs/spec.learning-from-experience.md</code> (row LX-R3); <code>knowledge/research/res.theme-44-learning-from-experience.md</code>; <code>crates/noesis-circuits/src/lesson.rs</code> (first commit 24 November 2026); <code>knowledge/specs/spec.perception-event-to-scene.md</code>; <code>crates/noesis-scene/src/gate.rs</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.system.md</code>, <code>spec.kg-tree.md</code>, <code>spec.kg-web.md</code>; <code>knowledge/hubs/hub.base-assumptions.md</code>, <code>hub.emergent-properties.md</code>; decisions V235, V237, V252, V256. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Noesis repository, <code>knowledge/specs/spec.kg-context.md</code> and children <code>-budget</code>, <code>-proof</code>, <code>-stages</code>; <code>crates/noesis-kg/context-weights.csv</code>, <code>context-profiles.csv</code>; decision V259. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="models.html">Previous: The computational models</a>
+      <a href="day-and-night.html">Next: The day and the night</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

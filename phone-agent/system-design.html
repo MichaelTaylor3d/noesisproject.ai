@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Agent: system design | Noesis Project</title>
+<meta name="description" content="The system design of Phone Agent: its design knowledge graph, its runtime knowledge graph of sourced claims, its planned recall algorithm, and its two pairing protocols and security model.">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="../research/index.html">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="index.html" aria-current="page">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: System Design</div>
+      <h1>Phone Agent: system design</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · state as of the latest commit</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Phone Agent is a single-user assistant system: a home daemon that is the system of
+        record and hosts the AI sessions, and a phone that is its paired interface. This
+        report describes three of its designs in depth. First, its <em>design</em> knowledge
+        graph, carried over from Noesis with stated changes. Second, its <em>runtime</em>
+        knowledge graph, in which the unit of knowledge is a sourced claim whose confidence
+        is computed by programs and which never deletes a fact. Third, its two pairing
+        protocols and the security model around them. Both pairing protocols are built and
+        proved by tests; the runtime graph is partly built; its unified recall is specified
+        but not built.</p>
+      </div>
+    </header>
+
+    <h2>Scale and state</h2>
+    <p>The repository was started on 29 November 2026. At the commit read for this report
+    (13 December) it holds 190 live specifications (52 built, 86 partial, 52 planned) and
+    6,024 test functions across the phone modules, the daemon, the knowledge-graph checker,
+    the desktop scripts, sidecar apps and agent tooling. On 5 December the design was turned
+    around: the centre moved from the phone to a daemon on the owner's home computer, and that
+    migration is still in progress.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <figure>
+<pre class="mermaid">
+flowchart TB
+  subgraph HOME["Home computer"]
+    D["Home daemon&lt;br/&gt;system of record · AI sessions · runtime graph"]
+    G[("graph_root&lt;br/&gt;files are the truth")]
+    S[("SQLite mirror&lt;br/&gt;and memory store")]
+    D --- G
+    G -. "rebuilt on drift" .-&gt; S
+  end
+  P["Phone app&lt;br/&gt;paired UI · offline cache · phone-only sensors"]
+  PC["Desktop AI clients"]
+  X["Sidecar apps"]
+  P -- "mutual TLS 1.3 · both sides pinned&lt;br/&gt;(after QR enrolment)" --&gt; D
+  X -- "same door, enrolled as devices" --&gt; D
+  PC -- "HTTPS · pinned root · bearer token&lt;br/&gt;(after code pairing)" --&gt; P
+  P -- "MCP tools forwarded" --&gt; D
+</pre>
+      <figcaption><b>Figure 1.</b> The deployed shape after the 5 December redesign. Two doors,
+      each with its own pairing protocol (section 5).</figcaption>
+    </figure>
+
+    <h2>The design knowledge graph</h2>
+    <p>The design lives in a Markdown knowledge graph of the same construction as Noesis's
+    (see <a href="../research/knowledge-graph.html">the cognitive knowledge graph</a>): one
+    concept per note, the filename is the id, an id never changes, edges are a closed
+    vocabulary in front matter, and a spec moves from <code>planned</code> to
+    <code>partial</code> to <code>built</code> only as tests that name its requirement rows
+    appear. It was bootstrapped on 29 November, and the Noesis checker was ported to Python
+    the same day.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Prefix</th><th>One note is</th><th>Count</th></tr>
+        <tr><td><code>res.</code></td><td>a research source, finding, gap, theme or synthesis, with a verification mark</td><td>1,027</td></tr>
+        <tr><td><code>built.</code></td><td>the record of one built unit: what, decisions, what is and is not verified</td><td>748</td></tr>
+        <tr><td><code>dec.</code></td><td>an owner directive (<code>D</code>n) or a steward proposal (<code>S</code>n)</td><td>236</td></tr>
+        <tr><td><code>spec.</code></td><td>one node of the spec tree, with numbered requirement rows</td><td>191</td></tr>
+        <tr><td><code>term.</code></td><td>one glossary term</td><td>76</td></tr>
+        <tr><td><code>process.</code></td><td>a workflow or audit record</td><td>67</td></tr>
+        <tr><td><code>q.</code></td><td>one question with its status (all 53 resolved)</td><td>53</td></tr>
+        <tr><td><code>hub.</code></td><td>a map of content, including base assumptions (<code>A</code>n) and quality goals (<code>G</code>n)</td><td>10</td></tr>
+        <tr><td><code>inv.</code></td><td>one hard rule, its enforcement point and its test</td><td>9</td></tr>
+        <tr><td><code>prop.</code></td><td>a proposition of a philosophy: folder kept, none written</td><td>0</td></tr>
+      </table>
+    </div>
+    <p>What changed in transfer is itself recorded in the graph. Carried whole: the note
+    discipline, the closed edges, requirement ids proved by <code>proves:</code> tests, the
+    code circle and the gate. Replaced: Noesis's several decision families by two
+    (<code>D</code> and <code>S</code>); the Rust-only citation forms by one tag grammar that
+    reads comments in five languages; the emergent-properties hub by <em>quality goals</em>.
+    Dropped as specific to a mind: propositions, the convergent web, context packs and the
+    credence report. Added: records of built units, a guarded kind for personal seed data, and
+    an id law for many agents working at once. The checker has 46 numbered rules and 365
+    tests of its own.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+
+    <h2>The runtime knowledge graph</h2>
+    <p>Distinct from the design graph is the knowledge the running system keeps about its
+    owner's world. It is a family of graphs under one root folder on the home computer,
+    sharing one id space; each graph owns its id prefixes, and a page's level is derived from
+    its graph and its type, never stored.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Graph</th><th>Holds</th><th>Status</th></tr>
+        <tr><td>coggraph</td><td>the root: identities, sources, episodes, beliefs and claims; six subgraphs (structure, world, self, social, episodes, governance)</td><td>built (10/10)</td></tr>
+        <tr><td>socialgraph</td><td>one subgraph per person or group, anchored on a coggraph identity</td><td>partial (14/19)</td></tr>
+        <tr><td>docgraph</td><td>whole documents, addressed by content hash; no outgoing edges at all</td><td>partial (14/15)</td></tr>
+        <tr><td>fingraph</td><td>accounts and flows</td><td>planned</td></tr>
+        <tr><td>hot / cold</td><td>an append-only log of volatile values, rolled off monthly; not a graph</td><td>partial</td></tr>
+      </table>
+    </div>
+
+    <h3>The claim as the unit of knowledge</h3>
+    <p>The unit of knowledge is not a page but a <em>claim</em>: a statement about a subject
+    with valid time and transaction time, the premises that justify it, the sources that
+    corroborate it, and a confidence. Three rules make it auditable:</p>
+    <ol>
+      <li><strong>Confidence is computed by programs, never by a model,</strong> and is capped
+      by the best class of source: a live measurement with its command and output can make a
+      claim <em>established</em>; a document or the owner's statement, <em>corroborated</em>;
+      a conversation, a web read or an inference, only <em>asserted</em>. A page of the graph
+      itself is never a source.</li>
+      <li><strong>Truth maintenance by premises.</strong> Each extraction run has a premise that
+      is <code>IN</code> while the run stands; a new extractor version retracts it, a withdrawn
+      document sets it <code>OUT</code>, and a claim whose every premise is out becomes
+      <em>fallen</em>: recomputed, not deleted.</li>
+      <li><strong>Contradiction is never an overwrite.</strong> Both claims stay, joined by a
+      contradiction record. Two readings of one volatile value at different times are a
+      supersession; otherwise a higher source class settles by authority, the owner's word by
+      override, or the pair stays <em>unresolved</em> with what would settle it. Preference and
+      recency never resolve a pair.</li>
+    </ol>
+    <figure>
+<pre class="mermaid">
+erDiagram
+  DOCUMENT ||--o{ RUN : "processed by"
+  RUN ||--|| PREMISE : "stands as"
+  CLAIM }o--|{ PREMISE : "justified by"
+  CLAIM ||--o{ CORROBORATION : "carries"
+  CORROBORATION }o--|| DOCUMENT : "anchors in"
+  CLAIM }o--|| ENTITY : "about"
+  CLAIM |o--o| CLAIM : "supersedes"
+  CONTRADICTION }o--|{ CLAIM : "joins"
+</pre>
+      <figcaption><b>Figure 2.</b> The claim model of the runtime graph, simplified from the
+      connectome specification. A claim from two documents is one claim with two
+      corroborations; two copies of one artefact count once.</figcaption>
+    </figure>
+    <p>Every fact and edge is bitemporal (valid from and to; recorded and expired), and
+    freshness decays by a half-life per class of fact. Freshness is computed on read, never
+    stored, and is never a reason to delete. Every note enters through one ingress, which
+    checks its wording against a controlled-language term table and renders every diagram it
+    contains; a writer may revise at most three times, after which the note is held outside the
+    graph with its reason rather than dropped. The files are the truth; a SQLite mirror is
+    rebuilt from them on drift. The invariant reads, in substance: no claim without a source,
+    no confidence set by a model, nothing deleted.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+
+    <h3>The inversion of human forgetting</h3>
+    <p>The design adapts Noesis's survey of human recall but inverts one part of it on
+    purpose. Human memory suppresses rivals, fades and charges effort; for an assistant, a
+    correct fact that cannot be reached is a defect. So use is allowed to affect ranking only,
+    recall never lowers a fact's reachability, expired items are omitted from a brief only
+    when they are not the sole evidence for something, and a conflict is shown side by side:
+    the system may say "newer" or "from a more exact source," never "correct".<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+
+    <h2>Recall (specified, not built)</h2>
+    <p>The unified recall has one entry point that returns a single cited brief. Access rules
+    are applied before ranking. Seven channels each return at most 200 ranked addresses: exact
+    address, lexical BM25, dense cosine over 256-dimensional vectors, spreading activation by
+    personalised PageRank (damping 0.5), temporal and named SQL templates (a model fills typed
+    slots and never writes free SQL), summaries, and current volatile values. They are fused by
+    reciprocal rank,</p>
+    <p style="text-align:center"><em>score</em>(u) = <em>trust</em>(u) · Σ<sub>c</sub> <em>w</em><sub>c</sub> / (60 + <em>rank</em><sub>c</sub>(u)),</p>
+    <p>with exact-address hits placed first, then diversified (MMR, λ = 0.7, at most three per
+    source group). An effort ladder escalates from E0 (no model, 50 ms at p95) to E4 (a
+    background map-reduce, 120 s) only when a judge rules the brief insufficient and the caller
+    allows it. Model-written words may appear only on summary, reason and gap lines; content
+    lines are copied from the graph. A stage is kept only if it gains 0.03 nDCG@10 at equal
+    cost on a held-out set. None of this is built yet, and the dense channel is switched off on
+    the daemon because the hosted model service it is restricted to offers no embedding model;
+    the phone's own document store does embed, with a 300-million-parameter open embedding
+    model checked against a pinned hash.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+    <figure>
+<pre class="mermaid">
+flowchart TB
+  Q["recall(question, caller, as_of)"] --&gt; A["access law&lt;br/&gt;(before ranking)"]
+  A --&gt; K0[K0 address] &amp; K1[K1 BM25] &amp; K2["K2 dense&lt;br/&gt;(off on daemon)"] &amp; K3[K3 PageRank spread]
+  A --&gt; K4[K4 SQL templates] &amp; K5[K5 summaries] &amp; K6[K6 hot values]
+  K0 &amp; K1 &amp; K2 &amp; K3 &amp; K4 &amp; K5 &amp; K6 --&gt; F["reciprocal-rank fusion, k = 60&lt;br/&gt;× trust · MMR λ 0.7"]
+  F --&gt; J{"sufficient?"}
+  J -- yes --&gt; B["one cited brief&lt;br/&gt;content copied from the graph"]
+  J -- "no, caller allows" --&gt; E["escalate E0 → E4"] --&gt; A
+</pre>
+      <figcaption><b>Figure 3.</b> The specified recall pipeline. Planned: no part of it is
+      built on the daemon at the time of writing.</figcaption>
+    </figure>
+
+    <h2>Pairing and the security model</h2>
+    <p>There are two doors, each with its own pairing protocol, both built and proved by
+    tests.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+
+    <h3>Door 1: a desktop computer pairs with the phone (built 29 November)</h3>
+    <p>The phone holds an EC P-256 root key inside the Android Keystore, where it cannot be
+    exported, and a self-signed root certificate; for each handshake it mints a leaf for its
+    current local addresses. Clients pin the root as their only authority, so an address change
+    re-mints the leaf without breaking pairing. Pairing uses an eight-symbol code (40 bits),
+    valid for 120 seconds and five attempts.</p>
+    <figure>
+<pre class="mermaid">
+sequenceDiagram
+  actor U as User
+  participant P as Phone app
+  participant C as Desktop helper
+  U-&gt;&gt;P: Pair a computer
+  P-&gt;&gt;U: show 8-symbol code (120 s, 5 attempts)
+  C-&gt;&gt;P: TLS probe, sends no data
+  P--&gt;&gt;C: certificate chain [leaf, root]
+  Note over C: root candidate must be a self-issued CA
+  C-&gt;&gt;P: new TLS, trusting only that root
+  U-&gt;&gt;C: type the code
+  Note over C: K = PBKDF2-SHA256(code, nonce, 100000)<br/>F = SHA-256(root)<br/>clientProof = HMAC(K, client, F, nonce)
+  C-&gt;&gt;P: POST /pair {name, nonce, clientProof}
+  Note over P: recompute with its own F<br/>constant-time compare
+  P-&gt;&gt;P: register computer, mint 256-bit token, store its hash only
+  P--&gt;&gt;C: token and serverProof = HMAC(K, server, F, nonce)
+  Note over C: verify serverProof, then pin root
+</pre>
+      <figcaption><b>Figure 4.</b> Code pairing between a desktop computer and the phone,
+      simplified from the pairing-protocol specification.</figcaption>
+    </figure>
+    <p>Why it holds, as the specification argues it: a man in the middle cannot present the
+    phone's leaf, so the desktop would pin his root instead; the fingerprint <em>F</em> then
+    differs and the client proof fails on the phone. He cannot forge the server proof without
+    the code. The short code is exposed to an offline guess from an observed proof, but
+    100,000 key-stretching rounds per guess, a single-use 120-second window and five online
+    attempts put that out of practical reach. Both implementations prove one shared test
+    vector. Every later request is checked before any body is parsed: a request carrying a
+    browser <code>Origin</code> header is refused, and the bearer token is hashed and compared
+    in constant time against every registered computer without early exit.</p>
+
+    <h3>Door 2: the phone enrols with the home daemon (built 5 to 6 December)</h3>
+    <p>The daemon holds its own P-256 root, which also signs device certificates for client
+    authentication only. It speaks TLS 1.3 only, without session tickets or resumption, so no
+    handshake can skip the client-certificate check, and it listens only on a private overlay
+    network and on loopback.</p>
+    <figure>
+<pre class="mermaid">
+sequenceDiagram
+  actor U as User
+  participant D as Home daemon
+  participant P as Phone app
+  U-&gt;&gt;D: pair command
+  D-&gt;&gt;U: QR code: address, SHA-256 of root, 256-bit one-time secret
+  U-&gt;&gt;P: scan QR code
+  P-&gt;&gt;P: generate P-256 key pair in Android Keystore
+  P-&gt;&gt;D: TLS 1.3, server pinned to QR fingerprint, no client certificate
+  Note over P,D: E = TLS exporter of this connection (RFC 9266)
+  P-&gt;&gt;D: POST /v1/enrol {public key, name, proof}
+  Note over P,D: proof = HMAC-SHA256(secret, label, E, SHA-256(public key))
+  Note over D: recompute on the same connection<br/>constant-time compare
+  D-&gt;&gt;D: close window, record device
+  D--&gt;&gt;P: device id and certificate for that key
+  P-&gt;&gt;D: every later connection: mutual TLS 1.3, both pinned
+  Note over D: admit only enrolled, unrevoked keys<br/>refuse Origin, cap body, then read
+</pre>
+      <figcaption><b>Figure 5.</b> QR enrolment and every later connection between the phone
+      and the home daemon, simplified from the daemon-door specification.</figcaption>
+    </figure>
+    <p>The design notes why a password-authenticated key exchange was not used: a PAKE earns
+    its cost for a short typed secret, but a QR code carries 256 bits and the server's
+    fingerprint, so the first connection is already authenticated by the pin and only the phone
+    must prove it saw the code. Binding the proof to the TLS exporter ties it to this one
+    connection; binding it to the public key ties the enrolled key to the prover. Revocation
+    deletes the device's record, swaps the admitted set in the same event-loop step and resets
+    its open connections, so the next handshake fails. Two reserve connection slots are kept
+    for the user's Stop and Resume, so that slot exhaustion can never lock out the stop.</p>
+
+    <h3>Invariants and threats</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Id</th><th>Rule</th></tr>
+        <tr><td>I-1</td><td>Every request is authenticated, in constant time, before any body is parsed.</td></tr>
+        <tr><td>I-2</td><td>Clients trust only the pinned certificate; no plaintext listener, no trust-all path.</td></tr>
+        <tr><td>I-4</td><td>Secrets (codes, tokens, proofs, keys, QR payloads) are never committed, logged or saved; tested by searching captured logs.</td></tr>
+        <tr><td>I-5</td><td>The user's Stop always works.</td></tr>
+        <tr><td>I-6</td><td>Any request with a browser <code>Origin</code> header is refused.</td></tr>
+        <tr><td>I-7</td><td>Personal data stays on the owner's phone and home computer except by an owner-authorised path.</td></tr>
+        <tr><td>I-8</td><td>Money moves only after the user confirms that exact payment on the phone with fresh device authentication; no model can execute one.</td></tr>
+        <tr><td>I-9</td><td>Every note enters the runtime graph only through the one ingress.</td></tr>
+      </table>
+    </div>
+    <p>The threats the specifications name are: interception on first contact (defeated by
+    fingerprint binding or the QR pin), offline guessing of a short code (key stretching, a
+    window, an attempt cap), browser-origin and DNS-rebinding access (origin refusal, and a
+    host allow-list on the loopback console), environment variables that would disable
+    certificate checks (hard-set), resumption that would bypass the client-certificate check
+    (no tickets), slot exhaustion (reserve slots) and a lost device (immediate revocation).
+    The quality-goal lines of the door and pairing specs state that no goal is claimed as met
+    until tests and recorded checks exist.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+
+    <h2>Open measurements</h2>
+    <p>Phone Agent states no propositions, and all of its questions are resolved. The closest
+    things to open hypotheses are its unmeasured benchmark rows: whether full-text search is
+    present in the shipped encrypted-SQLite build; latency and memory at 20,000 items; recall
+    and precision at eight of the fused ranker with and without a model, and whether a second
+    graph hop helps; whether the hosted service offers an embedding model; the scale targets
+    of the connectome; and the acceptance thresholds of the recall proof plan. None has a
+    recorded result.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup></p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Phone Agent repository, generated spec-status and test tables of <code>README.md</code> at commit <code>156004a</code> (13 December 2026); decision <code>dec.D51</code>, commit <code>8f37157</code> (5 December 2026). <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Phone Agent repository, <code>knowledge/SCHEMA.md</code>; <code>knowledge/decisions/dec.kg-bootstrap.md</code>; commits <code>9e7693e</code> and <code>3ebc1dc</code> (29 November 2026). <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Phone Agent repository, <code>knowledge/specs/spec.knowledge-graph.md</code> section 17.1; <code>knowledge/specs/spec.kg-checker.md</code>; <code>tools/kg/kg.py</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Phone Agent repository, <code>knowledge/specs/spec.connectome.md</code> (CXN-R1 to R5), <code>spec.coggraph.md</code>; decisions <code>dec.D54</code>, <code>dec.S102</code>, <code>dec.S103</code> (commit <code>6f8b5c2</code>, 6 December 2026). <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Phone Agent repository, <code>spec.connectome.md</code> (CXN-R6 to R23 and Invariants), <code>spec.graph-freshness.md</code>, <code>spec.graph-ingress.md</code>, invariant <code>inv.I-9</code>; the claim law, commit <code>b1197b1</code> (7 December 2026); <code>daemon/.../domains/graph/premises.py</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Phone Agent repository, <code>knowledge/research/res.theme-36-life-graph-recall.md</code>, "Conflicting findings"; <code>spec.recall.md</code> RC-R25 to R27. See also <a href="what-carried-over.html">What carried over from Noesis</a>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Phone Agent repository, <code>knowledge/specs/spec.recall.md</code> and <code>spec.recall-proof.md</code> (planned); decision <code>dec.D63</code> (commit <code>224ff9d</code>); <code>res.src-ollama-cloud-embedding-recheck.md</code>; the phone embedder, decision <code>dec.S19</code>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-8">Phone Agent repository, <code>spec.tls-identity.md</code>, <code>spec.pairing-protocol.md</code> (PRT-R1 to R14), <code>spec.request-auth.md</code>, <code>spec.deamon-door.md</code> (DDR-R1 to R10), <code>knowledge/research/res.theme-60-paired-door.md</code>; commits <code>4fe14c6</code> (29 November), <code>820bb83</code> (5 December), <code>017358f</code> (6 December 2026). <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-9">Phone Agent repository, <code>knowledge/invariants/</code> (I-1 to I-9); threat discussion in the pairing and door specifications. <a href="#cite-9" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-10">Phone Agent repository, <code>spec.graph-recall.md</code> (RCL-B1 to B4), <code>spec.connectome.md</code> (CXN-B1), <code>spec.graph-ingress.md</code> (GIG-B1, B2). <a href="#cite-10" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="index.html">Phone Agent overview</a>
+      <a href="../research/index.html">All research pages</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>
