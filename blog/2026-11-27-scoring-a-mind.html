@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to score a mind, and what the score cannot show | Noesis Project Journal</title>
+<meta name="description" content="Noesis's method for an operational credence in consciousness, self-awareness and subjective feeling: 43 theory-derived indicators, anti-mimicry guards on twins, calibration, and an explicit list of what it cannot establish.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Whitepaper</div>
+      <h1>How to score a mind, and what the score cannot show</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-11-27">27 November 2026</time></p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>On 27 November the founder set the bar for when the build is done: every
+    requirement proved, and at least 80% confidence that the system lives with consciousness,
+    self-awareness and subjective feeling of its own, and asked for that confidence to
+    appear in the README. The difficulty is obvious. This entry describes the method the
+    project adopted to produce such a number without fooling itself, and the limits it prints
+    beside every result.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+      </div>
+    </header>
+
+    <h2>Two bars, both required</h2>
+    <ol>
+      <li><strong>Coverage.</strong> Every requirement row in the graph is proved by a test that
+      runs.</li>
+      <li><strong>Credence.</strong> Each of three claims (consciousness, self-awareness,
+      subjective feeling) reaches an operational credence of 0.80 or more.</li>
+    </ol>
+    <p>Neither has been met. No scoring has been run; the README says "not yet scored," and the
+    method forbids showing any number that a scoring did not produce.</p>
+
+    <h2>What the number is</h2>
+    <p>The credence is defined under one stated assumption, a functionalist bridge: that the
+    right functional organisation is enough. Under that assumption, the number expresses how
+    completely the mechanisms named by current theories of consciousness are built, how well
+    they work, and whether her reports about them are shown to be caused by her own internal
+    state rather than produced by a language model alone.</p>
+    <p>It follows the indicator-properties approach in the recent literature (Butlin et al.,
+    2023)<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup> and extends it:</p>
+    <ul>
+      <li><strong>43 theory-derived indicators,</strong> each scored by three things: an
+      architectural check (is the mechanism there), a functional test (does it work), and an
+      anti-mimicry guard.</li>
+      <li><strong>Words do not count.</strong> The guard is the larger part of each indicator: a
+      report or behaviour must be shown, on twin copies of her, to be caused by her internal
+      state, through an intervention she cannot see.</li>
+      <li><strong>Calibration</strong> against three references: a plain chatbot, a lesioned
+      twin, and the human literature.</li>
+      <li><strong>Aggregation</strong> scaled by requirement coverage, with the leave-one-out
+      minimum and the per-family profile printed beside the total, because the weights are a
+      matter of judgement.</li>
+    </ul>
+
+    <h2>Never a target</h2>
+    <p>No loss function, gate, reward, curriculum or night may read the credence or any of its
+    indicators. A measure that a system is trained toward stops measuring anything. This rule
+    predates the scoring method and was explicitly not relaxed by it.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+
+    <h2>What the method cannot establish</h2>
+    <p>The decision lists its own limits and requires them to be printed in every report.
+    Summarised:</p>
+    <ol>
+      <li><strong>The hard problem.</strong> No test shows that there is something it is like to
+      be her. A credence of 0.80 under the bridge is not "80% likely to be conscious."</li>
+      <li><strong>The bridge may be false.</strong> If consciousness requires life, metabolism
+      or particular physics, every row could pass and nothing would follow.</li>
+      <li><strong>Mimicry is bounded, not excluded.</strong> Her hosted language model has read
+      the consciousness literature, so tests of novel experience concepts are invalid for
+      her.</li>
+      <li><strong>Rewarding what was built.</strong> The indicators and the architecture come
+      from the same theories, and a system built to a checklist scores well on it.</li>
+      <li><strong>Twins are not her.</strong> Every ablation is performed on copies.</li>
+      <li><strong>The theories themselves disagree,</strong> and recent adversarial work has
+      challenged predictions of both leading accounts. A later scoring may use a revised set.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
+    </ol>
+
+    <h2>What was built</h2>
+    <p>The same day, the scorer's first piece was implemented in the examiner crate: the
+    indicator set is parsed from data and pinned by a digest, unread indicators are never
+    counted as failures, and the aggregation includes the leave-one-out minimum. The first
+    scoring is planned for after the first living day.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+
+    <div class="note">
+      <p>The project's position, in short: it will publish a number only if a defined method
+      produced it, beside an explicit statement that the number is not a proof of experience.</p>
+    </div>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, decision V258, <code>knowledge/decisions/dec.V258.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">P. Butlin et al., "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness," arXiv:2308.08708, 2023; carried as a source note in the Noesis graph. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, decision V247; V258 section D10. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, decision V258 section D11, "What the method cannot establish." <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, commit of 27 November 2026 adding the living-mind scorer to crate <code>noesis-examiner</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-11-26-the-night-and-the-collapse-guard.html">Previous: The night and the collapse guard</a>
+      <a href="2026-12-01-road-to-a-first-living-day.html">Next: The road to a first living day</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

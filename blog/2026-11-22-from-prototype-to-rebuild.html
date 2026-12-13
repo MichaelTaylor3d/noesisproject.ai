@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a Python prototype to a Rust rebuild | Noesis Project Journal</title>
+<meta name="description" content="How Noesis moved from a sprawling Python prototype of numbered cognitive systems to a simplified Rust design built from a single knowledge graph.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Progress Report</div>
+      <h1>From a Python prototype to a Rust rebuild</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-11-22">22 November 2026</time> · covers 5 to 22 November</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The current repository opens on 5 November 2026 with an import of an
+    existing Python workspace, the project's first version. Seventeen days later that version
+    was archived and a second one begun in Rust. This entry describes what the first version
+    was, what it taught, and why it was replaced.</p>
+      </div>
+    </header>
+
+    <h2>Version 1: a mind as numbered systems</h2>
+    <p>The first version modelled the mind as a growing set of numbered cognitive
+    <em>systems</em>, each specified in a "step map": attention, episodic memory, imagination,
+    inquiry, problem solving, volition, anticipation, reflection, affective integration,
+    mortality and survival, development, and many more. By 18 November the numbering had passed
+    sixty.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> Each system declared its parameters in a shared table, called the genome, and a
+    chain of generators turned specifications into code, tests and a wiki.</p>
+    <p>Two practices from that period carried forward:</p>
+    <ul>
+      <li><strong>Phenomena as tests.</strong> On 11 November the project wrote a coverage
+      catalogue of conditions drawn from research on consciousness, sentience and awareness, and
+      committed 48 of them as tests: 2 passing and 46 marked as expected failures. Making the
+      gaps visible as red tests became a habit.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
+      <li><strong>Citing the literature in the change itself.</strong> Behavioural changes in the
+      commit history name their sources: delay of gratification treated as a population tendency
+      (Mischel), procedural fairness softening a loss of trust (Tyler), loneliness raising a
+      hostile prior (Cacioppo and Cacioppo).</li>
+    </ul>
+
+    <h2>What long runs revealed</h2>
+    <p>Long simulated runs exposed interactions that no single system's tests caught. One
+    example from 16 November: a quiet mind that was lonely or lacked purpose would let its sense
+    of mortality saturate, take survival as its top urge, and live at maximum arousal until its
+    simulated end. The fix was to have the survival system read only the body's deficit (the
+    needs that keep the mind alive), not every unmet need; an ache for company is not a threat to
+    life.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup> The lesson generalised: a mind assembled from many locally sensible parts needs a
+    whole-system model, and runs long enough to see it fail.</p>
+
+    <h2>The turn on 22 November</h2>
+    <p>On 22 November the founder restated the mission in one sentence, gave the purpose behind
+    it, and asked for the next iteration to be written in Rust and "rebased on the most generic
+    simplified solution possible."<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup> The same day:</p>
+    <ul>
+      <li>the Rust workspace root was created and the first red tests were written for
+      expression, harness security and the soul runtime;</li>
+      <li>version 1 was archived as reference only (it left the working tree on 24 November,
+      kept under a tag);</li>
+      <li>the knowledge graph's schema was written, and the README became a "living
+      whitepaper" whose status sections are generated from the graph;</li>
+      <li>the soul model's architecture was specified, and a measurement spike began
+      (<a href="2026-11-23-measuring-the-soul-core.html">the next entry</a>).</li>
+    </ul>
+
+    <h2>What was kept</h2>
+    <p>The rebuild did not discard the research. The whole of version 1's research base was
+    carried into the new graph and placed where it belongs. By the project's own count that
+    base includes 2,161 human-likeness conditions in 102 domains, and about 94% of their 6,804
+    distinct sources are now notes in the graph.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup> A source gets its own verified note when a
+    design choice leans on it; until then, carried research is recorded as version 1 wrote it.</p>
+    <p>The commit history also shows the change of pace: under twenty commits a day in the
+    first week of November, then 458 on 22 November and 790 the day after, as the Rust build
+    and its test-first loop got under way.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, commit history, 5 to 18 November 2026 (step maps 29 to 64). <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, commit of 11 November 2026: the coverage catalogue's 48 conditions committed as tests, 2 passing and 46 expected failures. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, commits of 16 November 2026 on the survival system (conditions SV01 to SV10). <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, <code>knowledge/hubs/hub.mission.md</code> section 3; commits of 22 November 2026 creating the Cargo workspace and archiving version 1. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, <code>README.md</code> section 6, "The research base, in numbers"; <code>knowledge/hubs/hub.v1-research-map.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-11-22-why-build-a-mind-this-way.html">Previous: Why build a mind this way</a>
+      <a href="2026-11-23-measuring-the-soul-core.html">Next: Measuring the soul core</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

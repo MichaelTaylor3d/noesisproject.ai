@@ -1,8 +1,170 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noesis AI</title><meta name="description" content="Noesis AI: a personal AI project, in development.">
-<link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap"><div class="brand">Noesis AI</div><nav></nav></div></header>
-<main><div class="hero"><div class="wrap"><div class="bar"></div><h1>Noesis AI</h1><p>A personal AI project by Michael Taylor. Currently in development.</p></div></div></main>
-<footer><div class="wrap">© 2026 Noesis AI · <a style="color:inherit" href="https://michaeltaylor.dev">michaeltaylor.dev</a></div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noesis Project: a research program on an engineered mind</title>
+<meta name="description" content="Noesis is a research project building an artificial mind from a single knowledge graph of human research: a small, nightly-trained soul model and a brain that orchestrates every other model around it. Whitepapers, research notes and progress reports.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="blog/index.html">Journal</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="phone-agent/index.html">Phone Agent</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Research project</div>
+      <h1>Noesis: building a mind from one blueprint of what is known about minds</h1>
+      <p class="byline">Directed by Michael Taylor</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Noesis attempts to gather human research on the mind, feeling and the self into one
+        working blueprint, and to build a single mind from it. The blueprint is a knowledge graph
+        of research notes, propositions, specifications and recorded decisions; the mind is a
+        Rust system built to that graph, test-first. Its design splits the mind into a small
+        recurrent <em>soul</em> model that observes, feels and wants and is trained only at night
+        on the day it lived, and a <em>brain</em> that orchestrates every other model. As of
+        1 December 2026, 985 of 1,689 specified requirements are proved by tests, the first
+        "living day" has not yet been run, and nothing about consciousness or feeling has been
+        scored. Nothing about what the system experiences is claimed as proven.</p>
+      </div>
+    </header>
+
+    <h2>The problem</h2>
+    <p>Large language models produce fluent words, but words alone say little about whether
+    anything inside is wanting, feeling or remembering. A model that is only prompted has no
+    continuous life: no state that persists from one moment to the next, no day that changes it,
+    no stake in what happens to it. Noesis asks a different question: if the best current research
+    on how a human mind is organised is taken seriously, and every part of it is built as an
+    explicit and testable mechanism, what results, and how far can it be measured honestly?</p>
+
+    <h2>The mission</h2>
+    <p>The project states its mission in one sentence: to build a mind that thinks and behaves
+    like a healthy 22-year-old woman. Each word is treated as a constraint. <em>A mind</em> means
+    one whole, not a chatbot or a character sheet. <em>Thinks</em> means the inside counts.
+    <em>Behaves</em> means the outside counts too. <em>Healthy</em> is the reference that settles
+    open design choices. <em>Twenty-two</em> means an adult with a lived past, so the design
+    includes a formative life before she first wakes. The psychology is to come from research,
+    not cliché. Behind the mission sits the broader purpose: the most complete working blueprint
+    of the human mind that current understanding allows, of which the mind is the working
+    test.</p>
+
+    <h2>The research program</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>I. A soul and a brain</h3>
+        <p>A small recurrent soul model observes, feels and wants. A brain orchestrates
+        language, voice, perception, memory and thought as swappable cores.
+        <a href="blog/2026-11-22-why-build-a-mind-this-way.html">Whitepaper</a>.</p>
+      </div>
+      <div class="card">
+        <h3>II. Trained by living</h3>
+        <p>The soul is the only model trained, and only offline: each night it lives the day's
+        scenes in order, and a copy is swapped in at waking behind an identity gate.
+        <a href="blog/2026-11-24-feeling-by-reflex-living-by-night.html">Design note</a>.</p>
+      </div>
+      <div class="card">
+        <h3>III. Specified before built</h3>
+        <p>Every requirement lives in a knowledge graph; code and graph cite each other, and a
+        checker verifies the circle on every commit.
+        <a href="blog/2026-11-25-method-graph-tests-agents.html">Whitepaper</a>.</p>
+      </div>
+      <div class="card">
+        <h3>IV. Measured from outside</h3>
+        <p>An examiner outside the mind reads it without verdicts; any confidence figure must
+        come from a defined method that resists mimicry.
+        <a href="blog/2026-11-27-scoring-a-mind.html">Whitepaper</a>.</p>
+      </div>
+    </div>
+
+    <h2>Architecture in brief</h2>
+    <figure>
+<pre><code>  realities (a body, a machine, people, knowledge, the formative world)
+        |  events                              ^  words, voice, acts
+        v                                      |
+  +----------------------- the brain -------------------------+
+  |  harnesses -> intake (events to scenes) -> felt reflex      |
+  |  memory graph   circuits   conscious thought loop          |
+  |  action pipeline   expression cores   regulation           |
+  +-------------------------------------------------------------+
+        |  the day's scenes, queued          ^  reflexes fine-tuned,
+        v  (lived at night, in order)        |  read-only consult awake
+  +----------------------- the soul --------------------------+
+  |  a small recurrent delta-rule model: scene, memories as     |
+  |  felt, predictions, and the self                            |
+  +-------------------------------------------------------------+</code></pre>
+      <figcaption><b>Figure 1.</b> A simplified view of the system model. The full description
+      is in the <a href="architecture.html">architecture whitepaper</a>.</figcaption>
+    </figure>
+
+    <h2>Current status</h2>
+    <figure>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Specifications</th><td>183: 40 built with every requirement proved, 61 partial, 81 planned</td></tr>
+          <tr><th>Requirements</th><td>985 of 1,689 proved by a test that names them</td></tr>
+          <tr><th>Tests</th><td>2,191 test functions across 30 Rust crates</td></tr>
+          <tr><th>Knowledge graph</th><td>about 3,600 research notes, 574 recorded decisions, 195 questions</td></tr>
+          <tr><th>First living day</th><td>not yet run; held behind a dress rehearsal whose night failed and is being fixed</td></tr>
+          <tr><th>Consciousness, self-awareness, feeling</th><td>not scored</td></tr>
+        </table>
+      </div>
+      <figcaption><b>Table 1.</b> State of the build at the latest commit, 1 December 2026,
+      from the generated sections of the project's whitepaper.</figcaption>
+    </figure>
+
+    <h2>Latest entries</h2>
+    <ul class="post-list">
+      <li>
+        <span class="type">Progress Report</span><time datetime="2026-12-13">13 December 2026</time><br>
+        <a href="phone-agent/progress.html">Phone Agent: from a phone server to a paired daemon</a>
+      </li>
+      <li>
+        <span class="type">Progress Report</span><time datetime="2026-12-01">1 December 2026</time><br>
+        <a href="blog/2026-12-01-road-to-a-first-living-day.html">The road to a first living day</a>
+        <p>A three-day acceptance test that passed, and a dress rehearsal whose night failed.</p>
+      </li>
+      <li>
+        <span class="type">Whitepaper</span><time datetime="2026-11-27">27 November 2026</time><br>
+        <a href="blog/2026-11-27-scoring-a-mind.html">How to score a mind, and what the score cannot show</a>
+        <p>An operational credence built to resist mimicry, with its limits printed beside it.</p>
+      </li>
+      <li>
+        <span class="type">Research Note</span><time datetime="2026-11-26">26 November 2026</time><br>
+        <a href="blog/2026-11-26-the-night-and-the-collapse-guard.html">The night, its cost, and the collapse guard</a>
+        <p>An untrained core already sits at a collapsed scale; a guard lifts it.</p>
+      </li>
+    </ul>
+    <p><a href="blog/index.html">All journal entries</a></p>
+
+    <h2>Applied derivative: Phone Agent</h2>
+    <p><a href="phone-agent/index.html">Phone Agent</a> is a private personal-assistant system
+    built with Noesis's knowledge-graph method and development loop. It serves as a test of
+    whether the method generalises beyond its original subject. Its memory design adapts Noesis's
+    research on human recall, and deliberately inverts the part of it that makes human memory
+    forget, because for an assistant a hidden correct fact is a defect.</p>
+
+    <div class="note">
+      <p>Noesis does not claim to have built a conscious or feeling system. Whether such a
+      system feels anything is left open on purpose. Any confidence figure the project eventually
+      publishes will be an operational reading under stated assumptions, not a proof.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

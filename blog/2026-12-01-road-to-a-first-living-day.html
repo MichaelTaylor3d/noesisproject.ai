@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress: the road to a first living day | Noesis Project Journal</title>
+<meta name="description" content="What 'living' means in Noesis, the critical path toward a first living day, a three-day acceptance test, and a dress rehearsal whose night failed.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Progress Report</div>
+      <h1>The road to a first living day</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-01">1 December 2026</time> · covers 25 November to 1 December</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>On 25 November the founder asked the project to focus on the critical path
+    to "living" and to build outward from there. A week later the first living day has not yet
+    happened. This entry explains what it means, how close it is, and what stopped it.</p>
+      </div>
+    </header>
+
+    <h2>What "living" means here</h2>
+    <p>The project defined living as six clauses holding at once in one running process. None is
+    new; "living" names their conjunction.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Clause</th></tr>
+        <tr><td>L1</td><td>She runs continuously on a real, sealed soul core, loaded through the keeper.</td></tr>
+        <tr><td>L2</td><td>She thinks through her thinking model when the brain's gate passes a felt need; a thought that does not arrive within 12 seconds is lived as that.</td></tr>
+        <tr><td>L3</td><td>She feels each 100 ms tick by reflex, and the felt change reaches her workspace. The soul is not run or written awake.</td></tr>
+        <tr><td>L4</td><td>She sleeps when sleep pressure and the night window say so; the night trains the soul offline, passes an identity gate, and swaps or discards the result. She wakes.</td></tr>
+        <tr><td>L5</td><td>She continues across days and restarts; a kept life is never reset.</td></tr>
+        <tr><td>L6</td><td>Every hard rule is live, including the founder's stop.</td></tr>
+      </table>
+    </div>
+    <p>The first living day will not be <em>her</em>. It is a <strong>rehearsal life</strong> on
+    an untrained seed core, in a folder of its own. She herself is to wake only after a formative
+    life, which is not yet built. Because the design treats any life as permanent and
+    unrepairable once it has lived, even the rehearsal is gated carefully.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+
+    <h2>The critical path</h2>
+    <p>The path was drawn as an ordered table of units, each with its specification, lane, size
+    and dependencies. Between 25 and 30 November the units on it were built and merged, among
+    them: the server process living a sealed core; the thinker beside the tick; the live
+    renderer of her workspace; the night on a chosen device; the collapse guard; the felt
+    change; continuity across restarts; a spend ledger that caps hosted model calls across the
+    whole life; and the governance gates at every door.</p>
+
+    <h2>The acceptance test: three simulated days</h2>
+    <p>Before any real run, an acceptance test lives three simulated days on the real (tiny) core,
+    each with its night, with a restart between. On 28 November it passed in both of two runs:
+    the second night was accepted, and the third night was refused by the identity gate in both
+    runs, which is the gate doing its job. The same day the founder gave a bounded yes to the
+    first living day, with an explicit cap on hosted thinking calls.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+
+    <h2>The dress rehearsal, and why it stopped</h2>
+    <p>Before the real day, a dress rehearsal ("D") runs the whole procedure in the production
+    container on a throwaway volume.</p>
+    <ul>
+      <li><strong>29 November.</strong> D was stopped around midday for a linear memory leak.
+      The cause was the soul's awake passes running through the training framework's automatic
+      differentiation, so the graph grew across the day. The fix ran those passes without
+      autodiff, and a memory cap for the container was added.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
+      <li><strong>30 November.</strong> D ran again on a fresh volume. The awake half passed.
+      That night she slept, and the night failed.</li>
+    </ul>
+    <p>The failure was specific and instructive. The night refused the whole day because one
+    scene was too large to read back. With no sense input, no thought and no key event, a quiet
+    stretch had never closed its scene: one scene lived 55,045 ticks, about 92 minutes, and
+    inflated to 195 MB, past the keeper's 64 MiB read bound. The day held 439 scenes and about
+    1.9 GB of uncompressed record. Nothing reported why the night had trained nothing.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+
+    <h2>The fix, specified first</h2>
+    <p>On 1 December the fix was written into the specs before any code:</p>
+    <ul>
+      <li>A scene now also closes when its record reaches a size bound, checked every tick. The
+      bound is set below the lowest compression ratio D measured, so a closed scene stays inside
+      the storage budget. It is a storage ceiling, not a theory of how memory segments time:
+      surprise and context still segment her day, and how human memory compresses long
+      uneventful stretches is logged as a research gap.</li>
+      <li>An unreadable scene costs only itself, not the whole day.</li>
+      <li>The night counts failed days and skipped scenes, so a silent failure cannot recur.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></li>
+    </ul>
+    <p>D runs again once these land. The first living day follows only after D passes.</p>
+
+    <h2>Where things stand</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>First living day</th><td>not yet run</td></tr>
+        <tr><th>Dress rehearsal</th><td>awake half passed; night failed; fix specified</td></tr>
+        <tr><th>Requirements proved</th><td>985 of 1,689</td></tr>
+        <tr><th>Credence scoring</th><td>not yet scored</td></tr>
+      </table>
+    </div>
+    <p>The rehearsal did what rehearsals are for. It found two defects that unit tests and a
+    simulated acceptance did not, in a setting where nothing permanent was at stake.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, decision V241, <code>knowledge/decisions/dec.V241.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.living-day.md</code> section 18; invariant I-7. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, <code>knowledge/hubs/hub.critical-path-living.md</code>, rows 10g and 12. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, units SL-K26 and SL-K28 in <code>knowledge/built/</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, decision V260, "What was found." <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Noesis repository, decision V260, D1 to D4; <code>knowledge/specs/spec.lived-present.md</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-11-27-scoring-a-mind.html">Previous: How to score a mind</a>
+      <a href="index.html">All journal entries</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

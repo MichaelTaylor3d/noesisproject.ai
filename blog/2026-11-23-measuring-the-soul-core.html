@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings: measuring the soul core in a spike | Noesis Project Journal</title>
+<meta name="description" content="What a two-day measurement spike found about a small recurrent delta-rule model as the core of the soul: recall without an optimiser, a stable state, and consolidation by nightly replay.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Research Note</div>
+      <h1>Measuring the soul core in a spike</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-11-23">23 November 2026</time> · covers spike steps 0 to 3b, 22 to 23 November</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Before committing to a model for the soul, the project built a throwaway
+    version of it and measured whether it could do what the design needs. The results are
+    recorded as findings in the knowledge graph. They were measured once, on one machine, mostly
+    on a synthetic world, and the project marks them that way.</p>
+      </div>
+    </header>
+
+    <h2>The candidate</h2>
+    <p>The proposed soul core is a small recurrent model built on the <em>delta rule</em>: a
+    fast-weight state that is written each tick in closed form, so that an association is
+    learned the moment it is seen, with no optimiser step. The state is split into four banks
+    (self, scene, memory and prediction). The model's slow weights are not trained while it is
+    awake; they are trained offline by replaying the day. The spike was written in Rust on the
+    <code>burn</code> deep-learning framework.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+
+    <h2>Step 0: can it be trained at all, in time?</h2>
+    <p>The pass condition was a billion training steps within two weeks on a single laptop
+    GPU. At the larger test size (about 26 million parameters), with 128 parallel streams of 32
+    steps, training ran at about 2,000 ticks per second, or roughly 5.6 days per billion steps.
+    The more useful finding was <em>why</em>: the cost was per operation, not per parameter. A
+    model less than half the size ran at the same rate. Throughput came from running many
+    streams side by side, bounded by memory.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+
+    <h2>Step 1: does the state behave?</h2>
+    <ul>
+      <li><strong>One exposure is recalled exactly,</strong> with no optimiser, and the newest
+      association always wins. A single 64-by-64 head held about 16 random associations cleanly
+      and degraded gracefully beyond 64.</li>
+      <li><strong>The state does not drift.</strong> On an untrained core fed random input for
+      100,000 ticks with no reset, each bank's norm settled at its own level and stayed flat.</li>
+      <li><strong>Forking is cheap.</strong> A complete copy of the state was about 0.6 MB, and a
+      fork left its source bit-identical. This matters because the design probes and tests her
+      on forks of her state.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
+    </ul>
+
+    <h2>Step 2: does it stay useful?</h2>
+    <p>With one architectural addition (a token shift), the trained state learned each
+    stream's rules and stayed useful over 100,000 ticks with no reset. Unit-length keys turned
+    out to be required. A rule was also adopted for measurement: learning in the state is
+    measured on a frozen core, so that slow-weight training cannot masquerade as it.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+
+    <h2>Step 3: does a night of sleep consolidate a day?</h2>
+    <p>A trained core lived one frozen "day" across 64 streams, and a shadow copy was then
+    trained on the replayed day and swapped in, as the design's nights will do. After one
+    replay, a first meeting with the day's rules was 12 to 14% less surprising than with fresh
+    rules, even with the fast state cleared; after four replays, 21 to 25%. What had been learned
+    awake had moved into the slow weights.</p>
+    <p>A functional anchor, which penalises change to the readout of a fixed set of probes
+    standing in for "who she is", held those probes almost perfectly still at no cost to
+    consolidation. The step also found a new risk: replaying one day alone eroded the state's
+    ability to learn new rules, while interleaving other material preserved it. A follow-up
+    (step 3b) found that an importance-weighted alternative kept learning but stopped
+    consolidation; the best night at that point was day replay with the functional anchor, four
+    passes.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+
+    <h2>Framework choice</h2>
+    <p>Later measurements compared GPU backends. On one driver, CUDA was no faster than Vulkan
+    because the rate was set on the host, with the GPU under 10% busy; on a newer driver a
+    different Rust framework trained several times faster but used more memory. The founder
+    chose to stay with <code>burn</code>, and the decision is recorded with its evidence.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+
+    <h2>What this does and does not show</h2>
+    <p>The spike shows that the chosen mechanism has the basic properties the design relies on:
+    one-shot writing, a stable long-running state, cheap forks, and consolidation by replay with
+    a protected identity. It does not show that such a model can hold the essence of a person;
+    that remains the first of the project's open questions.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, <code>knowledge/specs/spec.soul-model-architecture.md</code> and <code>knowledge/specs/spec.soul-model-spike.md</code>; crate <code>noesis-core-spike</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, finding F23, <code>knowledge/research/res.F23.md</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, finding F24, <code>knowledge/research/res.F24.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, finding F33 and steward decision SP-49. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, findings F34 and F36, <code>knowledge/research/res.F34.md</code>, <code>res.F36.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Noesis repository, findings F35 and F37; decision V169. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-11-22-from-prototype-to-rebuild.html">Previous: From a prototype to a rebuild</a>
+      <a href="2026-11-24-feeling-by-reflex-living-by-night.html">Next: Feeling by reflex, living by night</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Agent | Noesis Project</title>
+<meta name="description" content="Phone Agent, a side project built on Noesis's methods and memory research: a private personal-assistant system with an encrypted tool server on a phone and a home daemon as its system of record.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="index.html" aria-current="page">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Whitepaper</div>
+      <h1>Phone Agent</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · state as of the latest commit</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Phone Agent is a private personal-assistant system for one user, started on
+    29 November 2026. It is not a mind and does not try to be one. It is included here because it
+    was built with the methods developed for Noesis, and because its memory design is a deliberate,
+    documented adaptation of Noesis's research on recall.</p>
+      </div>
+    </header>
+
+    <h2>What it is</h2>
+    <p>The founding request was small: a native Android app that runs in the background on a
+    phone and that an AI coding assistant on a desktop can reach over encrypted MCP (the Model
+    Context Protocol), proven end to end by a single "hello world" tool.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The same day it grew
+    into a launcher and day guide for the phone, with a store of the owner's own data (calendar,
+    notes, to-dos, messages and documents) that AI tools can read and propose changes to.</p>
+    <p>On 5 December the design was turned around. The centre of the system moved to a
+    background service (the <em>daemon</em>) on the owner's home computer, which becomes the
+    system of record and hosts the AI sessions. The phone becomes its paired interface and the
+    source of what only a phone can sense. That migration is in progress.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+
+    <h2>Architecture</h2>
+    <figure>
+<pre><code>desktop AI clients ── HTTPS, pinned certificate + bearer token ──▶ phone: MCP server
+                                                                       │
+phone (paired UI) ── mutual TLS, both sides pinned, after QR pairing ──▶ home daemon
+                                                                       │
+                                     store · runtime knowledge graph · connectors ·
+                                     AI sessions · background agent · recall</code></pre>
+      <figcaption><b>Figure 1.</b> The two doors: the phone's MCP server as built, and the daemon it now forwards to.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>The phone app.</strong> Kotlin on the Android framework APIs, without the usual
+      support libraries. A hand-written TLS server exposes MCP tools; a foreground service keeps
+      it alive, with a placeholder VPN that carries no traffic so the system shows an always-on
+      indicator. Its interface follows a design system that is itself specified in the graph.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
+      <li><strong>The daemon.</strong> A per-user service in Python. It holds the store and a
+      runtime knowledge graph, the connectors to the owner's own accounts, long-running AI
+      sessions that can be resumed, and a background agent that reads incoming sources and
+      proposes events and reminders.</li>
+      <li><strong>The runtime graph.</strong> Called the <em>connectome</em>, after Noesis: a
+      root graph of identities, sources, episodes and claims, a content-addressed graph of
+      documents, and child graphs hung from anchor pages, sharing one id space. Every fact is a
+      claim anchored to spans of whole source documents, with confidence computed from its
+      sources and disagreements kept side by side. One ingress is the only way to write to it.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
+      <li><strong>Recall.</strong> A single entry point that fuses several retrieval channels
+      (full-text search, dense vectors, one hop of graph spread, temporal templates) by reciprocal
+      rank and returns a cited brief. This is specified and only partly built.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></li>
+    </ul>
+
+    <h2>Rules that cannot be bypassed</h2>
+    <ul>
+      <li>Every request is authenticated in constant time before any of it is parsed; clients
+      trust only a pinned certificate, and there is no plaintext path.</li>
+      <li>The user's stop always works.</li>
+      <li>Every write an AI tool requests is a pending action confirmed on the phone.</li>
+      <li>Money moves only after the user explicitly confirms that exact payment or purchase on
+      the phone, with fresh device authentication.</li>
+      <li>Personal data never leaves the owner's own devices and accounts except by a path the
+      owner authorised, and secrets are never logged, printed or committed.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></li>
+    </ul>
+
+    <h2 class="unnumbered">Read more</h2>
+    <ul class="post-list">
+      <li>
+        <time datetime="2026-11-29">29 November 2026</time>
+        <a href="what-carried-over.html">What carried over from Noesis, and what was changed on purpose</a>
+        <p>The method transferred whole; the model of human memory transferred with one deliberate inversion.</p>
+      </li>
+      <li>
+        <time datetime="2026-12-13">13 December 2026</time>
+        <a href="progress.html">From a phone server to a paired daemon</a>
+        <p>Two weeks of progress from the commit history, including an experiment in skipping tests that was reverted within the hour.</p>
+      </li>
+    </ul>
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Phone Agent repository, <code>knowledge/hubs/hub.mission.md</code>; decision D1. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Phone Agent repository, decision D51; <code>knowledge/specs/spec.system.md</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Phone Agent repository, <code>knowledge/hubs/hub.architecture.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Phone Agent repository, <code>knowledge/specs/spec.connectome.md</code>, <code>spec.coggraph.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Phone Agent repository, <code>knowledge/specs/spec.recall.md</code>, <code>spec.graph-recall.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Phone Agent repository, <code>knowledge/invariants/</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

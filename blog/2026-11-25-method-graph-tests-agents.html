@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method: a knowledge graph as the specification, tests as proof, agents as the team | Noesis Project Journal</title>
+<meta name="description" content="How Noesis is built and checked: a knowledge graph that is the normative design, requirements proved by named tests, twice-daily reconcile audits, and a team of AI agents under a written process.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Whitepaper</div>
+      <h1>Method: the graph is the specification, tests are the proof</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-11-25">25 November 2026</time> · the day the first reconcile audits ran</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>A project that tries to encode a theory of mind in code has a particular
+    failure mode: the theory, the specification and the code drift apart, and nobody can say
+    which one is true. Most of Noesis's process exists to prevent that drift, or at least to make
+    it visible.</p>
+      </div>
+    </header>
+
+    <h2>One knowledge graph, and it is normative</h2>
+    <p>The design lives in a graph of small Markdown notes, each with a stable id and typed
+    links. The note types are:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Type</th><th>What it holds</th><th>Count (1 Dec)</th></tr>
+        <tr><td>research</td><td>sources and findings, each with a verification mark</td><td>3,602</td></tr>
+        <tr><td>decisions</td><td>every directive and design decision, with the words behind it</td><td>574</td></tr>
+        <tr><td>concepts</td><td>defined terms</td><td>375</td></tr>
+        <tr><td>questions</td><td>open and resolved questions</td><td>195</td></tr>
+        <tr><td>specs</td><td>requirements as numbered rows, with status</td><td>183</td></tr>
+        <tr><td>propositions</td><td>the philosophy, each with sources, opposing views and a confidence</td><td>75</td></tr>
+        <tr><td>invariants</td><td>hard rules that live outside any model's weights</td><td>15</td></tr>
+      </table>
+    </div>
+    <p>The rule is spec first: change the graph, then build the code to it. Code that
+    contradicts a spec is a defect even if it works.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+
+    <h2>The circle is checked by a tool</h2>
+    <p>Notes and code cite each other: a spec lists the symbols that implement it, and the code
+    names the requirement rows it serves. A checker, itself a crate in the workspace, verifies
+    that circle, regenerates the status sections of the README from the graph, and answers an
+    impact query in both directions (what a change to this note or this function touches).
+    A requirement counts as <em>proved</em> only when a test that actually runs names it. At the
+    latest count, 985 of 1,689 requirements are proved, and the tool lists every one that is
+    not.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+
+    <h2>Test first, and visible in the history</h2>
+    <p>Every unit is built red, then green. The commit history shows it directly: a commit
+    titled "(red)" adding a failing test, followed by one titled "(green)" making it pass. Before
+    any commit, four gates must pass: formatting, the linter with warnings as errors, the full
+    test suite, and the graph check.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p>Measurement work follows the same discipline at a larger scale. Expensive questions are
+    first answered by a spike whose results are written up as findings with stated strength
+    ("measured once on one machine") before the main code depends on them.</p>
+
+    <h2>A team of agents under a written process</h2>
+    <p>Most engineering is carried out by AI coding agents with defined roles, chosen by the
+    lowest-cost model that can do each job reliably:</p>
+    <ul>
+      <li>a <strong>steward</strong> that orchestrates, reads reports and decides open
+      questions;</li>
+      <li>a <strong>soul architect</strong> and a <strong>system architect</strong> that plan
+      units of work, using the strongest available reasoning model;</li>
+      <li><strong>lane implementers</strong> that build a unit test-first to its plan, with at
+      most two code lanes running at once;</li>
+      <li>an <strong>integration reviewer</strong> that approves a change or sends it back;</li>
+      <li>a <strong>test runner</strong>, a <strong>merge keeper</strong>, and graph encoders
+      for research and documentation work.</li>
+    </ul>
+    <p>Scheduled jobs keep the whole honest: a reconcile audit twice a day compares every spec
+    with the code and every directive with the design, and a fix pass follows each one.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup> The
+    first audits ran on 25 November; there had been thirteen by 1 December.</p>
+
+    <h2>Decisions without waiting, but never without a record</h2>
+    <p>On 24 November the founder delegated open decisions to the steward: decide, record the
+    decision, and continue, with every such decision overridable. The result is a large, dated
+    decision log in which each choice states who made it, on what evidence, and that the founder
+    may override it. Only a short list of actions requires explicit confirmation: anything
+    irreversible or outward-facing, spending, secrets, and the hard rules.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+
+    <h2>Feeding the agents the right context</h2>
+    <p>A graph of several thousand notes is too large to hand to any agent whole. The checker
+    therefore builds <em>context packs</em>: a selection of notes, rows and code items for a
+    given unit of work, at three levels of detail. Pack quality is measured against hand-labelled
+    gold sets; on 1 December the packs recalled 87 of 114 must-have items. That is a working
+    number, recorded as such, and tuning proceeds one change at a time against a held-out set.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+
+    <h2>Why this much process</h2>
+    <p>The goal is not ceremony. It is that, at any moment, someone can ask "why does the system
+    do this?" and follow a chain of links from the code to a requirement, to a decision in the
+    founder's words, to the research that grounds it, and see what is proved and what is not.
+    For a project whose central claims are about minds, that traceability is the main defence
+    against fooling itself.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, <code>knowledge/SCHEMA.md</code>; counts from the generated section of <code>README.md</code> at the commit of 1 December 2026. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.kg-checker.md</code>; decision V195. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, <code>knowledge/process/process.tdd.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, <code>CLAUDE.md</code> (roles, models and cadences); <code>knowledge/process/</code> reconcile audits of 25 November to 1 December 2026. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, decision V213, <code>knowledge/decisions/dec.V213.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.kg-context.md</code> and its children; decision V259. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-11-24-feeling-by-reflex-living-by-night.html">Previous: Feeling by reflex, living by night</a>
+      <a href="2026-11-26-the-night-and-the-collapse-guard.html">Next: The night and the collapse guard</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

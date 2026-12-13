@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings: the night, its cost, and the collapse guard | Noesis Project Journal</title>
+<meta name="description" content="Measurements of the soul's nightly training: how long a night takes, why an untrained core sits at a collapsed scale, and what a collapse guard does about it.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../phone-agent/index.html">Phone Agent</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Research Note</div>
+      <h1>The night, its cost, and the collapse guard</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-11-26">26 November 2026</time> · covers measurements of 25 and 26 November</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Once the design committed to training the soul only at night, the night
+    became the most important process to understand. Three findings from these days shaped how
+    the first life will be run. Each is measured on one seed and, for the collapse work, on the
+    spike's synthetic world; the project claims nothing past its tables.</p>
+      </div>
+    </header>
+
+    <h2>How long a night takes</h2>
+    <p>A bounded set of runs measured the night's throughput and memory at several model sizes.
+    On the CPU, one stream trained roughly 18 to 250 deltas per second depending on size. Four
+    replay passes over a day of 100,000 deltas would take about 27 minutes at the smaller working
+    size, and about six hours at the largest size the host could hold, before the night's other
+    work. The largest size's night held about 11 GB of memory.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>A consequence: the first life's nights are run on the CPU. The project decided that no
+    life that counts trains a night on a GPU until both GPU paths pass in a release build on the
+    host, and the small seed's night fits comfortably on the CPU.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+
+    <h2>An untrained core is already collapsed</h2>
+    <p>The worry about self-training models is <em>representational collapse</em>: a model that
+    learns to predict its own latent targets can make the problem trivial by shrinking them
+    towards a constant. The experiment ran thirty one-stream nights from a fresh seed, with and
+    without a <em>collapse guard</em> (a penalty on the shape of a batch of targets drawn across
+    the night's replay).</p>
+    <p>The surprising result was that the unguarded latent did not collapse over thirty nights,
+    because it did not need to: a fresh seed's targets already sat at a collapsed scale (mean
+    variance per dimension about 0.003 at the working size), and the night as built left them
+    there. With the guard, the targets' variance rose to around 0.9 within ten nights, and the
+    effective rank roughly doubled.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+
+    <figure>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Night</th><th>Guarded: variance</th><th>Guarded: rank</th><th>Unguarded: variance</th><th>Unguarded: rank</th></tr>
+          <tr><td>1</td><td>0.26</td><td>24.3</td><td>0.003</td><td>23.8</td></tr>
+          <tr><td>5</td><td>0.70</td><td>39.5</td><td>0.003</td><td>23.9</td></tr>
+          <tr><td>10</td><td>0.80</td><td>43.6</td><td>0.003</td><td>23.8</td></tr>
+          <tr><td>25</td><td>0.88</td><td>48.8</td><td>0.003</td><td>23.8</td></tr>
+        </table>
+      </div>
+      <figcaption><b>Figure 1.</b> Shape of the latent targets after successive one-stream nights at the working
+      size (64 latent dimensions), from the project's finding of 25 November. One seed, one
+      synthetic world.</figcaption>
+    </figure>
+
+    <p>The design consequence was immediate. Because a life is permanent and cannot be repaired,
+    the guard belongs at the very start of a life: the first life's nights carry it by order.
+    When the guard was put into the real nightly code, a seed's first guarded night lifted its
+    targets' variance 4 to 14 times at both sizes tested.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+
+    <h2>A check that was reading its own homework</h2>
+    <p>The same work exposed a measurement defect. Each night has a <em>stopping check</em>
+    that keeps a training pass only if the soul's ability to learn has not fallen. After the
+    first night, the check kept no pass on most nights, guarded or not. The cause: it was being
+    evaluated on the very scenes the passes had just trained on. The fix, specified and merged
+    over the following days, holds out a fixed share of each day's scenes that the night never
+    trains on, and reads only those.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+
+    <h2>A seed for every soul</h2>
+    <p>Also on 26 November, the founder asked for a base level of soul training before any life:
+    one canonical, versioned, signed seed that every new soul is born from as a copy. This is
+    specified but not built. The first rehearsal life still starts from an untrained core, and
+    its night readings are recorded as never being a baseline for a seeded life.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Noesis repository, finding F43, <code>knowledge/research/res.F43.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.night-device.md</code> section 17; decision V240; reconcile audit of 26 November 2026. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Noesis repository, finding F44, <code>knowledge/research/res.F44.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Noesis repository, finding F46; <code>knowledge/specs/spec.night-collapse-guard.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis repository, <code>knowledge/specs/spec.night-run.md</code> (rows SL-R52, SL-R53). <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Noesis repository, decision V244; <code>knowledge/specs/spec.seed-soul.md</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-11-25-method-graph-tests-agents.html">Previous: Method</a>
+      <a href="2026-11-27-scoring-a-mind.html">Next: How to score a mind</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>
