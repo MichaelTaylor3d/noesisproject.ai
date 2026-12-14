@@ -76,8 +76,8 @@
         <tr><td>Notes</td><td>5,311</td></tr>
         <tr><td>Specifications</td><td>183: 40 built, 61 partial, 81 planned, 1 superseded</td></tr>
         <tr><td>Requirement rows</td><td>1,689, of which 985 proved (58%)</td></tr>
-        <tr><td>Research notes</td><td>3,602; none ungrounded (1,806 grounded directly, 1,791 through a theme, 3 set aside by decision)</td></tr>
-        <tr><td>Code</td><td>30 crates, 434 source files, about 2,238 test functions</td></tr>
+        <tr><td>Research notes</td><td>3,602: 3,600 active and 2 superseded; of the active, none ungrounded (1,806 grounded directly, 1,791 through a theme, 3 set aside by decision)</td></tr>
+        <tr><td>Code</td><td>30 crates, 434 source files, 2,191 test functions</td></tr>
       </table>
     </div>
 
@@ -303,7 +303,8 @@ flowchart TB
   ROOT --&gt; D10["social · 4"] &amp; D11["learning · 29"] &amp; D12["governance · 7"] &amp; D13["tooling · 19"]
 </pre>
       <figcaption><b>Figure 4.</b> The thirteen domains and the number of specifications in each
-      subtree, including the domain node.</figcaption>
+      subtree, including the domain node: 181 in all, 182 with the root. The one superseded
+      specification, <code>spec.build-order</code>, has left the tree, which makes 183.</figcaption>
     </figure>
     <p>Above the root stand two frames: 24 base assumptions (A1 to A24), each marked as an axiom, a
     hypothesis or a rule, and 12 target emergent properties (E1 to E12). Every specification's
@@ -320,7 +321,7 @@ flowchart TB
     (excitatory, inhibitory, modulatory, dividing, or none), what it acts on, its strength, a
     timescale band (T1 to T7), an evidence grade (A to D, or U), and what in the system realizes it. Rows are organized by level, from W1 (lived experience) to W5 (local circuits and
     neuromodulators). On 1 December the web held 54 nodes and 683 influence rows, graded A 65,
-    B 249, C 130, D 219 and U 3.</p>
+    B 249, C 130, D 219 and U 3, with 17 not yet graded.</p>
 
     <h2>Feeding the graph to agents: context packs</h2>
     <p>A graph of several thousand notes is too large to hand to any agent whole. Given a target (a

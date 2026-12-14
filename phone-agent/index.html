@@ -57,8 +57,8 @@
     <h2>What it is</h2>
     <p>The founding request was small: a native Android app that runs in the background on a
     phone and that an AI coding assistant on a desktop can reach over encrypted MCP (the Model
-    Context Protocol), proven end to end by a single "hello world" tool.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The same day it grew
-    into a launcher and day guide for the phone, with a store of the owner's own data (calendar,
+    Context Protocol), proven end to end by a single "hello world" tool.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The same day it was
+    redirected toward a launcher and day guide for the phone, built over the next two days, with a store of the owner's own data (calendar,
     notes, to-dos, messages and documents) that AI tools can read and propose changes to.</p>
     <p>On 5 December the design was turned around. The center of the system moved to a background service (the <em>daemon</em>) on the owner's home computer, which becomes the system of record and hosts the AI sessions. The phone becomes the daemon's paired interface and the source of what only a phone can sense. That migration is in progress.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
 
@@ -89,7 +89,7 @@ flowchart TB
       sources and disagreements kept side by side. One ingress is the only way to write to it.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
       <li><strong>Recall.</strong> A single entry point that fuses several retrieval channels
       (full-text search, dense vectors, one hop of graph spread, temporal templates) by reciprocal
-      rank and returns a cited brief. It is specified and only partly built.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></li>
+      rank and returns a cited brief. It is specified but not yet built.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></li>
     </ul>
 
     <h2>Rules that cannot be bypassed</h2>
@@ -130,7 +130,7 @@ flowchart TB
         <li id="ref-3">Phone Agent repository, <code>knowledge/hubs/hub.architecture.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
         <li id="ref-4">Phone Agent repository, <code>knowledge/specs/spec.connectome.md</code>, <code>spec.coggraph.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
         <li id="ref-5">Phone Agent repository, <code>knowledge/specs/spec.recall.md</code>, <code>spec.graph-recall.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Phone Agent repository, <code>knowledge/invariants/</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Phone Agent repository, <code>knowledge/invariants/</code>; the pending-action rule, <code>spec.mcp-tools.md</code> and <code>spec.tool-layer.md</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

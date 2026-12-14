@@ -57,7 +57,7 @@
 
     <h2>Scale and state</h2>
     <p>The repository was started on 29 November 2026. At the commit read for this report
-    (13 December) it holds 190 live specifications (52 built, 86 partial, 52 planned) and
+    (13 December) it holds 191 specifications, 190 live (52 built, 86 partial, 52 planned) and one superseded, and
     6,024 test functions across the phone modules, the daemon, the knowledge-graph checker,
     the desktop scripts, sidecar apps and agent tooling. On 5 December the design was turned
     around: the center moved from the phone to a daemon on the owner's home computer, and that
@@ -299,6 +299,7 @@ sequenceDiagram
         <tr><th>Id</th><th>Rule</th></tr>
         <tr><td>I-1</td><td>Every request is authenticated, in constant time, before any body is parsed.</td></tr>
         <tr><td>I-2</td><td>Clients trust only the pinned certificate; no plaintext listener, no trust-all path.</td></tr>
+        <tr><td>I-3</td><td>The placeholder tunnel carries no real traffic.</td></tr>
         <tr><td>I-4</td><td>Secrets (codes, tokens, proofs, keys, QR payloads) are never committed, logged or saved; tested by searching captured logs.</td></tr>
         <tr><td>I-5</td><td>The user's Stop always works.</td></tr>
         <tr><td>I-6</td><td>Any request with a browser <code>Origin</code> header is refused.</td></tr>

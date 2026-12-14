@@ -277,7 +277,7 @@ flowchart TB
     <p><strong>Purpose.</strong> The loop turns a moment of the whole system into an occasional conscious thought without putting language generation in the soul. The design follows
     global-workspace theory for access and treats the hosted language model as one organ in a
     slot. One <em>access cycle</em> runs: candidates compete; the winner's content joins a rendered
-    window of thirteen slices plus a typed thought prompt; a thinking model turns the window into
+    window of thirteen slices, the last of them a typed thought prompt; a thinking model turns the window into
     one first-person thought; the thought is read back against a predicted gist for ownership and
     lived as inner speech at the next tick.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
     <figure>
@@ -286,7 +286,7 @@ flowchart TB
   C["candidates: intents · felt need to think ·&lt;br/&gt;reflexes · outside events"] --&gt; W["attention weights wᵢ"]
   W --&gt; IG{"ignition&lt;br/&gt;θ_on for 3 ticks&lt;br/&gt;(specified)"}
   MG{"metacognitive gate&lt;br/&gt;(built)"} --&gt; IG
-  IG --&gt; WIN["window: 13 slices, squeezed to a cap&lt;br/&gt;+ typed thought prompt"]
+  IG --&gt; WIN["window: 13 slices, squeezed to a cap,&lt;br/&gt;the last a typed thought prompt"]
   WIN --&gt; TM["thinking model&lt;br/&gt;(hosted, in a slot)"]
   TM --&gt; RB{"read-back:&lt;br/&gt;gist match ≥ 0.7?"}
   RB -- yes --&gt; OWN["lived as own inner speech"]
@@ -349,11 +349,12 @@ flowchart TB
     <p>Willpower is the soul's bounded, in-the-moment override of a reflex. The repository rejects
     the depletion ("tank") model on the evidence of two multi-site registered replications that
     found effects near zero, and models instead a ledger: load, felt effort, strain (minutes),
-    fatigue (hours) and achieved control <em>a</em> = <em>u</em> / (1 + <em>S</em> + <em>F</em>) for
-    intensity <em>u</em>, strain <em>S</em> and fatigue <em>F</em>. Under conflict the will wins a
+    fatigue (hours) and achieved control <em>a</em> = <em>u</em> / (1 + &lambda;<sub>S</sub><em>S</em> + &lambda;<sub>F</sub><em>F</em>) for
+    an override of intensity <em>u</em>, strain <em>S</em> and fatigue <em>F</em>. Under conflict the will wins a
     tick with probability <em>a</em> / (<em>a</em> + <em>p</em>) against a reflex pull <em>p</em>; a
-    lost tick is a lapse, recorded as such. Effort is <em>E</em> = <em>U</em>(1 + <em>S</em>)(1 + <em>F</em>)·<em>h</em>
-    with a host-load factor <em>h</em>. Strain rises above a sustainable load of 0.3 and relaxes with
+    lost tick is a lapse, recorded as such. Effort is <em>E</em> = <em>k</em>·<em>U</em>(1 + <em>S</em>)(1 + <em>F</em>)·<em>h</em>
+    for the load <em>U</em> (the sum of the intensities <em>u</em> of every held override), a trait
+    sensitivity <em>k</em> and a host-load factor <em>h</em>. Strain rises above a sustainable load of 0.3 and relaxes with
     a 15-second time constant; fatigue accumulates above 0.1 and is mostly cleared by a night.
     Control is never refused for its cost, protective reflexes and the operator's stop can never be
     overridden, and every held tick is recorded so that practiced control is distilled into the

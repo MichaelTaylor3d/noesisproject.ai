@@ -63,8 +63,8 @@
 
     <h2>The rule that shapes the cycle</h2>
     <p>On 24 November 2026 the design fixed one rule: the soul never trains while awake. A model
-    that changes its weights while it is being used to act is hard to make safe, reproducible or recoverable. Training only a copy, offline and behind gates, makes every change inspectable and reversible before it takes effect. It also matches the finding of the spike (the experimental build of the soul core) that replay consolidates a day. The decision is recorded as V224, and invariant I-13 adds that no dreamed content enters
-    any training window.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    that changes its weights while it is being used to act is hard to make safe, reproducible or recoverable. Training only a copy, offline and behind gates, makes every change inspectable and reversible before it takes effect. It also matches the finding of the spike (the experimental build of the soul core) that replay consolidates a day. The decision is recorded as V224, and invariant I-13 adds that only the soul's own grounded experience trains it; decision V228 applies
+    that to dreams, so no dreamed content enters any training window.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
 
     <h2>The data flow</h2>
     <figure>
@@ -183,7 +183,7 @@ stateDiagram-v2
     state is kept at sleep onset, at waking and at a stop. Every waking from kept state, including a
     restart after a crash, goes through one function, so a restart resets nothing that a night's
     waking would keep, and the elapsed downtime is registered as such. The keeper restores only the
-    soul's own lineage (invariant I-13), checks every weight file against a signed manifest at load,
+    soul's own lineage (invariant I-13 again: its continuity clause, beside the training clause above), checks every weight file against a signed manifest at load,
     and is the only writer of the soul's folder. A kept history is never silently reset.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
 
     <h2>The runtime recall graph</h2>
@@ -283,7 +283,7 @@ classDiagram
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, decision V224; invariant <code>inv.I-13</code>; <code>knowledge/specs/spec.reflex-feeling.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Noesis repository, decisions V224 and V228; invariant <code>inv.I-13</code>; <code>knowledge/specs/spec.reflex-feeling.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
         <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.living-day.md</code> (partial, 14 of 15 rows); <code>crates/noesis-soul/src/lib.rs</code> (<code>TICK_MS</code>). <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
         <li id="ref-3">Noesis repository, <code>knowledge/specs/spec.lived-scene-record.md</code> (built, LS-R1 to LS-R11); <code>spec.experience-pipeline.md</code>; <code>crates/noesis-keeper/src/days.rs</code> (<code>DayQueue</code>). <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
         <li id="ref-4">Noesis repository, <code>knowledge/specs/spec.night-run.md</code>, <code>spec.night-onset-and-order.md</code>, <code>spec.night-collapse-guard.md</code>, <code>spec.night-held-out-scenes.md</code>; <code>crates/noesis-core-adapter/src/spike.rs</code> (<code>SpikeSoul::night_once</code>); <code>crates/noesis-core-spike/src/protect.rs</code>; <code>crates/noesis-experience/src/{composition,replay,night}.rs</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
