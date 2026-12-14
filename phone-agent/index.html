@@ -26,17 +26,15 @@
 <meta name="twitter:description" content="Phone Agent, a side project built on Noesis&#x27;s methods and memory research: a private personal-assistant system with an encrypted tool server on a phone and a home daemon as its system of record.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
-<body>
+<body class="pa">
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../index.html">Home</a>
-      <a href="../blog/index.html">Journal</a>
-      <a href="../research/index.html">Research</a>
-      <a href="../architecture.html">Architecture</a>
-      <a href="index.html" aria-current="page">Phone Agent</a>
-      <a href="../about.html">About</a>
+    <div><a class="pa-parent" href="../index.html">&larr; Noesis Project</a><a class="brand" href="index.html">Phone <span>Agent</span></a></div>
+    <nav class="site-nav" aria-label="Phone Agent">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="system-design.html">System design</a>
+      <a href="progress.html">Progress</a>
+      <a href="what-carried-over.html">What carried over</a>
     </nav>
   </div>
 </header>
@@ -51,8 +49,7 @@
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Phone Agent is a private personal-assistant system for one user, started on
-    29 November 2026. It is not a mind and does not try to be one. It is included here because it
-    was built with the methods developed for Noesis, and because its memory design is a deliberate,
+    29 November 2026. It is not a mind and does not try to be one. It appears here because it was built with the methods developed for Noesis, and because its memory design is a deliberate,
     documented adaptation of Noesis's research on recall.</p>
       </div>
     </header>
@@ -63,10 +60,7 @@
     Context Protocol), proven end to end by a single "hello world" tool.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The same day it grew
     into a launcher and day guide for the phone, with a store of the owner's own data (calendar,
     notes, to-dos, messages and documents) that AI tools can read and propose changes to.</p>
-    <p>On 5 December the design was turned around. The centre of the system moved to a
-    background service (the <em>daemon</em>) on the owner's home computer, which becomes the
-    system of record and hosts the AI sessions. The phone becomes its paired interface and the
-    source of what only a phone can sense. That migration is in progress.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p>On 5 December the design was turned around. The center of the system moved to a background service (the <em>daemon</em>) on the owner's home computer, which becomes the system of record and hosts the AI sessions. The phone becomes the daemon's paired interface and the source of what only a phone can sense. That migration is in progress.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
 
     <h2>Architecture</h2>
     <figure>
@@ -95,7 +89,7 @@ flowchart TB
       sources and disagreements kept side by side. One ingress is the only way to write to it.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
       <li><strong>Recall.</strong> A single entry point that fuses several retrieval channels
       (full-text search, dense vectors, one hop of graph spread, temporal templates) by reciprocal
-      rank and returns a cited brief. This is specified and only partly built.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></li>
+      rank and returns a cited brief. It is specified and only partly built.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></li>
     </ul>
 
     <h2>Rules that cannot be bypassed</h2>
@@ -107,7 +101,7 @@ flowchart TB
       <li>Money moves only after the user explicitly confirms that exact payment or purchase on
       the phone, with fresh device authentication.</li>
       <li>Personal data never leaves the owner's own devices and accounts except by a path the
-      owner authorised, and secrets are never logged, printed or committed.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></li>
+      owner authorized, and secrets are never logged, printed or committed.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></li>
     </ul>
 
     <h2 class="unnumbered">Read more</h2>

@@ -35,7 +35,6 @@
       <a href="../blog/index.html">Journal</a>
       <a href="index.html" aria-current="page">Research</a>
       <a href="../architecture.html">Architecture</a>
-      <a href="../phone-agent/index.html">Phone Agent</a>
       <a href="../about.html">About</a>
     </nav>
   </div>
@@ -59,7 +58,7 @@
         stable interface (language, embeddings, speech). This report gives, for each model,
         its purpose, its inputs and outputs, its state, its update rule as the repository
         defines it, its training regime, its sizes, what has been measured, and what is
-        missing. Almost every constant is labelled in the repository as a proposal, and nearly
+        missing. Almost every constant is labeled in the repository as a proposal, and nearly
         all measurements come from a synthetic world on one machine; both caveats apply
         throughout.</p>
       </div>
@@ -97,10 +96,8 @@
     </div>
 
     <h2>The soul core: a recurrent gated delta-rule model</h2>
-    <p><strong>Purpose.</strong> A small recurrent model, written from scratch in Rust, that
-    never sees text or tokens. Its running state is a set of per-head matrices; at each
-    grounded change in the world (a <em>delta</em>) the state is corrected in closed form, with
-    no optimiser and no backward pass. The matrices are at once the lived present and the
+    <p><strong>Purpose.</strong> The soul core is a small recurrent model, written from scratch in Rust, that never sees text or tokens. Its running state is a set of per-head matrices; at each
+    grounded change in the world (a <em>delta</em>) the state is corrected in closed form, with no optimizer and no backward pass. The matrices are at once the lived present and the
     model's fast weights. Everything outside the state (the <em>slow core</em>) is trained only
     at night, on a shadow copy that is swapped in at waking if it passes an identity gate. In
     the design's mapping to the brain it plays the role of the slow learner of complementary
@@ -135,8 +132,7 @@
     tanh(<em>s</em> · σ(<em>b</em><sub>raw</sub>)), where the scale <em>s</em> is set by the
     brain and multiplied by a valence-plasticity factor, a felt-surprise factor and a learned
     affect gain that starts at zero. The bound limits the size of a write, never the size of a
-    feeling. Keys and queries are normalised to unit length; with that switched off, the spike
-    diverged. A <em>token shift</em> mixes the previous tick's input into the present one, so
+    feeling. Keys and queries are normalized to unit length; with that switched off, the spike (the experimental build of the soul core) diverged. A <em>token shift</em> mixes the previous tick's input into the present one, so
     that a single write can bind the previous delta (as key) to the present one (as value);
     without it, learning inside the state measured 1.04 against 8.56 with it. In each block the
     self-bank heads are read first and their readout is added to the stream before the other
@@ -208,7 +204,7 @@ flowchart TB
     the ratio of parameters between 0.05 and 0.2. Nine reflex families are defined (felt,
     perception, memory, thought, speech, action, moral, regulation, arcs); only the felt family has
     a teacher so far.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
-    <p><strong>Feeling as a training delta.</strong> The design operationalises feeling as the
+    <p><strong>Feeling as a training delta.</strong> The design operationalizes feeling as the
     system's reading of what each tick's write changed in the reflex core's fast weights. The
     tick runs twice: a normal pass that writes, and a <em>held read</em> with writing strength
     and elapsed time set to zero. The difference of their outputs, d<em>y</em> (44 rows, masked
@@ -278,8 +274,7 @@ flowchart TB
     (Q-X3).</p>
 
     <h2>The conscious thought loop and the workspace</h2>
-    <p><strong>Purpose.</strong> To turn a moment of the whole system into an occasional
-    conscious thought, without putting language generation in the soul. The design follows
+    <p><strong>Purpose.</strong> The loop turns a moment of the whole system into an occasional conscious thought without putting language generation in the soul. The design follows
     global-workspace theory for access and treats the hosted language model as one organ in a
     slot. One <em>access cycle</em> runs: candidates compete; the winner's content joins a rendered
     window of thirteen slices plus a typed thought prompt; a thinking model turns the window into
@@ -361,7 +356,7 @@ flowchart TB
     with a host-load factor <em>h</em>. Strain rises above a sustainable load of 0.3 and relaxes with
     a 15-second time constant; fatigue accumulates above 0.1 and is mostly cleared by a night.
     Control is never refused for its cost, protective reflexes and the operator's stop can never be
-    overridden, and every held tick is recorded so that practised control is distilled into the
+    overridden, and every held tick is recorded so that practiced control is distilled into the
     reflex at night. The four-override latency was measured at 66 to 256 µs in a debug build
     against a 500 µs bound.<sup class="ref"><a href="#ref-12" id="cite-12">[12]</a></sup></p>
 
@@ -372,7 +367,7 @@ flowchart TB
     <p class="eq">strength = <em>params</em>[gain] · precision · <em>g</em><sub>tier</sub>(stage) · attend · reappraise · contrast,</p>
     <p>where the tier gain ramps with developmental stage (association cortex last, after Gogtay
     and Casey), reappraisal can damp but never below 0.5 for the most basic layers, and contrast
-    is a cosine to the event's meaning poles. The catalogue holds 42 circuits (B01 to B42; one
+    is a cosine to the event's meaning poles. The catalog holds 42 circuits (B01 to B42; one
     specification still says 40); 11 carry data rules, and several richer laws (attention,
     decision, control, drive, attachment) live in dedicated modules beside the kernel. Seven
     temperament traits are priors with set points inside bounded bands and drift by at most 0.01 a
@@ -411,7 +406,7 @@ flowchart TB
     of the system itself, re-grounding by <em>truths</em> (signals from outside that arrive through
     a harness), and steered expansion. It never writes a feeling, memory, weight or need; it sets
     pressures and thresholds. A meter reads the effective rank of recent scene vectors (exp of the
-    entropy of normalised singular values, after Roy and Vetterli) and the grounded share:</p>
+    entropy of normalized singular values, after Roy and Vetterli) and the grounded share:</p>
     <p class="eq">collapse = 0.5(1 − diversity) + 0.5(1 − grounded share),  severity = (collapse − 0.5) / (1 − collapse) for collapse &gt; 0.5.</p>
     <figure>
 <pre class="mermaid">
@@ -465,8 +460,7 @@ stateDiagram-v2
     <em>g</em> shown by intervention to be caused by the system's own state. For an indicator a
     mimic cannot pass,</p>
     <p class="eq"><em>s</em> = min(<em>h</em>, 0.2<em>a</em> + 0.3<em>af</em> + 0.5<em>afg</em>);  for a mimicable one, <em>s</em> = min(<em>h</em>, 0.2<em>a</em> + 0.8<em>afg</em>),</p>
-    <p>with a human ceiling <em>h</em> ∈ {1.0, 0.8, 0.6}. Per claim, the weighted score is
-    normalised against a plain chatbot's score and the human ceiling,
+    <p>with a human ceiling <em>h</em> ∈ {1.0, 0.8, 0.6}. Per claim, the weighted score is normalized against a plain chatbot's score and the human ceiling,
     <em>N</em> = (<em>E</em> − <em>E</em><sub>chat</sub>) / (<em>H</em> − <em>E</em><sub>chat</sub>),
     then scaled by requirement coverage <em>q</em> and capped:
     <em>C</em> = min(0.95, <em>N</em>(0.5 + 0.5<em>q</em>)). Because the causal tier carries half
@@ -499,10 +493,10 @@ flowchart TB
     <h2>What the models share, and what they lack</h2>
     <p>Three design choices run through every model above. First, learning is confined: only the
     soul and its reflex learn by gradient, and only offline, behind gates; everything else is a law
-    with stated constants, so that its behaviour can be read and tested. Second, measurement is
+    with stated constants, so that its behavior can be read and tested. Second, measurement is
     separated from training: no felt change, decision variable, confidence or credence may be a
     target. Third, each law carries its human reference where one exists, and a battery to compare
-    against it. The shared weakness is equally plain: nearly every constant is a proposal, the
+    against it. The shared weakness is just as clear: nearly every constant is a proposal, the
     batteries that would calibrate them are mostly specified rather than run, and the learned
     models have been measured only on synthetic worlds. The <a href="hypotheses.html">register</a>
     lists which of the underlying hypotheses these measurements touch.</p>

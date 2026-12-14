@@ -219,3 +219,10 @@ dl.spec dt { font-weight: 600; margin-top: 0.5rem; }
 dl.spec dd { margin: 0 0 0.3rem 1.2rem; }
 .prop { border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: 0.9rem; font-size: 0.98rem; }
 .prop-head { margin-bottom: 0.3rem; }
+
+/* Phone Agent: a mini-site inside the Noesis site. Own header, own accent. */
+.pa { --accent: #1f5a6b; }
+.pa .site-header { border-bottom: 3px solid var(--accent); }
+.pa .brand span { color: var(--accent); }
+.pa .pa-parent { display: block; font-size: 0.82rem; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; margin-bottom: 0.2rem; }
+.pa .pa-parent:hover { color: var(--accent); text-decoration: underline; }

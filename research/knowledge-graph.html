@@ -35,7 +35,6 @@
       <a href="../blog/index.html">Journal</a>
       <a href="index.html" aria-current="page">Research</a>
       <a href="../architecture.html">Architecture</a>
-      <a href="../phone-agent/index.html">Phone Agent</a>
       <a href="../about.html">About</a>
     </nav>
   </div>
@@ -103,7 +102,7 @@
     </div>
 
     <h3>Ids</h3>
-    <p>The filename is the id: <code>&lt;prefix&gt;.&lt;stable-slug&gt;.md</code>, lower-case ASCII
+    <p>The filename is the id: <code>&lt;prefix&gt;.&lt;stable-slug&gt;.md</code>, lowercase ASCII
     with hyphens, except where a historical identifier is the id (<code>prop.P12a</code>,
     <code>inv.I-5</code>, <code>dec.V104</code>, <code>q.Q-S1</code>). The human title lives in the
     front matter, so renaming a concept changes its title and never its id, and no link breaks. An
@@ -122,8 +121,8 @@
       <table>
         <tr><th>Edge</th><th>This note …</th><th>From → to</th></tr>
         <tr><td><code>defines</code></td><td>is where the term is defined or introduced</td><td>prop, spec → term</td></tr>
-        <tr><td><code>specifies</code></td><td>says how the target is to be realised</td><td>spec → prop, inv</td></tr>
-        <tr><td><code>implemented_in</code></td><td>is realised by these source symbols</td><td>spec, inv → a source address</td></tr>
+        <tr><td><code>specifies</code></td><td>says how the target is to be realized</td><td>spec → prop, inv</td></tr>
+        <tr><td><code>implemented_in</code></td><td>is realized by these source symbols</td><td>spec, inv → a source address</td></tr>
         <tr><td><code>grounded_in</code></td><td>rests on the target as evidence</td><td>prop, spec, inv, term → res</td></tr>
         <tr><td><code>decided_by</code></td><td>exists or reads as it does because of the target</td><td>any → dec</td></tr>
         <tr><td><code>supersedes</code> / <code>superseded_by</code></td><td>replaces / is replaced by</td><td>same type</td></tr>
@@ -166,7 +165,7 @@ erDiagram
 
     <h2>The circle between graph and code</h2>
     <p>The crates stay outside the graph; the two sides cite each other. From the graph to the
-    code, a specification lists the source that realises it by symbol, never by line number,
+    code, a specification lists the source that realizes it by symbol, never by line number,
     because lines rot and symbols do not:</p>
     <pre><code>implemented_in:
   - "crates/noesis-scene/src/gate.rs"                         # a module
@@ -285,15 +284,14 @@ flowchart TB
     </figure>
     <p>A second chain is instructive for what it lacks. The novelty gate at intake
     (<code>spec.perception-event-to-scene</code>, row PE-R6, code in
-    <code>crates/noesis-scene/src/gate.rs</code>, five proving tests) realises the same idea, but
+    <code>crates/noesis-scene/src/gate.rs</code>, five proving tests) realizes the same idea, but
     its specification does not formally cite P12; the connection runs only through the concept
-    <code>term.novelty</code>. The graph makes such gaps visible rather than hiding them.</p>
+    <code>term.novelty</code>. The graph makes such gaps visible.</p>
 
     <h2>The spec tree and its frame</h2>
     <p>The specifications form one tree rooted at <code>spec.system</code>, with thirteen domain
     specifications at the first level. Every node has the same shape: Place in the tree, Purpose,
-    Justification, Roll-up, Mechanism, Interfaces, Invariants, Children, and Requirements where it
-    owns behaviour. A parent claims nothing that no child carries.</p>
+    Justification, Roll-up, Mechanism, Interfaces, Invariants, Children, and Requirements where it owns behavior. A parent claims nothing that no child carries.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -320,8 +318,7 @@ flowchart TB
     note with ten fixed sections, whose central section is a table of converging influences, one
     row per influence, written once at its target. A row gives the source node, the type
     (excitatory, inhibitory, modulatory, dividing, or none), what it acts on, its strength, a
-    timescale band (T1 to T7), an evidence grade (A to D, or U), and what in the system realises
-    it. Rows are organised by level, from W1 (lived experience) to W5 (local circuits and
+    timescale band (T1 to T7), an evidence grade (A to D, or U), and what in the system realizes it. Rows are organized by level, from W1 (lived experience) to W5 (local circuits and
     neuromodulators). On 1 December the web held 54 nodes and 683 influence rows, graded A 65,
     B 249, C 130, D 219 and U 3.</p>
 
@@ -334,7 +331,7 @@ flowchart TB
     product of edge weights over paths of up to four steps, times a layer multiplier and an
     evidence factor; items under 0.05 are dropped and counted. Token budgets are per profile (from
     10,000 for research to 32,000 for planning), and every pack ends with a list of what was left
-    out and how to fetch it. Quality is measured against hand-labelled gold sets: the
+    out and how to fetch it. Quality is measured against hand-labeled gold sets: the
     deterministic stage recalls 0.77 of must-have items and 0.78 of cited items, against a floor of
     0.75 enforced by a ratchet test; the 0.90 target for the full pipeline is unproven.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
 
@@ -342,8 +339,7 @@ flowchart TB
     <p>The checker proves that the circle is closed, not that the specification is right: coverage
     proves tests, not specs. A requirement row can be proved by a test that checks too little, and
     a specification's prose can be wrong while every link resolves. Several facts in the graph run
-    ahead of the code, and some status fields lag behind it. The method's defence against these is
-    procedural rather than mechanical: twice-daily reconcile audits that compare every
+    ahead of the code, and some status fields lag behind it. The defense against these is procedural, not mechanical: twice-daily reconcile audits that compare every
     specification with the code and every directive with the design, and a recorded list of the
     checker's own gaps.</p>
 

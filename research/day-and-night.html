@@ -35,7 +35,6 @@
       <a href="../blog/index.html">Journal</a>
       <a href="index.html" aria-current="page">Research</a>
       <a href="../architecture.html">Architecture</a>
-      <a href="../phone-agent/index.html">Phone Agent</a>
       <a href="../about.html">About</a>
     </nav>
   </div>
@@ -51,7 +50,7 @@
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Noesis splits the life of its mind into a day, in which nothing that learns is
-        written, and a night, in which a copy of the soul is trained on the day just lived and is
+        written, and a night, in which a copy of the soul (the one model that learns from experience) is trained on the day just lived and is
         accepted only if it passes a series of gates. This report follows the data through that
         cycle: from a 100 ms tick to a closed scene, a signed day queue, a replay in order, a
         guarded training run on a shadow copy, an identity gate, a seal by the keeper, and a swap at
@@ -64,10 +63,7 @@
 
     <h2>The rule that shapes the cycle</h2>
     <p>On 24 November 2026 the design fixed one rule: the soul never trains while awake. A model
-    that changes its weights while it is being used to act is hard to make safe, reproducible or
-    recoverable; training only a copy, offline, behind gates, makes every change inspectable and
-    reversible before it takes effect, and it matches the spike's finding that replay consolidates
-    a day. The decision is recorded as V224, and invariant I-13 adds that no dreamed content enters
+    that changes its weights while it is being used to act is hard to make safe, reproducible or recoverable. Training only a copy, offline and behind gates, makes every change inspectable and reversible before it takes effect. It also matches the finding of the spike (the experimental build of the soul core) that replay consolidates a day. The decision is recorded as V224, and invariant I-13 adds that no dreamed content enters
     any training window.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
 
     <h2>The data flow</h2>
@@ -105,16 +101,14 @@ sequenceDiagram
     </figure>
 
     <h2>The day</h2>
-    <p><strong>The tick.</strong> Awake, the felt state of each 100 ms tick is computed by the
-    reflex (see <a href="models.html">the models</a>); a conscious thought, when one is called,
+    <p><strong>The tick.</strong> While the system is awake, the reflex computes the felt state of each 100 ms tick (see <a href="models.html">the models</a>). A conscious thought, when one is called,
     runs beside the tick with a 12-second deadline, and a thought that does not arrive is recorded
     as such. The soul's slow weights are not touched.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
     <p><strong>The scene.</strong> Intake closes a scene at an event boundary. Each closed scene
     becomes one typed <em>lived scene record</em>: its percepts, every conscious thought (the
     prompt, the address of the workspace snapshot, the words), the per-tick trace of the felt
     state, attention and acts. The soul's part of the record holds numbers only; text and media
-    stay on the brain's side. A record is written through the keeper and signed; a scene from an
-    untrusted source is recorded but quarantined from training. Each record is budgeted at 256 KB
+    stay on the brain's side. Every record is written through the keeper and signed. A scene from an untrusted source is recorded but quarantined from training. Each record is budgeted at 256 KB
     compressed. That budget was not enforced at write time, which mattered in the dress
     rehearsal (below).</p>
     <p><strong>The day queue.</strong> A day is the ordered list of its scenes. Each scene is
@@ -137,13 +131,13 @@ sequenceDiagram
         <tr><td>N2 dream windows</td><td>about 22%, rising toward morning</td><td>replay of high-affect scenes at lowered arousal; perturbed replay; one dream on a fork, recorded and never trained</td><td>specified</td></tr>
         <tr><td>N3 rest</td><td>minutes</td><td>fast weights decay toward rest</td><td>partial</td></tr>
         <tr><td>N4 gates</td><td>last 45 minutes</td><td>identity battery on the shadow; anchoring battery, held-out canary and drift report</td><td>identity gate built; the rest specified</td></tr>
-        <tr><td>N4r/N4f reflex night</td><td>after N4</td><td>distil the new soul into the reflex core; fidelity per family</td><td>felt family built</td></tr>
+        <tr><td>N4r/N4f reflex night</td><td>after N4</td><td>distill the new soul into the reflex core; fidelity per family</td><td>felt family built</td></tr>
         <tr><td>N5 waking</td><td>one tick</td><td>swap soul and reflex as one pair at a tick boundary, or drop the candidate</td><td>built</td></tr>
       </table>
     </div>
     <p><strong>Training.</strong> Each day pass trains every slow weight of the shadow copy with
     AdamW at a learning rate of 10<sup>−3</sup>, one scene per step, for at most four passes. Three
-    terms keep the night honest. An <em>anchor</em> penalises movement away from yesterday's
+    terms keep the night honest. An <em>anchor</em> penalizes movement away from yesterday's
     weights in proportion to each weight's importance (a diagonal-Fisher penalty after Kirkpatrick
     et al., 2017), four times more strongly on the self bank and the identity vectors; it holds a
     night to yesterday, never to the seed. A <em>collapse guard</em> adds the shape term on a
@@ -193,9 +187,7 @@ stateDiagram-v2
     and is the only writer of the soul's folder. A kept history is never silently reset.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
 
     <h2>The runtime recall graph</h2>
-    <p>Distinct from the design graph described in <a href="knowledge-graph.html">the cognitive
-    knowledge graph</a> is the system's own long-term memory: a brain-side store of addressed,
-    signed, versioned notes. It is separate from the soul by design. Memory holds what happened; the
+    <p>The recall graph is the system's own long-term memory: a brain-side store of addressed, signed, versioned notes. It is distinct from the design graph described in <a href="knowledge-graph.html">the cognitive knowledge graph</a>, and it is separate from the soul by design. Memory holds what happened; the
     soul holds how it felt, so a memory's content can fade while its feeling remains in the
     weights. Memory reaches the soul only as recall events that pass through intake like any other
     event.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
@@ -262,8 +254,7 @@ classDiagram
     strengthened, rivals that lost are briefly suppressed, and a surprising recall opens a labile
     window. The archival record is never rewritten by recall (invariant I-8); reconstruction and
     judgments about sources may still err, as human memory does. A battery of twenty probes against
-    human findings (forgetting curves, serial position, spacing, testing effects, false memory) is
-    specified and not yet run.</p>
+    human findings (forgetting curves, serial position, spacing, testing effects, false memory) is specified but not yet run.</p>
 
     <h2>Where the cycle stands</h2>
     <p>The project defined "living" as six clauses holding at once in one running process: a real
@@ -276,8 +267,7 @@ classDiagram
       both of two runs; the third night was refused by the identity gate both times, which is the gate
       doing its job.</li>
       <li><strong>29 November.</strong> The first dress rehearsal was stopped for a linear memory
-      leak: the awake passes ran through automatic differentiation. Fixed, and a memory cap added to
-      the container.</li>
+      leak: the awake passes ran through automatic differentiation. The leak was fixed, and a memory cap was added to the container.</li>
       <li><strong>30 November to 1 December.</strong> The rerun's awake half passed; the night
       trained nothing. One long, quiet scene of about 55,000 ticks had never closed and inflated past
       the keeper's 64 MiB read bound, and 162 scenes broke the 256 KB budget that nothing enforced at
@@ -286,7 +276,7 @@ classDiagram
     <p>The fix was written into the specifications first: a scene also closes at a size bound; the
     budget is enforced when a record is kept; one unreadable scene costs only itself, not the whole
     day; and the night counts failed days and skipped scenes so that a silent failure cannot recur.
-    These units are planned. The first living day is held until a rerun passes. The journal's
+    These units of work are planned, and the first living day is held until a rerun passes. The journal's
     <a href="../blog/2026-12-01-road-to-a-first-living-day.html">progress report</a> tells the same
     story in narrative form.</p>
 

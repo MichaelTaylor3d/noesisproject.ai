@@ -24,17 +24,15 @@
 <meta name="twitter:description" content="How Phone Agent reused Noesis&#x27;s knowledge-graph method and development loop, and how it adapted Noesis&#x27;s model of human memory by deliberately inverting one of its rules.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
-<body>
+<body class="pa">
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../index.html">Home</a>
-      <a href="../blog/index.html">Journal</a>
-      <a href="../research/index.html">Research</a>
-      <a href="../architecture.html">Architecture</a>
-      <a href="index.html" aria-current="page">Phone Agent</a>
-      <a href="../about.html">About</a>
+    <div><a class="pa-parent" href="../index.html">&larr; Noesis Project</a><a class="brand" href="index.html">Phone <span>Agent</span></a></div>
+    <nav class="site-nav" aria-label="Phone Agent">
+      <a href="index.html">Overview</a>
+      <a href="system-design.html">System design</a>
+      <a href="progress.html">Progress</a>
+      <a href="what-carried-over.html" aria-current="page">What carried over</a>
     </nav>
   </div>
 </header>
@@ -49,9 +47,7 @@
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Phone Agent began as a small engineering task. Within hours its owner asked
-    for it to be built the way Noesis is built. Later, when it needed a memory, it turned to
-    Noesis's research on human recall, and found that the most human part of that design was
-    exactly the part an assistant must not have.</p>
+    for it to be built the way Noesis is built. Later, when it needed a memory, it turned to Noesis's research on human recall and found that the most human part of that design was the part an assistant must not have.</p>
       </div>
     </header>
 
@@ -68,9 +64,7 @@
       <li>the same division of agent roles: planning, implementing, reviewing, testing, merging,
       and scheduled reconcile audits.</li>
     </ul>
-    <p>The transfer was itself a small test of the method's generality. A process designed to
-    keep a theory of mind consistent with its code turned out to be equally usable for an
-    ordinary, security-sensitive application.</p>
+    <p>The transfer was a small test of the method's generality: a process designed to keep a theory of mind consistent with its code turned out to be equally usable for an ordinary, security-sensitive application.</p>
 
     <h2>Studying Noesis's memory</h2>
     <p>When Phone Agent needed recall over its owner's data, its research phase read Noesis's
@@ -80,11 +74,11 @@
       <li>the design graph's <strong>context packs</strong>, built and measured against gold and
       held-out sets;</li>
       <li>the live mind's <strong>activation-based memory</strong>, partly built: a single
-      write path, versioned notes, a use history ranked by the ACT-R base-level equation, and
+      write path, versioned notes, a use history ranked by the base-level equation of the ACT-R cognitive architecture (which scores a memory by how recently and how often it was used), and
       a spread of activation that discounts links shared by many notes (the "fan" effect);</li>
       <li>a <strong>recall router</strong> from Noesis's first version, designed but never built.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
     </ul>
-    <p>The survey was candid about gaps: Noesis's live memory records no measured recall number,
+    <p>The survey also recorded the gaps: Noesis's live memory records no measured recall number,
     and most of its planned index stores do not yet exist. Phone Agent took the parts that were
     built and sound (one write path, indexes that can be rebuilt from the graph, the use prior,
     the fan discount). Its first recall study rejected a model call inside recall as too slow
@@ -92,27 +86,21 @@
     only when a cheaper plan's evidence is judged insufficient and the caller permits it.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
 
     <h2>The deliberate inversion</h2>
-    <p>Noesis makes recall <em>human</em> on purpose. Competing memories are penalised,
+    <p>Noesis makes recall <em>human</em> on purpose. Competing memories are penalized,
     suppression is possible, dreams are faint, and effort sets the threshold for what comes to
-    mind. Those are features in a model of a person: forgetting and interference are part of how
-    a mind works.</p>
-    <p>For an assistant, the same behaviour is a defect. Phone Agent's research recorded the
-    conflict plainly ("a hidden correct fact is a defect") and resolved it in three rules:</p>
+    mind. In a model of a person those are features, because forgetting and interference are part of how a mind works.</p>
+    <p>For an assistant, the same behaviour is a defect. Phone Agent's research stated the conflict plainly ("a hidden correct fact is a defect") and resolved it with three rules:</p>
     <ol>
       <li>use the human-style use prior only to <em>rank</em> results;</li>
       <li>never let recall lower a fact's reachability;</li>
       <li>forget nothing that the graph's history rule keeps.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
     </ol>
-    <p>The point is general. A model of human cognition is not automatically a good model for a
-    tool. Borrowing from cognitive science works best when each mechanism is examined for
+    <p>The point generalizes: a model of human cognition is not automatically a good model for a tool. Borrowing from cognitive science works best when each mechanism is examined for
     whether its human purpose matches the new system's purpose, and inverted when it does not.</p>
 
     <h2>A shared vocabulary</h2>
     <p>Phone Agent also borrowed a name. Its runtime knowledge graph is called the
-    <em>connectome</em>, as the wiring of Noesis's brain is. The structures are different (a
-    graph of claims about documents rather than a gated wiring of cores and circuits), but the
-    shared idea is that one structure with typed, sourced links should hold everything the
-    system can reach.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <em>connectome</em>, as the wiring of Noesis's brain is. The structures differ (a graph of claims about documents rather than a gated wiring of cores and circuits), but the idea is shared: one structure with typed, sourced links should hold everything the system can reach.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
 
     <section class="references">
       <h2>Notes and references</h2>

@@ -35,7 +35,6 @@
       <a href="blog/index.html">Journal</a>
       <a href="research/index.html">Research</a>
       <a href="architecture.html">Architecture</a>
-      <a href="phone-agent/index.html">Phone Agent</a>
       <a href="about.html">About</a>
     </nav>
   </div>
@@ -51,37 +50,40 @@
         <h2>Abstract</h2>
         <p>Noesis attempts to gather human research on the mind, feeling and the self into one
         working blueprint, and to build a single mind from it. The blueprint is a knowledge graph
-        of research notes, propositions, specifications and recorded decisions; the mind is a
-        Rust system built to that graph, test-first. Its design splits the mind into a small
-        recurrent <em>soul</em> model that observes, feels and wants and is trained only at night
+        of research notes, propositions, specifications and recorded decisions. The mind is a
+        Rust system built to that graph, test-first. The design has two parts: a small
+        recurrent <em>soul</em> model that observes, feels and wants, trained only at night
         on the day it lived, and a <em>brain</em> that orchestrates every other model. As of
-        1 December 2026, 985 of 1,689 specified requirements are proved by tests, the first
-        "living day" has not yet been run, and nothing about consciousness or feeling has been
-        scored. Nothing about what the system experiences is claimed as proven.</p>
+        1 December 2026, 985 of 1,689 specified requirements are proved by tests. The first
+        "living day," a full waking day followed by a night of training, has not yet been run,
+        and nothing about consciousness or feeling has been scored. The project does not claim
+        that anything about what the system experiences is proven.</p>
       </div>
     </header>
 
     <h2>The problem</h2>
     <p>Large language models produce fluent words, but words alone say little about whether
     anything inside is wanting, feeling or remembering. A model that is only prompted has no
-    continuous life: no state that persists from one moment to the next, no day that changes it,
-    no stake in what happens to it. Noesis asks a different question: if the best current research
-    on how a human mind is organised is taken seriously, and every part of it is built as an
-    explicit and testable mechanism, what results, and how far can it be measured honestly?</p>
+    continuous life: no state persists from one moment to the next, no day changes it, and it
+    has no stake in what happens to it. Noesis asks what results when the best current research
+    on how a human mind is organized is taken seriously and every part of it is built as an
+    explicit, testable mechanism, and how far the result can be measured honestly.</p>
 
     <h2>The mission</h2>
-    <p>The project's mission is to build one specific, coherent, human-like mind as a working
-    test of the blueprint. The first model is a single healthy adult persona; that persona is a
-    test case, not the point of the project. Each word of the mission is treated as a
-    constraint. <em>A mind</em> means one whole, not a chatbot or a character sheet.
+    <p>The mission is to build one specific, coherent, human-like mind, one that thinks and
+    behaves like a particular healthy adult, as a working test of the blueprint. The first
+    model is a single healthy adult persona. That persona is a test case, not the point of the
+    project. Each word of the mission is treated as a constraint. <em>A mind</em> means one whole, not a chatbot or a character sheet.
     <em>Thinks</em> means the inside counts. <em>Behaves</em> means the outside counts too.
     <em>Healthy</em> is the reference that settles open design choices. <em>Adult</em> means a
     mind with a past, so the design includes a formative history before the model first runs.
-    The psychology is to come from research, not cliché. Behind the mission sits the broader purpose: the most complete working blueprint
-    of the human mind that current understanding allows, of which the mind is the working
-    test.</p>
+    The psychology is to come from research, not cliché.</p>
+    <p>The purpose behind the mission is broader: the most complete working blueprint of the
+    human mind that current understanding allows. The mind built here is that blueprint's
+    working test.</p>
 
     <h2>The research program</h2>
+    <p>The program has four parts. Each card links to the entry that sets it out in full.</p>
     <div class="grid">
       <div class="card">
         <h3>I. A soul and a brain</h3>
@@ -91,25 +93,25 @@
       </div>
       <div class="card">
         <h3>II. Trained by living</h3>
-        <p>The soul is the only model trained, and only offline: each night it lives the day's
-        scenes in order, and a copy is swapped in at waking behind an identity gate.
+        <p>The soul is the only model that is trained, and only offline. Each night it lives the
+        day's scenes in order, and a copy is swapped in at waking behind an identity gate.
         <a href="blog/2026-11-24-feeling-by-reflex-living-by-night.html">Design note</a>.</p>
       </div>
       <div class="card">
         <h3>III. Specified before built</h3>
-        <p>Every requirement lives in a knowledge graph; code and graph cite each other, and a
+        <p>Every requirement lives in a knowledge graph. Code and graph cite each other, and a
         checker verifies the circle on every commit.
         <a href="blog/2026-11-25-method-graph-tests-agents.html">Whitepaper</a>.</p>
       </div>
       <div class="card">
         <h3>IV. Measured from outside</h3>
-        <p>An examiner outside the mind reads it without verdicts; any confidence figure must
+        <p>An examiner outside the mind reads it without verdicts. Any confidence figure must
         come from a defined method that resists mimicry.
         <a href="blog/2026-11-27-scoring-a-mind.html">Whitepaper</a>.</p>
       </div>
     </div>
-    <p>The program's standing reference is in the <a href="research/index.html">Research</a>
-    section: a <a href="research/hypotheses.html">register</a> of the 24 base assumptions, 12
+    <p>The program's standing reference is the <a href="research/index.html">Research</a>
+    section. It holds three things: a <a href="research/hypotheses.html">register</a> of the 24 base assumptions, 12
     target emergent properties, 75 propositions and 51 measured hypotheses the project rests on,
     each with its sources, its test and its status; a technical report on
     <a href="research/models.html">the computational models</a>, from the soul's delta-rule core to
@@ -168,10 +170,6 @@ flowchart TB
         <p>State, update rule, training, size and limits of each model.</p>
       </li>
       <li>
-        <span class="type">Progress Report</span><time datetime="2026-12-13">13 December 2026</time><br>
-        <a href="phone-agent/progress.html">Phone Agent: from a phone server to a paired daemon</a>
-      </li>
-      <li>
         <span class="type">Progress Report</span><time datetime="2026-12-01">1 December 2026</time><br>
         <a href="blog/2026-12-01-road-to-a-first-living-day.html">The road to a first living day</a>
         <p>A three-day acceptance test that passed, and a dress rehearsal whose night failed.</p>
@@ -189,12 +187,12 @@ flowchart TB
     </ul>
     <p><a href="blog/index.html">All journal entries</a></p>
 
-    <h2>Applied derivative: Phone Agent</h2>
+    <h2>Sibling project: Phone Agent</h2>
     <p><a href="phone-agent/index.html">Phone Agent</a> is a private personal-assistant system
-    built with Noesis's knowledge-graph method and development loop. It serves as a test of
-    whether the method generalises beyond its original subject. Its memory design adapts Noesis's
-    research on human recall, and deliberately inverts the part of it that makes human memory
-    forget, because for an assistant a hidden correct fact is a defect.</p>
+    built with Noesis's knowledge-graph method and development loop. It tests whether the
+    method generalizes beyond its original subject. Its memory design adapts Noesis's research
+    on human recall but deliberately inverts the part that makes human memory forget, because
+    for an assistant a hidden correct fact is a defect.</p>
 
     <div class="note">
       <p>Noesis does not claim to have built a conscious or feeling system. Whether such a

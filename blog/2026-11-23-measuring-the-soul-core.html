@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Findings: measuring the soul core in a spike | Noesis Project Journal</title>
-<meta name="description" content="What a two-day measurement spike found about a small recurrent delta-rule model as the core of the soul: recall without an optimiser, a stable state, and consolidation by nightly replay.">
+<meta name="description" content="What a two-day measurement spike found about a small recurrent delta-rule model as the core of the soul: recall without an optimizer, a stable state, and consolidation by nightly replay.">
 <link rel="stylesheet" href="../style.css">
 <link rel="canonical" href="https://noesisproject.ai/blog/2026-11-23-measuring-the-soul-core.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/blog/2026-11-23-measuring-the-soul-core.html">
 <meta property="og:title" content="Findings: measuring the soul core in a spike | Noesis Project Journal">
-<meta property="og:description" content="What a two-day measurement spike found about a small recurrent delta-rule model as the core of the soul: recall without an optimiser, a stable state, and consolidation by nightly replay.">
+<meta property="og:description" content="What a two-day measurement spike found about a small recurrent delta-rule model as the core of the soul: recall without an optimizer, a stable state, and consolidation by nightly replay.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Findings: measuring the soul core in a spike | Noesis Project Journal">
-<meta name="twitter:description" content="What a two-day measurement spike found about a small recurrent delta-rule model as the core of the soul: recall without an optimiser, a stable state, and consolidation by nightly replay.">
+<meta name="twitter:description" content="What a two-day measurement spike found about a small recurrent delta-rule model as the core of the soul: recall without an optimizer, a stable state, and consolidation by nightly replay.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -33,7 +33,6 @@
       <a href="index.html" aria-current="page">Journal</a>
       <a href="../research/index.html">Research</a>
       <a href="../architecture.html">Architecture</a>
-      <a href="../phone-agent/index.html">Phone Agent</a>
       <a href="../about.html">About</a>
     </nav>
   </div>
@@ -49,16 +48,16 @@
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Before committing to a model for the soul, the project built a throwaway
-    version of it and measured whether it could do what the design needs. The results are
+    version of it, a spike, and measured whether it could do what the design needs. The results are
     recorded as findings in the knowledge graph. They were measured once, on one machine, mostly
-    on a synthetic world, and the project marks them that way.</p>
+    on a synthetic world, and they are marked that way.</p>
       </div>
     </header>
 
     <h2>The candidate</h2>
     <p>The proposed soul core is a small recurrent model built on the <em>delta rule</em>: a
     fast-weight state that is written each tick in closed form, so that an association is
-    learned the moment it is seen, with no optimiser step. The state is split into four banks
+    learned the moment it is seen, with no optimizer step. The state is split into four banks
     (self, scene, memory and prediction). The model's slow weights are not trained while it is
     awake; they are trained offline by replaying the day. The spike was written in Rust on the
     <code>burn</code> deep-learning framework.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
@@ -73,7 +72,7 @@
 
     <h2>Step 1: does the state behave?</h2>
     <ul>
-      <li><strong>One exposure is recalled exactly,</strong> with no optimiser, and the newest
+      <li><strong>One exposure is recalled exactly,</strong> with no optimizer, and the newest
       association always wins. A single 64-by-64 head held about 16 random associations cleanly
       and degraded gracefully beyond 64.</li>
       <li><strong>The state does not drift.</strong> On an untrained core fed random input for
@@ -95,7 +94,7 @@
     replay, a first meeting with the day's rules was 12 to 14% less surprising than with fresh
     rules, even with the fast state cleared; after four replays, 21 to 25%. What had been learned
     awake had moved into the slow weights.</p>
-    <p>A functional anchor, which penalises change to the readout of a fixed set of probes
+    <p>A functional anchor, which penalizes change to the readout of a fixed set of probes
     standing in for the soul's identity, held those probes almost perfectly still at no cost to
     consolidation. The step also found a new risk: replaying one day alone eroded the state's
     ability to learn new rules, while interleaving other material preserved it. A follow-up
@@ -106,7 +105,7 @@
     <h2>Framework choice</h2>
     <p>Later measurements compared GPU backends. On one driver, CUDA was no faster than Vulkan
     because the rate was set on the host, with the GPU under 10% busy; on a newer driver a
-    different Rust framework trained several times faster but used more memory. The founder
+    different Rust framework trained several times faster but used more memory. I
     chose to stay with <code>burn</code>, and the decision is recorded with its evidence.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
 
     <h2>What this does and does not show</h2>

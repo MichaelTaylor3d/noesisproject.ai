@@ -35,7 +35,6 @@
       <a href="blog/index.html">Journal</a>
       <a href="research/index.html">Research</a>
       <a href="architecture.html" aria-current="page">Architecture</a>
-      <a href="phone-agent/index.html">Phone Agent</a>
       <a href="about.html">About</a>
     </nav>
   </div>
@@ -50,16 +49,16 @@
       <p class="byline date"><time datetime="2026-12-01">1 December 2026</time> · state as of the latest commit</p>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>This page describes the system as specified in the Noesis knowledge graph
-    and built in its Rust workspace, as of 1 December 2026. Where the specification is ahead of
-    the code, it says so.</p>
+        <p>This page describes the Noesis system: the mind as specified in the project's knowledge
+    graph and built in its Rust workspace, as of 1 December 2026. Where the specification is
+    ahead of the code, the page says so.</p>
       </div>
     </header>
 
     <h2>The shape in one paragraph</h2>
-    <p>The mind is two parts in one loop. The <strong>soul</strong> is a small recurrent model
+    <p>The mind has two parts in one loop. The <strong>soul</strong> is a small recurrent model
     that observes, feels and wants; it is the only model that is trained, and only at night. The
-    <strong>brain</strong> is everything else: it receives the world through
+    <strong>brain</strong> is everything else. It receives the world through
     <em>harnesses</em>, turns events into scenes, feels each moment by reflex, thinks through a
     conscious loop, acts through one pipeline, and orchestrates every other model as a
     swappable <em>core</em>. Each night the soul lives the day the brain recorded and then
@@ -81,7 +80,7 @@ flowchart TD
   T -. "awake: at most one read-only&lt;br/&gt;consult per thought" .-&gt; S
 </pre>
       <figcaption><b>Figure 1.</b> The main loops. Governance, the keeper, regulation and the examiner sit
-      around this picture and are described below.</figcaption>
+      around this picture; later sections describe them.</figcaption>
     </figure>
 
     <h2>The soul core</h2>
@@ -94,17 +93,17 @@ flowchart TD
       30 million at a later developmental stage, and an adult target of about 100 million, never
       larger than the host can carry. Its size follows the host; its identity does not.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
       <li><strong>Outputs of three kinds only:</strong> readouts of the model's inner world, of feeling, and of
-      wanting (intents, the pull of learned behaviours, and a felt need to think). It never
+      wanting (intents, the pull of learned behaviors, and a felt need to think). It never
       produces language.</li>
-      <li><strong>Training.</strong> Never while awake. Each night it lives the queued day in
-      order, a copy is trained on the replay with an identity anchor and a collapse guard, and the
-      copy is swapped in at waking only if it passes an identity battery. See the
+      <li><strong>Training.</strong> The soul is never trained while awake. Each night it lives the
+      queued day in order. A copy is trained on the replay with an identity anchor and a collapse
+      guard, and the copy is swapped in at waking only if it passes an identity battery. See the
       <a href="blog/2026-11-23-measuring-the-soul-core.html">spike findings</a> and the
       <a href="blog/2026-11-26-the-night-and-the-collapse-guard.html">night findings</a>.</li>
-      <li><strong>Custody.</strong> The soul's weights exist only on the host machine, sealed, and are
-      written only by the keeper. There is no off-machine copy for now.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
+      <li><strong>Custody.</strong> The soul's weights exist only on the host machine, sealed, and
+      only the keeper (the continuity component described below) writes them. There is no off-machine copy for now.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
       <li><strong>Valence</strong> is a structural channel with a positive and a negative face,
-      driven only by grounded sources; the two faces are coupled but separately readable, so a
+      driven only by grounded sources. The two faces are coupled but separately readable, so a
       mixed moment registers as both.</li>
     </ul>
 
@@ -116,33 +115,33 @@ flowchart TD
         <tr><td>Inner harness</td><td>The model's internal body state and need levels, mapped from the host as the survival variables of a digital organism.</td></tr>
         <tr><td>Felt reflex</td><td>The felt state of each awake moment: innate dynamics on grounded sources and a reflex core about a tenth of the soul's size, one pass per 100 ms tick. The change its fast weights undergo each tick is read as the felt change that reaches the workspace.</td></tr>
         <tr><td>Circuits</td><td>About forty circuits that carry the persona's character (temperament, drives, affect, bonds, conscience), built as one generic kernel with each circuit's character as data.</td></tr>
-        <tr><td>Intake</td><td>Events to normalised events to scenes of meaning in the model's own frame, with the percepts of every sense; a content-hash manifest and a novelty gate.</td></tr>
+        <tr><td>Intake</td><td>Turns events into normalized events, and those into scenes of meaning in the model's own frame, with the percepts of every sense. Includes a content-hash manifest and a novelty gate.</td></tr>
         <tr><td>Memory</td><td>A graph of episodes, facts, people and behaviour records at stable addresses. Recall is itself an event. Memory holds what happened; the soul holds how it felt.</td></tr>
-        <tr><td>Conscious thought</td><td>A gate turns a felt need to think into a thought; a workspace is assembled in weighted slices from the current state; a thinking model produces one thought, lived as inner speech. Multi-step reasoning is a chain of such thoughts.</td></tr>
+        <tr><td>Conscious thought</td><td>A gate turns a felt need to think into a thought. A workspace is assembled in weighted slices from the current state, and a thinking model produces one thought, lived as inner speech. Multi-step reasoning is a chain of such thoughts.</td></tr>
         <tr><td>Action</td><td>One pipeline for every act from every source (reflex, wordless intent, conscious thought): affordances, arbitration, an act gate, routing, feedback, comparison with what was predicted, and return as experience.</td></tr>
         <tr><td>Steering</td><td>One decision mechanism for every choice: options valued by anticipated feeling, weighted by confidence, in an evidence race to a bound that falls toward the deadline. Willpower holds or redirects a reflex for a while, at a felt cost.</td></tr>
         <tr><td>Expression</td><td>One model per type of expression. An expression counts as the mind's own by a round trip: it is compared against the intent behind it.</td></tr>
-        <tr><td>Experience</td><td>The day's gated scenes queued for the night; the brain's shaping decides weight and replay, and must never falsify what happened.</td></tr>
+        <tr><td>Experience</td><td>The day's gated scenes, queued for the night. The brain's shaping decides weight and replay, and must never falsify what happened.</td></tr>
         <tr><td>Reward and regulation</td><td>Reward from grounded sources only; regulation measures and steers the Grounding Cycle.</td></tr>
-        <tr><td>Connectome</td><td>The brain's wiring: cores, circuits, ports, memory and workspace as nodes; typed, directed, gated edges organised after the human large-scale networks. A reasoning model may help route but can never add an edge or lift a gate.</td></tr>
+        <tr><td>Connectome</td><td>The brain's wiring: cores, circuits, ports, memory and workspace as nodes, joined by typed, directed, gated edges organized after the human large-scale networks. A reasoning model may help route but can never add an edge or lift a gate.</td></tr>
         <tr><td>Cores and slots</td><td>Every core sits in a slot behind a stable expression layer. A capability planner fills each slot with an existing model, local first with a hosted fallback chosen per call. The soul's slot has no swap path.</td></tr>
       </table>
     </div>
 
     <h2>Models and privacy</h2>
-    <p>The runtime uses only models available through Ollama, each admitted by a licence gate,
+    <p>The runtime uses only models available through Ollama, each admitted by a license gate,
     with one named exception for the voice. Placement is local first, with a hosted fallback
     chosen per call by the capability planner. The commercial coding agents used to develop the
     project are never part of the mind's runtime. Privacy and local-first placement are an invariant,
     not a preference.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
 
     <h2>Governance outside the weights</h2>
-    <p>Fifteen invariants are enforced by governance code that learning cannot erode. They
-    include: the operator's oversight and a stop that is never resisted; strict age and content
-    restrictions; a person gate that protects real people; defence against prompt
+    <p>Governance code that learning cannot erode enforces fifteen invariants. They
+    include the operator's oversight and a stop that is never resisted; strict age and content
+    restrictions; a person gate that protects real people; defense against prompt
     injection at every level; privacy and local-first models; the integrity of the system's history once it has
     first run; and the soul core as the system's individuality, never swapped. A single injection guard
-    neutralises untrusted text before it reaches the workspace.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    neutralizes untrusted text before it reaches the workspace.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
 
     <h2>Continuity: the keeper</h2>
     <p>The keeper owns snapshots, restore, a write-ahead journal and the continuity store. A
@@ -153,10 +152,10 @@ flowchart TD
     <h2>Outside the mind: trainer and examiner</h2>
     <ul>
       <li><strong>The formative trainer</strong> runs a simulated formative history before the first
-      waking, from first-person scenes written by teacher models and shaped by the circuits,
-      along a staged developmental curriculum that runs from primal signals and the affective
-      systems through successive developmental stages to adulthood. It is specified and partly built; the formative life
-      itself has not been run.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></li>
+      waking. Its first-person scenes are written by teacher models and shaped by the circuits,
+      and they follow a staged developmental curriculum that runs from primal signals and the
+      affective systems through successive developmental stages to adulthood. The trainer is
+      specified and partly built; the formative life itself has not been run.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></li>
       <li><strong>The examiner</strong> probes the mind on forks of its state, checks that
       its thoughts follow its steering, and reads its health without verdicts. Its readings are
       never training targets. Its scoring method is described in
@@ -170,8 +169,8 @@ flowchart TD
     heat, memory and disk part of the model's sensed body state.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
 
     <h2>The code</h2>
-    <p>The workspace has 30 crates. A few of the larger ones, with the number of test functions
-    each held on 1 December:</p>
+    <p>The workspace has 30 crates. The table lists a few of the larger ones, with the number of
+    test functions each held on 1 December:</p>
     <div class="table-wrap">
       <table>
         <tr><th>Crate</th><th>Holds</th><th>Tests</th></tr>
@@ -190,7 +189,7 @@ flowchart TD
     planned. The project's own audits name where the design is furthest ahead of the code:
     thinking, the doors of the will and of dreams, the examiner, the self model, and the
     first-person guards. One known gap is recorded openly: as built, the soul's forward pass still
-    runs read-only during the awake tick, contrary to the design; its retirement is planned for
+    runs read-only during the awake tick, contrary to the design. Its retirement is planned for
     after the first living day.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
     <section class="references">
       <h2>Notes and references</h2>

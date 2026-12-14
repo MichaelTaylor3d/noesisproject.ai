@@ -26,17 +26,15 @@
 <meta name="twitter:description" content="The system design of Phone Agent: its design knowledge graph, its runtime knowledge graph of sourced claims, its planned recall algorithm, and its two pairing protocols and security model.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
-<body>
+<body class="pa">
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../index.html">Home</a>
-      <a href="../blog/index.html">Journal</a>
-      <a href="../research/index.html">Research</a>
-      <a href="../architecture.html">Architecture</a>
-      <a href="index.html" aria-current="page">Phone Agent</a>
-      <a href="../about.html">About</a>
+    <div><a class="pa-parent" href="../index.html">&larr; Noesis Project</a><a class="brand" href="index.html">Phone <span>Agent</span></a></div>
+    <nav class="site-nav" aria-label="Phone Agent">
+      <a href="index.html">Overview</a>
+      <a href="system-design.html" aria-current="page">System design</a>
+      <a href="progress.html">Progress</a>
+      <a href="what-carried-over.html">What carried over</a>
     </nav>
   </div>
 </header>
@@ -51,12 +49,7 @@
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Phone Agent is a single-user assistant system: a home daemon that is the system of
-        record and hosts the AI sessions, and a phone that is its paired interface. This
-        report describes three of its designs in depth. First, its <em>design</em> knowledge
-        graph, carried over from Noesis with stated changes. Second, its <em>runtime</em>
-        knowledge graph, in which the unit of knowledge is a sourced claim whose confidence
-        is computed by programs and which never deletes a fact. Third, its two pairing
-        protocols and the security model around them. Both pairing protocols are built and
+        record and hosts the AI sessions, and a phone that is its paired interface. This report describes three of its designs in depth: its <em>design</em> knowledge graph, carried over from Noesis with stated changes; its <em>runtime</em> knowledge graph, in which the unit of knowledge is a sourced claim whose confidence is computed by programs and which never deletes a fact; and its two pairing protocols, with the security model around them. Both pairing protocols are built and
         proved by tests; the runtime graph is partly built; its unified recall is specified
         but not built.</p>
       </div>
@@ -67,7 +60,7 @@
     (13 December) it holds 190 live specifications (52 built, 86 partial, 52 planned) and
     6,024 test functions across the phone modules, the daemon, the knowledge-graph checker,
     the desktop scripts, sidecar apps and agent tooling. On 5 December the design was turned
-    around: the centre moved from the phone to a daemon on the owner's home computer, and that
+    around: the center moved from the phone to a daemon on the owner's home computer, and that
     migration is still in progress.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
     <figure>
 <pre class="mermaid">
@@ -82,7 +75,7 @@ flowchart TB
   P["Phone app&lt;br/&gt;paired UI · offline cache · phone-only sensors"]
   PC["Desktop AI clients"]
   X["Sidecar apps"]
-  P -- "mutual TLS 1.3 · both sides pinned&lt;br/&gt;(after QR enrolment)" --&gt; D
+  P -- "mutual TLS 1.3 · both sides pinned&lt;br/&gt;(after QR enrollment)" --&gt; D
   X -- "same door, enrolled as devices" --&gt; D
   PC -- "HTTPS · pinned root · bearer token&lt;br/&gt;(after code pairing)" --&gt; P
   P -- "MCP tools forwarded" --&gt; D
@@ -114,7 +107,7 @@ flowchart TB
         <tr><td><code>prop.</code></td><td>a proposition of a philosophy: folder kept, none written</td><td>0</td></tr>
       </table>
     </div>
-    <p>What changed in transfer is itself recorded in the graph. Carried whole: the note
+    <p>The graph itself records what changed in the transfer. Carried whole: the note
     discipline, the closed edges, requirement ids proved by <code>proves:</code> tests, the
     code circle and the gate. Replaced: Noesis's several decision families by two
     (<code>D</code> and <code>S</code>); the Rust-only citation forms by one tag grammar that
@@ -125,8 +118,7 @@ flowchart TB
     tests of its own.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
 
     <h2>The runtime knowledge graph</h2>
-    <p>Distinct from the design graph is the knowledge the running system keeps about its
-    owner's world. It is a family of graphs under one root folder on the home computer,
+    <p>The runtime graph is separate from the design graph: it is the knowledge the running system keeps about its owner's world. It is a family of graphs under one root folder on the home computer,
     sharing one id space; each graph owns its id prefixes, and a page's level is derived from
     its graph and its type, never stored.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
     <div class="table-wrap">
@@ -141,7 +133,7 @@ flowchart TB
     </div>
 
     <h3>The claim as the unit of knowledge</h3>
-    <p>The unit of knowledge is not a page but a <em>claim</em>: a statement about a subject
+    <p>The unit of knowledge is a <em>claim</em>, not a page: a statement about a subject
     with valid time and transaction time, the premises that justify it, the sources that
     corroborate it, and a confidence. Three rules make it auditable:</p>
     <ol>
@@ -174,7 +166,7 @@ erDiagram
 </pre>
       <figcaption><b>Figure 2.</b> The claim model of the runtime graph, simplified from the
       connectome specification. A claim from two documents is one claim with two
-      corroborations; two copies of one artefact count once.</figcaption>
+      corroborations; two copies of one artifact count once.</figcaption>
     </figure>
     <p>Every fact and edge is bitemporal (valid from and to; recorded and expired), and
     freshness decays by a half-life per class of fact. Freshness is computed on read, never
@@ -186,9 +178,7 @@ erDiagram
     no confidence set by a model, nothing deleted.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
 
     <h3>The inversion of human forgetting</h3>
-    <p>The design adapts Noesis's survey of human recall but inverts one part of it on
-    purpose. Human memory suppresses rivals, fades and charges effort; for an assistant, a
-    correct fact that cannot be reached is a defect. So use is allowed to affect ranking only,
+    <p>The design adapts Noesis's survey of human recall but inverts one part of it on purpose. Human memory suppresses rivals, fades and charges effort; for an assistant, a correct fact that cannot be reached is a defect. Use therefore affects ranking only,
     recall never lowers a fact's reachability, expired items are omitted from a brief only
     when they are not the sole evidence for something, and a conflict is shown side by side:
     the system may say "newer" or "from a more exact source," never "correct".<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
@@ -197,17 +187,16 @@ erDiagram
     <p>The unified recall has one entry point that returns a single cited brief. Access rules
     are applied before ranking. Seven channels each return at most 200 ranked addresses: exact
     address, lexical BM25, dense cosine over 256-dimensional vectors, spreading activation by
-    personalised PageRank (damping 0.5), temporal and named SQL templates (a model fills typed
+    personalized PageRank (damping 0.5), temporal and named SQL templates (a model fills typed
     slots and never writes free SQL), summaries, and current volatile values. They are fused by
     reciprocal rank,</p>
     <p style="text-align:center"><em>score</em>(u) = <em>trust</em>(u) · Σ<sub>c</sub> <em>w</em><sub>c</sub> / (60 + <em>rank</em><sub>c</sub>(u)),</p>
-    <p>with exact-address hits placed first, then diversified (MMR, λ = 0.7, at most three per
+    <p>with exact-address hits placed first, then diversified (maximal marginal relevance, MMR, λ = 0.7, at most three per
     source group). An effort ladder escalates from E0 (no model, 50 ms at p95) to E4 (a
     background map-reduce, 120 s) only when a judge rules the brief insufficient and the caller
     allows it. Model-written words may appear only on summary, reason and gap lines; content
     lines are copied from the graph. A stage is kept only if it gains 0.03 nDCG@10 at equal
-    cost on a held-out set. None of this is built yet, and the dense channel is switched off on
-    the daemon because the hosted model service it is restricted to offers no embedding model;
+    cost on a held-out set. None of this is built yet. The dense channel is switched off on the daemon because the hosted model service it is restricted to offers no embedding model;
     the phone's own document store does embed, with a 300-million-parameter open embedding
     model checked against a pinned hash.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
     <figure>
@@ -258,7 +247,7 @@ sequenceDiagram
       <figcaption><b>Figure 4.</b> Code pairing between a desktop computer and the phone,
       simplified from the pairing-protocol specification.</figcaption>
     </figure>
-    <p>Why it holds, as the specification argues it: a man in the middle cannot present the
+    <p>The specification argues that it holds as follows. A man in the middle cannot present the
     phone's leaf, so the desktop would pin his root instead; the fingerprint <em>F</em> then
     differs and the client proof fails on the phone. He cannot forge the server proof without
     the code. The short code is exposed to an offline guess from an observed proof, but
@@ -268,7 +257,7 @@ sequenceDiagram
     browser <code>Origin</code> header is refused, and the bearer token is hashed and compared
     in constant time against every registered computer without early exit.</p>
 
-    <h3>Door 2: the phone enrols with the home daemon (built 5 to 6 December)</h3>
+    <h3>Door 2: the phone enrolls with the home daemon (built 5 to 6 December)</h3>
     <p>The daemon holds its own P-256 root, which also signs device certificates for client
     authentication only. It speaks TLS 1.3 only, without session tickets or resumption, so no
     handshake can skip the client-certificate check, and it listens only on a private overlay
@@ -293,11 +282,10 @@ sequenceDiagram
   P-&gt;&gt;D: every later connection: mutual TLS 1.3, both pinned
   Note over D: admit only enrolled, unrevoked keys<br/>refuse Origin, cap body, then read
 </pre>
-      <figcaption><b>Figure 5.</b> QR enrolment and every later connection between the phone
+      <figcaption><b>Figure 5.</b> QR enrollment and every later connection between the phone
       and the home daemon, simplified from the daemon-door specification.</figcaption>
     </figure>
-    <p>The design notes why a password-authenticated key exchange was not used: a PAKE earns
-    its cost for a short typed secret, but a QR code carries 256 bits and the server's
+    <p>The design notes why a password-authenticated key exchange (PAKE) was not used: a PAKE earns its cost for a short typed secret, but a QR code carries 256 bits and the server's
     fingerprint, so the first connection is already authenticated by the pin and only the phone
     must prove it saw the code. Binding the proof to the TLS exporter ties it to this one
     connection; binding it to the public key ties the enrolled key to the prover. Revocation
@@ -314,12 +302,12 @@ sequenceDiagram
         <tr><td>I-4</td><td>Secrets (codes, tokens, proofs, keys, QR payloads) are never committed, logged or saved; tested by searching captured logs.</td></tr>
         <tr><td>I-5</td><td>The user's Stop always works.</td></tr>
         <tr><td>I-6</td><td>Any request with a browser <code>Origin</code> header is refused.</td></tr>
-        <tr><td>I-7</td><td>Personal data stays on the owner's phone and home computer except by an owner-authorised path.</td></tr>
+        <tr><td>I-7</td><td>Personal data stays on the owner's phone and home computer except by an owner-authorized path.</td></tr>
         <tr><td>I-8</td><td>Money moves only after the user confirms that exact payment on the phone with fresh device authentication; no model can execute one.</td></tr>
         <tr><td>I-9</td><td>Every note enters the runtime graph only through the one ingress.</td></tr>
       </table>
     </div>
-    <p>The threats the specifications name are: interception on first contact (defeated by
+    <p>The specifications name these threats: interception on first contact (defeated by
     fingerprint binding or the QR pin), offline guessing of a short code (key stretching, a
     window, an attempt cap), browser-origin and DNS-rebinding access (origin refusal, and a
     host allow-list on the loopback console), environment variables that would disable
