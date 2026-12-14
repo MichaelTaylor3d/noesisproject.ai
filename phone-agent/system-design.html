@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone Agent: system design | Noesis Project</title>
@@ -61,7 +69,7 @@
     6,024 test functions across the phone modules, the daemon, the knowledge-graph checker,
     the desktop scripts, sidecar apps and agent tooling. On 5 December the design was turned
     around: the center moved from the phone to a daemon on the owner's home computer, and that
-    migration is still in progress.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    migration is still in progress.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -91,36 +99,36 @@ flowchart TB
     vocabulary in front matter, and a spec moves from <code>planned</code> to
     <code>partial</code> to <code>built</code> only as tests that name its requirement rows
     appear. It was bootstrapped on 29 November, and the Noesis checker was ported to Python
-    the same day.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    the same day.</p>
     <div class="table-wrap">
       <table>
-        <tr><th>Prefix</th><th>One note is</th><th>Count</th></tr>
-        <tr><td><code>res.</code></td><td>a research source, finding, gap, theme or synthesis, with a verification mark</td><td>1,027</td></tr>
-        <tr><td><code>built.</code></td><td>the record of one built unit: what, decisions, what is and is not verified</td><td>748</td></tr>
-        <tr><td><code>dec.</code></td><td>an owner directive (<code>D</code>n) or a steward proposal (<code>S</code>n)</td><td>236</td></tr>
-        <tr><td><code>spec.</code></td><td>one node of the spec tree, with numbered requirement rows</td><td>191</td></tr>
-        <tr><td><code>term.</code></td><td>one glossary term</td><td>76</td></tr>
-        <tr><td><code>process.</code></td><td>a workflow or audit record</td><td>67</td></tr>
-        <tr><td><code>q.</code></td><td>one question with its status (all 53 resolved)</td><td>53</td></tr>
-        <tr><td><code>hub.</code></td><td>a map of content, including base assumptions (<code>A</code>n) and quality goals (<code>G</code>n)</td><td>10</td></tr>
-        <tr><td><code>inv.</code></td><td>one hard rule, its enforcement point and its test</td><td>9</td></tr>
-        <tr><td><code>prop.</code></td><td>a proposition of a philosophy: folder kept, none written</td><td>0</td></tr>
+        <tr><th>Note type</th><th>One note is</th><th>Count</th></tr>
+        <tr><td>research</td><td>a research source, finding, gap, theme or synthesis, with a verification mark</td><td>1,027</td></tr>
+        <tr><td>built record</td><td>the record of one built unit: what, decisions, what is and is not verified</td><td>748</td></tr>
+        <tr><td>decision</td><td>an owner directive or a steward proposal</td><td>236</td></tr>
+        <tr><td>specification</td><td>one node of the spec tree, with numbered requirement rows</td><td>191</td></tr>
+        <tr><td>term</td><td>one glossary term</td><td>76</td></tr>
+        <tr><td>process</td><td>a workflow or audit record</td><td>67</td></tr>
+        <tr><td>question</td><td>one question with its status (all 53 resolved)</td><td>53</td></tr>
+        <tr><td>hub</td><td>a map of content, including base assumptions and quality goals</td><td>10</td></tr>
+        <tr><td>invariant</td><td>one hard rule, its enforcement point and its test</td><td>9</td></tr>
+        <tr><td>proposition</td><td>a proposition of a philosophy: folder kept, none written</td><td>0</td></tr>
       </table>
     </div>
     <p>The graph itself records what changed in the transfer. Carried whole: the note
-    discipline, the closed edges, requirement ids proved by <code>proves:</code> tests, the
+    discipline, the closed edges, requirement ids proved by tests that name them, the
     code circle and the gate. Replaced: Noesis's several decision families by two
-    (<code>D</code> and <code>S</code>); the Rust-only citation forms by one tag grammar that
+    (owner directives and steward proposals); the Rust-only citation forms by one tag grammar that
     reads comments in five languages; the emergent-properties hub by <em>quality goals</em>.
     Dropped as specific to a mind: propositions, the convergent web, context packs and the
     credence report. Added: records of built units, a guarded kind for personal seed data, and
     an id law for many agents working at once. The checker has 46 numbered rules and 365
-    tests of its own.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    tests of its own.</p>
 
     <h2>The runtime knowledge graph</h2>
     <p>The runtime graph is separate from the design graph: it is the knowledge the running system keeps about its owner's world. It is a family of graphs under one root folder on the home computer,
     sharing one id space; each graph owns its id prefixes, and a page's level is derived from
-    its graph and its type, never stored.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    its graph and its type, never stored.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Graph</th><th>Holds</th><th>Status</th></tr>
@@ -135,7 +143,7 @@ flowchart TB
     <h3>The claim as the unit of knowledge</h3>
     <p>The unit of knowledge is a <em>claim</em>, not a page: a statement about a subject
     with valid time and transaction time, the premises that justify it, the sources that
-    corroborate it, and a confidence. Three rules make it auditable:</p>
+    corroborate it, and a confidence.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> Three rules make it auditable:</p>
     <ol>
       <li><strong>Confidence is computed by programs, never by a model,</strong> and is capped
       by the best class of source: a live measurement with its command and output can make a
@@ -150,7 +158,7 @@ flowchart TB
       contradiction record. Two readings of one volatile value at different times are a
       supersession; otherwise a higher source class settles by authority, the owner's word by
       override, or the pair stays <em>unresolved</em> with what would settle it. Preference and
-      recency never resolve a pair.</li>
+      recency never resolve a pair.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
     </ol>
     <figure>
 <pre class="mermaid">
@@ -172,16 +180,16 @@ erDiagram
     freshness decays by a half-life per class of fact. Freshness is computed on read, never
     stored, and is never a reason to delete. Every note enters through one ingress, which
     checks its wording against a controlled-language term table and renders every diagram it
-    contains; a writer may revise at most three times, after which the note is held outside the
+    contains;<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup> a writer may revise at most three times, after which the note is held outside the
     graph with its reason rather than dropped. The files are the truth; a SQLite mirror is
     rebuilt from them on drift. The invariant reads, in substance: no claim without a source,
-    no confidence set by a model, nothing deleted.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    no confidence set by a model, nothing deleted.</p>
 
     <h3>The inversion of human forgetting</h3>
     <p>The design adapts Noesis's survey of human recall but inverts one part of it on purpose. Human memory suppresses rivals, fades and charges effort; for an assistant, a correct fact that cannot be reached is a defect. Use therefore affects ranking only,
     recall never lowers a fact's reachability, expired items are omitted from a brief only
     when they are not the sole evidence for something, and a conflict is shown side by side:
-    the system may say "newer" or "from a more exact source," never "correct".<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    the system may say "newer" or "from a more exact source," never "correct".<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
 
     <h2>Recall (specified, not built)</h2>
     <p>The unified recall has one entry point that returns a single cited brief. Access rules
@@ -189,12 +197,12 @@ erDiagram
     address, lexical BM25, dense cosine over 256-dimensional vectors, spreading activation by
     personalized PageRank (damping 0.5), temporal and named SQL templates (a model fills typed
     slots and never writes free SQL), summaries, and current volatile values. They are fused by
-    reciprocal rank,</p>
+    reciprocal rank,<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
     <p style="text-align:center"><em>score</em>(u) = <em>trust</em>(u) · Σ<sub>c</sub> <em>w</em><sub>c</sub> / (60 + <em>rank</em><sub>c</sub>(u)),</p>
     <p>with exact-address hits placed first, then diversified (maximal marginal relevance, MMR, λ = 0.7, at most three per
     source group). An effort ladder escalates from E0 (no model, 50 ms at p95) to E4 (a
     background map-reduce, 120 s) only when a judge rules the brief insufficient and the caller
-    allows it. Model-written words may appear only on summary, reason and gap lines; content
+    allows it.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup> Model-written words may appear only on summary, reason and gap lines; content
     lines are copied from the graph. A stage is kept only if it gains 0.03 nDCG@10 at equal
     cost on a held-out set. None of this is built yet. The dense channel is switched off on the daemon because the hosted model service it is restricted to offers no embedding model;
     the phone's own document store does embed, with a 300-million-parameter open embedding
@@ -285,7 +293,7 @@ sequenceDiagram
       <figcaption><b>Figure 5.</b> QR enrollment and every later connection between the phone
       and the home daemon, simplified from the daemon-door specification.</figcaption>
     </figure>
-    <p>The design notes why a password-authenticated key exchange (PAKE) was not used: a PAKE earns its cost for a short typed secret, but a QR code carries 256 bits and the server's
+    <p>The design notes why a password-authenticated key exchange (PAKE) was not used:<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup> a PAKE earns its cost for a short typed secret, but a QR code carries 256 bits and the server's
     fingerprint, so the first connection is already authenticated by the pin and only the phone
     must prove it saw the code. Binding the proof to the TLS exporter ties it to this one
     connection; binding it to the public key ties the enrolled key to the prover. Revocation
@@ -296,26 +304,26 @@ sequenceDiagram
     <h3>Invariants and threats</h3>
     <div class="table-wrap">
       <table>
-        <tr><th>Id</th><th>Rule</th></tr>
-        <tr><td>I-1</td><td>Every request is authenticated, in constant time, before any body is parsed.</td></tr>
-        <tr><td>I-2</td><td>Clients trust only the pinned certificate; no plaintext listener, no trust-all path.</td></tr>
-        <tr><td>I-3</td><td>The placeholder tunnel carries no real traffic.</td></tr>
-        <tr><td>I-4</td><td>Secrets (codes, tokens, proofs, keys, QR payloads) are never committed, logged or saved; tested by searching captured logs.</td></tr>
-        <tr><td>I-5</td><td>The user's Stop always works.</td></tr>
-        <tr><td>I-6</td><td>Any request with a browser <code>Origin</code> header is refused.</td></tr>
-        <tr><td>I-7</td><td>Personal data stays on the owner's phone and home computer except by an owner-authorized path.</td></tr>
-        <tr><td>I-8</td><td>Money moves only after the user confirms that exact payment on the phone with fresh device authentication; no model can execute one.</td></tr>
-        <tr><td>I-9</td><td>Every note enters the runtime graph only through the one ingress.</td></tr>
+        <tr><th>No.</th><th>Rule</th></tr>
+        <tr><td>1</td><td>Every request is authenticated, in constant time, before any body is parsed.</td></tr>
+        <tr><td>2</td><td>Clients trust only the pinned certificate; no plaintext listener, no trust-all path.</td></tr>
+        <tr><td>3</td><td>The placeholder tunnel carries no real traffic.</td></tr>
+        <tr><td>4</td><td>Secrets (codes, tokens, proofs, keys, QR payloads) are never committed, logged or saved; tested by searching captured logs.</td></tr>
+        <tr><td>5</td><td>The user's Stop always works.</td></tr>
+        <tr><td>6</td><td>Any request with a browser <code>Origin</code> header is refused.</td></tr>
+        <tr><td>7</td><td>Personal data stays on the owner's phone and home computer except by an owner-authorized path.</td></tr>
+        <tr><td>8</td><td>Money moves only after the user confirms that exact payment on the phone with fresh device authentication; no model can execute one.</td></tr>
+        <tr><td>9</td><td>Every note enters the runtime graph only through the one ingress.</td></tr>
       </table>
     </div>
     <p>The specifications name these threats: interception on first contact (defeated by
     fingerprint binding or the QR pin), offline guessing of a short code (key stretching, a
     window, an attempt cap), browser-origin and DNS-rebinding access (origin refusal, and a
-    host allow-list on the loopback console), environment variables that would disable
+    host allow-list on the loopback console)<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup>, environment variables that would disable
     certificate checks (hard-set), resumption that would bypass the client-certificate check
     (no tickets), slot exhaustion (reserve slots) and a lost device (immediate revocation).
     The quality-goal lines of the door and pairing specs state that no goal is claimed as met
-    until tests and recorded checks exist.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    until tests and recorded checks exist.</p>
 
     <h2>Open measurements</h2>
     <p>Phone Agent states no propositions, and all of its questions are resolved. The closest
@@ -324,21 +332,21 @@ sequenceDiagram
     and precision at eight of the fused ranker with and without a model, and whether a second
     graph hop helps; whether the hosted service offers an embedding model; the scale targets
     of the connectome; and the acceptance thresholds of the recall proof plan. None has a
-    recorded result.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup></p>
+    recorded result.</p>
 
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Phone Agent repository, generated spec-status and test tables of <code>README.md</code> at commit <code>156004a</code> (13 December 2026); decision <code>dec.D51</code>, commit <code>8f37157</code> (5 December 2026). <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Phone Agent repository, <code>knowledge/SCHEMA.md</code>; <code>knowledge/decisions/dec.kg-bootstrap.md</code>; commits <code>9e7693e</code> and <code>3ebc1dc</code> (29 November 2026). <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Phone Agent repository, <code>knowledge/specs/spec.knowledge-graph.md</code> section 17.1; <code>knowledge/specs/spec.kg-checker.md</code>; <code>tools/kg/kg.py</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Phone Agent repository, <code>knowledge/specs/spec.connectome.md</code> (CXN-R1 to R5), <code>spec.coggraph.md</code>; decisions <code>dec.D54</code>, <code>dec.S102</code>, <code>dec.S103</code> (commit <code>6f8b5c2</code>, 6 December 2026). <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Phone Agent repository, <code>spec.connectome.md</code> (CXN-R6 to R23 and Invariants), <code>spec.graph-freshness.md</code>, <code>spec.graph-ingress.md</code>, invariant <code>inv.I-9</code>; the claim law, commit <code>b1197b1</code> (7 December 2026); <code>daemon/.../domains/graph/premises.py</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Phone Agent repository, <code>knowledge/research/res.theme-36-life-graph-recall.md</code>, "Conflicting findings"; <code>spec.recall.md</code> RC-R25 to R27. See also <a href="what-carried-over.html">What carried over from Noesis</a>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-7">Phone Agent repository, <code>knowledge/specs/spec.recall.md</code> and <code>spec.recall-proof.md</code> (planned); decision <code>dec.D63</code> (commit <code>224ff9d</code>); <code>res.src-ollama-cloud-embedding-recheck.md</code>; the phone embedder, decision <code>dec.S19</code>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-8">Phone Agent repository, <code>spec.tls-identity.md</code>, <code>spec.pairing-protocol.md</code> (PRT-R1 to R14), <code>spec.request-auth.md</code>, <code>spec.deamon-door.md</code> (DDR-R1 to R10), <code>knowledge/research/res.theme-60-paired-door.md</code>; commits <code>4fe14c6</code> (29 November), <code>820bb83</code> (5 December), <code>017358f</code> (6 December 2026). <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-9">Phone Agent repository, <code>knowledge/invariants/</code> (I-1 to I-9); threat discussion in the pairing and door specifications. <a href="#cite-9" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-10">Phone Agent repository, <code>spec.graph-recall.md</code> (RCL-B1 to B4), <code>spec.connectome.md</code> (CXN-B1), <code>spec.graph-ingress.md</code> (GIG-B1, B2). <a href="#cite-10" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">On assertions carried with their provenance: Kuhn, T., et al. (2018). Nanopublications: a growing resource of provenance-centric scientific linked data. <a href="https://arxiv.org/abs/1809.06532">arXiv:1809.06532</a>. W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation, 30 April 2013. <a href="https://www.w3.org/TR/prov-o/">w3.org/TR/prov-o</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Li, Y., et al. (2015). A survey on truth discovery. <a href="https://arxiv.org/abs/1505.02463">arXiv:1505.02463</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">On controlled language and on the value of diagrams: ASD (2025). <em>ASD-STE100 Simplified Technical English</em>, Issue 9. <a href="https://zenodo.org/records/23666005">zenodo.org/records/23666005</a>. Larkin, J. H., &amp; Simon, H. A. (1987). Why a diagram is (sometimes) worth ten thousand words. <em>Cognitive Science</em>, 11(1), 65–100. <a href="https://doi.org/10.1111/j.1551-6708.1987.tb00863.x">doi:10.1111/j.1551-6708.1987.tb00863.x</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">On the use prior, and on the human forgetting that the design declines to copy: Anderson, J. R., &amp; Schooler, L. J. (1991). Reflections of the environment in memory. <em>Psychological Science</em>, 2(6), 396–408. <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x">doi:10.1111/j.1467-9280.1991.tb00174.x</a>. Anderson, M. C., Bjork, R. A., &amp; Bjork, E. L. (1994). Remembering can cause forgetting: retrieval dynamics in long-term memory. <em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em>, 20(5), 1063–1087. <a href="https://doi.org/10.1037/0278-7393.20.5.1063">doi:10.1037/0278-7393.20.5.1063</a>. Anderson, M. C., &amp; Green, C. (2001). Suppressing unwanted memories by executive control. <em>Nature</em>, 410, 366–369. <a href="https://doi.org/10.1038/35066572">doi:10.1038/35066572</a>. See also <a href="what-carried-over.html">What carried over from Noesis</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">On rank fusion, graph spread by personalized PageRank, and lexical search as a baseline: Cormack, G. V., Clarke, C. L. A., &amp; Buettcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. <em>Proceedings of the 32nd International ACM SIGIR Conference</em>, 758–759. <a href="https://doi.org/10.1145/1571941.1572114">doi:10.1145/1571941.1572114</a>. Jiménez Gutiérrez, B., Shu, Y., Gu, Y., Yasunaga, M., &amp; Su, Y. (2024). HippoRAG: neurobiologically inspired long-term memory for large language models. <a href="https://arxiv.org/abs/2405.14831">arXiv:2405.14831</a>. Thakur, N., Reimers, N., Rücklé, A., Srivastava, A., &amp; Gurevych, I. (2021). BEIR: a heterogenous benchmark for zero-shot evaluation of information retrieval models. <a href="https://arxiv.org/abs/2104.08663">arXiv:2104.08663</a>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Joren, H., et al. (2024). Sufficient context: a new lens on retrieval augmented generation systems. <a href="https://arxiv.org/abs/2411.06037">arXiv:2411.06037</a>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Google DeepMind. EmbeddingGemma model card. <a href="https://gemma.ai/models/embeddinggemma/model-card-v1/">gemma.ai/models/embeddinggemma/model-card-v1</a>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-8">IETF (2018). RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3. <a href="https://www.rfc-editor.org/rfc/rfc8446">rfc-editor.org/rfc/rfc8446</a>. IETF (2022). RFC 9266: Channel Bindings for TLS 1.3. <a href="https://www.rfc-editor.org/rfc/rfc9266">rfc-editor.org/rfc/rfc9266</a>. IETF (2012). RFC 6750: The OAuth 2.0 Authorization Framework: Bearer Token Usage. <a href="https://www.rfc-editor.org/rfc/rfc6750">rfc-editor.org/rfc/rfc6750</a>. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-9">IETF (2023). RFC 9382: SPAKE2, a Password-Authenticated Key Exchange. <a href="https://www.rfc-editor.org/rfc/rfc9382">rfc-editor.org/rfc/rfc9382</a>. <a href="#cite-9" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-10">Model Context Protocol. Specification, version 2025-11-25: Transports. <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">modelcontextprotocol.io/specification/2025-11-25/basic/transports</a>. <a href="#cite-10" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

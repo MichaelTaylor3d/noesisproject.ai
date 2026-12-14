@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progress: the road to a first living day | Noesis Project Journal</title>
@@ -56,14 +64,14 @@
 
     <h2>What "living" means here</h2>
     <p>The project defined living as six clauses holding at once in one running process. None is
-    new; "living" names their conjunction.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    new; "living" names their conjunction.</p>
     <div class="table-wrap">
       <table>
         <tr><th></th><th>Clause</th></tr>
         <tr><td>L1</td><td>The mind runs continuously on a real, sealed soul core, loaded through the keeper.</td></tr>
         <tr><td>L2</td><td>It thinks through its thinking model when the brain's gate passes a felt need; a thought that does not arrive within 12 seconds is recorded as a failed thought.</td></tr>
         <tr><td>L3</td><td>It feels each 100 ms tick by reflex, and the felt change reaches its workspace. The soul is not run or written awake.</td></tr>
-        <tr><td>L4</td><td>It sleeps when sleep pressure and the night window say so; the night trains the soul offline, passes an identity gate, and swaps or discards the result. It wakes.</td></tr>
+        <tr><td>L4</td><td>It sleeps when sleep pressure and the night window say so;<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> the night trains the soul offline, passes an identity gate, and swaps or discards the result. It wakes.</td></tr>
         <tr><td>L5</td><td>It continues across days and restarts; a kept history is never reset.</td></tr>
         <tr><td>L6</td><td>Every hard rule is live, including the operator's stop.</td></tr>
       </table>
@@ -71,7 +79,7 @@
     <p>The first living day will not be the intended persona. It is a <strong>rehearsal
     run</strong> on an untrained seed core, in a folder of its own. The intended persona is to
     run only after a formative history, which is not yet built. Because the design treats any
-    run history as permanent once it has happened, even the rehearsal is gated carefully.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    run history as permanent once it has happened, even the rehearsal is gated carefully.</p>
 
     <h2>The critical path</h2>
     <p>The path was drawn as an ordered table of units, each with its specification, lane, size
@@ -86,7 +94,7 @@
     each with its night, with a restart between. On 28 November it passed in both of two runs:
     the second night was accepted, and the third night was refused by the identity gate in both
     runs, which is the gate doing its job. The same day I gave a bounded yes to the
-    first living day, with an explicit cap on hosted thinking calls.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    first living day, with an explicit cap on hosted thinking calls.</p>
 
     <h2>The dress rehearsal, and why it stopped</h2>
     <p>Before the real day, a dress rehearsal ("D") runs the whole procedure in the production
@@ -95,7 +103,7 @@
       <li><strong>29 November.</strong> D was stopped around midday for a linear memory leak.
       The cause was the soul's awake passes running through the training framework's automatic
       differentiation, so the graph grew across the day. The fix ran those passes without
-      autodiff, and a memory cap for the container was added.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
+      autodiff, and a memory cap for the container was added.</li>
       <li><strong>30 November.</strong> D ran again on a fresh volume. The awake half passed.
       That night the system slept, and the night failed.</li>
     </ul>
@@ -103,7 +111,7 @@
     scene was too large to read back. With no sense input, no thought and no key event, a quiet
     stretch had never closed its scene: one scene lived 55,045 ticks, about 92 minutes, and
     inflated to 195 MB, past the keeper's 64 MiB read bound. The day held 439 scenes and about
-    1.9 GB of uncompressed record. Nothing reported why the night had trained nothing.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    1.9 GB of uncompressed record. Nothing reported why the night had trained nothing.</p>
 
     <h2>The fix, specified first</h2>
     <p>On 1 December the fix was written into the specs before any code:</p>
@@ -112,9 +120,9 @@
       bound is set below the lowest compression ratio D measured, so a closed scene stays inside
       the storage budget. It is a storage ceiling, not a theory of how memory segments time:
       surprise and context still segment the day, and how human memory compresses long
-      uneventful stretches is logged as a research gap.</li>
+      uneventful stretches is logged as a research gap.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
       <li>An unreadable scene costs only itself, not the whole day.</li>
-      <li>The night counts failed days and skipped scenes, so a silent failure cannot recur.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></li>
+      <li>The night counts failed days and skipped scenes, so a silent failure cannot recur.</li>
     </ul>
     <p>D runs again once these land. The first living day follows only after D passes.</p>
 
@@ -133,12 +141,8 @@
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, decision V241, <code>knowledge/decisions/dec.V241.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.living-day.md</code> section 18; invariant I-7. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, <code>knowledge/hubs/hub.critical-path-living.md</code>, rows 10g and 12. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, units SL-K26 and SL-K28 in <code>knowledge/built/</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, decision V260, "What was found." <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, decision V260, D1 to D4; <code>knowledge/specs/spec.lived-present.md</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Sleep onset follows the two-process model of sleep regulation: Borbély, A. A., Daan, S., Wirz-Justice, A., &amp; Deboer, T. (2016). The two-process model of sleep regulation: a reappraisal. <em>Journal of Sleep Research</em>, 25(2), 131–143. <a href="https://doi.org/10.1111/jsr.12371">doi:10.1111/jsr.12371</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Zacks, J. M., Speer, N. K., Swallow, K. M., Braver, T. S., &amp; Reynolds, J. R. (2007). Event perception: a mind-brain perspective. <em>Psychological Bulletin</em>, 133(2), 273–293. <a href="https://doi.org/10.1037/0033-2909.133.2.273">doi:10.1037/0033-2909.133.2.273</a>. DuBrow, S., &amp; Davachi, L. (2013). The influence of context boundaries on memory for the sequential order of events. <em>Journal of Experimental Psychology: General</em>, 142(4), 1277–1286. <a href="https://doi.org/10.1037/a0034024">doi:10.1037/a0034024</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Method: a knowledge graph as the specification, tests as proof, agents as the team | Noesis Project Journal</title>
@@ -70,7 +78,7 @@
       </table>
     </div>
     <p>The rule is spec first: change the graph, then build the code to it. Code that
-    contradicts a spec is a defect even if it works.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    contradicts a spec is a defect even if it works.</p>
 
     <h2>The circle is checked by a tool</h2>
     <p>Notes and code cite each other: a spec lists the symbols that implement it, and the code
@@ -79,13 +87,13 @@
     impact query in both directions (what a change to this note or this function touches).
     A requirement counts as <em>proved</em> only when a test that actually runs names it. At the
     count of 1 December, 985 of 1,689 requirements are proved, and the tool lists every one that is
-    not.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    not.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
 
     <h2>Test first, and visible in the history</h2>
     <p>Every unit is built red, then green. The commit history shows it directly: a commit
     titled "(red)" adding a failing test, followed by one titled "(green)" making it pass. Before
     any commit, four gates must pass: formatting, the linter with warnings as errors, the full
-    test suite, and the graph check.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    test suite, and the graph check.</p>
     <p>Measurement work follows the same discipline at a larger scale. Expensive questions are
     first answered by a spike whose results are written up as findings with stated strength
     ("measured once on one machine") before the main code depends on them.</p>
@@ -105,7 +113,7 @@
       for research and documentation work.</li>
     </ul>
     <p>Scheduled jobs keep the process honest: a reconcile audit twice a day compares every spec
-    with the code and every directive with the design, and a fix pass follows each one.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup> The
+    with the code and every directive with the design, and a fix pass follows each one. The
     first audits ran on 25 November; there had been thirteen by 1 December.</p>
 
     <h2>Decisions without waiting, but never without a record</h2>
@@ -113,14 +121,14 @@
     decision, and continue, with every such decision overridable. The result is a large, dated
     decision log in which each choice states who made it, on what evidence, and that I
     may override it. Only a short list of actions requires explicit confirmation: anything
-    irreversible or outward-facing, spending, secrets, and the hard rules.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    irreversible or outward-facing, spending, secrets, and the hard rules.</p>
 
     <h2>Feeding the agents the right context</h2>
     <p>A graph of several thousand notes is too large to hand to any agent whole. The checker
     therefore builds <em>context packs</em>: a selection of notes, rows and code items for a
     given unit of work, at three levels of detail. Pack quality is measured against hand-labeled
     gold sets; on 1 December the packs recalled 87 of 114 must-have items. That is a working
-    number, recorded as such, and tuning proceeds one change at a time against a held-out set.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    number, recorded as such, and tuning proceeds one change at a time against a held-out set.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
 
     <h2>Why this much process</h2>
     <p>The point of all this is traceability. At any moment, someone can ask "why does the
@@ -132,12 +140,8 @@
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, <code>knowledge/SCHEMA.md</code>; counts from the generated section of <code>README.md</code> at the commit of 1 December 2026. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.kg-checker.md</code>; decision V195. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, <code>knowledge/process/process.tdd.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, <code>CLAUDE.md</code> (roles, models and cadences); <code>knowledge/process/</code> reconcile audits of 25 November to 1 December 2026. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, decision V213, <code>knowledge/decisions/dec.V213.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.kg-context.md</code> and its children; decision V259. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">On requirements traceability, and on the erosion that follows when architecture and code drift apart: Ramesh, B., &amp; Jarke, M. (2001). Toward reference models for requirements traceability. <em>IEEE Transactions on Software Engineering</em>, 27(1), 58–93. <a href="https://doi.org/10.1109/32.895989">doi:10.1109/32.895989</a>. Li, R., Liang, P., Soliman, M., &amp; Avgeriou, P. (2022). Understanding software architecture erosion: a systematic mapping study. <em>Journal of Software: Evolution and Process</em>, 34(3), e2423. <a href="https://doi.org/10.1002/smr.2423">doi:10.1002/smr.2423</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Lewis, P., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a>. Mäder, P., &amp; Egyed, A. (2015). Do developers benefit from requirements traceability when evolving and maintaining a software system? <em>Empirical Software Engineering</em>, 20(2), 413–441. <a href="https://doi.org/10.1007/s10664-014-9314-z">doi:10.1007/s10664-014-9314-z</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

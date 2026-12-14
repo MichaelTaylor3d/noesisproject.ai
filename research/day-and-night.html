@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The day and the night: the living cycle | Noesis Project</title>
@@ -63,7 +71,7 @@
 
     <h2>The rule that shapes the cycle</h2>
     <p>On 24 November 2026 the design fixed one rule: the soul never trains while awake. A model
-    that changes its weights while it is being used to act is hard to make safe, reproducible or recoverable. Training only a copy, offline and behind gates, makes every change inspectable and reversible before it takes effect. It also matches the finding of the spike (the experimental build of the soul core) that replay consolidates a day. The decision is recorded as V224, and invariant I-13 adds that only the soul's own grounded experience trains it; decision V228 applies
+    that changes its weights while it is being used to act is hard to make safe, reproducible or recoverable. Training only a copy, offline and behind gates, makes every change inspectable and reversible before it takes effect. It also matches the finding of the spike (the experimental build of the soul core) that replay consolidates a day. This is a design decision in Noesis, and one of the project's hard rules adds that only the soul's own grounded experience trains it; a later decision applies
     that to dreams, so no dreamed content enters any training window.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
 
     <h2>The data flow</h2>
@@ -183,7 +191,7 @@ stateDiagram-v2
     state is kept at sleep onset, at waking and at a stop. Every waking from kept state, including a
     restart after a crash, goes through one function, so a restart resets nothing that a night's
     waking would keep, and the elapsed downtime is registered as such. The keeper restores only the
-    soul's own lineage (invariant I-13 again: its continuity clause, beside the training clause above), checks every weight file against a signed manifest at load,
+    soul's own lineage (the same hard rule again: its continuity clause, beside the training clause above), checks every weight file against a signed manifest at load,
     and is the only writer of the soul's folder. A kept history is never silently reset.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
 
     <h2>The runtime recall graph</h2>
@@ -252,7 +260,7 @@ classDiagram
     equation in <a href="models.html">the models</a>), bounded by effort, and every result is an
     event with provenance <em>recall</em>. Remembering changes the store: the recalled note is
     strengthened, rivals that lost are briefly suppressed, and a surprising recall opens a labile
-    window. The archival record is never rewritten by recall (invariant I-8); reconstruction and
+    window. The archival record is never rewritten by recall (one of the project's hard rules); reconstruction and
     judgments about sources may still err, as human memory does. A battery of twenty probes against
     human findings (forgetting curves, serial position, spacing, testing effects, false memory) is specified but not yet run.</p>
 
@@ -283,14 +291,14 @@ classDiagram
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, decisions V224 and V228; invariant <code>inv.I-13</code>; <code>knowledge/specs/spec.reflex-feeling.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.living-day.md</code> (partial, 14 of 15 rows); <code>crates/noesis-soul/src/lib.rs</code> (<code>TICK_MS</code>). <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, <code>knowledge/specs/spec.lived-scene-record.md</code> (built, LS-R1 to LS-R11); <code>spec.experience-pipeline.md</code>; <code>crates/noesis-keeper/src/days.rs</code> (<code>DayQueue</code>). <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, <code>knowledge/specs/spec.night-run.md</code>, <code>spec.night-onset-and-order.md</code>, <code>spec.night-collapse-guard.md</code>, <code>spec.night-held-out-scenes.md</code>; <code>crates/noesis-core-adapter/src/spike.rs</code> (<code>SpikeSoul::night_once</code>); <code>crates/noesis-core-spike/src/protect.rs</code>; <code>crates/noesis-experience/src/{composition,replay,night}.rs</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, <code>crates/noesis-core-spike/src/core/identity.rs</code>; <code>crates/noesis-types/src/identity.rs</code>; <code>crates/noesis-mind/src/{waking,sleeping}.rs</code>; <code>knowledge/specs/spec.soul-model-architecture.md</code> ARCH-R10. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.keeper.md</code> (KP-R1, KP-R6, KP-R9), <code>spec.living-restart.md</code> (built); <code>crates/noesis-mind/src/{container,sealed}.rs</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-7">Noesis repository, <code>knowledge/specs/spec.memory.md</code> (partial, 18 of 32 rows); <code>spec.technology-inventory.md</code> (T01 to T03); <code>crates/noesis-memory/src/{lib,timeline,prospective}.rs</code>; invariant <code>inv.I-8</code>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-8">Noesis repository, <code>knowledge/hubs/hub.critical-path-living.md</code>; decision V241, V260; <code>TODO.md</code> as of 1 December 2026. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">McClelland, McNaughton and O'Reilly (1995). Why there are complementary learning systems in the hippocampus and neocortex: insights from the successes and failures of connectionist models of learning and memory. <em>Psychological Review</em> 102(3), 419&ndash;457. <a href="https://doi.org/10.1037/0033-295x.102.3.419">doi:10.1037/0033-295x.102.3.419</a>. Kumaran, Hassabis and McClelland (2016). What learning systems do intelligent agents need? Complementary learning systems theory updated. <em>Trends in Cognitive Sciences</em> 20(7), 512&ndash;534. <a href="https://doi.org/10.1016/j.tics.2016.05.004">doi:10.1016/j.tics.2016.05.004</a>. Wilson and McNaughton (1994). Reactivation of hippocampal ensemble memories during sleep. <em>Science</em> 265(5172), 676&ndash;679. <a href="https://doi.org/10.1126/science.8036517">doi:10.1126/science.8036517</a>. The rule itself is a design decision in Noesis, 24 November 2026. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">The tick length and the thought deadline are the project's own design; both are proposals. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Zacks, Speer, Swallow, Braver and Reynolds (2007). Event perception: a mind-brain perspective. <em>Psychological Bulletin</em> 133(2), 273&ndash;293. <a href="https://doi.org/10.1037/0033-2909.133.2.273">doi:10.1037/0033-2909.133.2.273</a>. Lee and Wilson (2002). Memory of sequential experience in the hippocampus during slow wave sleep. <em>Neuron</em> 36(6), 1183&ndash;1194. <a href="https://doi.org/10.1016/s0896-6273(02)01096-6">doi:10.1016/s0896-6273(02)01096-6</a>. The record and the day queue are the project's own design. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Daan, Beersma and Borb&eacute;ly (1984). Timing of human sleep: recovery process gated by a circadian pacemaker. <em>American Journal of Physiology: Regulatory, Integrative and Comparative Physiology</em> 246(2), R161&ndash;R183. <a href="https://doi.org/10.1152/ajpregu.1984.246.2.r161">doi:10.1152/ajpregu.1984.246.2.r161</a>. Skeldon and Dijk (2025). The complexity and commonness of the two-process model of sleep regulation from a mathematical perspective. <em>npj Biological Timing and Sleep</em> 2(1), 24. <a href="https://doi.org/10.1038/s44323-025-00039-z">doi:10.1038/s44323-025-00039-z</a>. Kirkpatrick, Pascanu, Rabinowitz et al. (2017). Overcoming catastrophic forgetting in neural networks. <em>Proceedings of the National Academy of Sciences</em> 114(13), 3521&ndash;3526. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>. Bardes, Ponce and LeCun (2021). VICReg: variance-invariance-covariance regularization for self-supervised learning. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2105.04906">arXiv:2105.04906</a>. Rasch and Born (2013). About sleep's role in memory. <em>Physiological Reviews</em> 93(2), 681&ndash;766. <a href="https://doi.org/10.1152/physrev.00032.2012">doi:10.1152/physrev.00032.2012</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Noesis project measurements on untrained cores, November 2026; the bound is a proposal. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">The keeper and the single waking path are the project's own design. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Feinstein, Duff and Tranel (2010). Sustained experience of emotion after loss of memory in patients with amnesia. <em>Proceedings of the National Academy of Sciences</em> 107(17), 7674&ndash;7679. <a href="https://doi.org/10.1073/pnas.0914054107">doi:10.1073/pnas.0914054107</a>. McGaugh (2004). The amygdala modulates the consolidation of memories of emotionally arousing experiences. <em>Annual Review of Neuroscience</em> 27, 1&ndash;28. <a href="https://doi.org/10.1146/annurev.neuro.27.070203.144157">doi:10.1146/annurev.neuro.27.070203.144157</a>. Anderson, Bjork and Bjork (1994). Remembering can cause forgetting: retrieval dynamics in long-term memory. <em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em> 20(5), 1063&ndash;1087. <a href="https://doi.org/10.1037/0278-7393.20.5.1063">doi:10.1037/0278-7393.20.5.1063</a>. Nader, Schafe and LeDoux (2000). Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. <em>Nature</em> 406(6797), 722&ndash;726. <a href="https://doi.org/10.1038/35021052">doi:10.1038/35021052</a>. Roediger and McDermott (1995). Creating false memories: remembering words not presented in lists. <em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em> 21(4), 803&ndash;814. <a href="https://doi.org/10.1037/0278-7393.21.4.803">doi:10.1037/0278-7393.21.4.803</a>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-8">Noesis project records as of 1 December 2026. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

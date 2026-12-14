@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From a phone server to a paired daemon | Phone Agent | Noesis Project</title>
@@ -52,9 +60,9 @@
     </header>
 
     <h2>29 November: plumbing, then a graph</h2>
-    <p>The first commit built the essentials: an MCP (Model Context Protocol) server on Android with TLS, bearer-token
+    <p>The first commit built the essentials: an MCP (Model Context Protocol) server on Android<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> with TLS, bearer-token
     authentication and a background service. The same day the Noesis development loop was ported,
-    the knowledge graph was bootstrapped, and a Python port of Noesis's graph checker landed.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The first build phase produced working code before tests. A later directive required every unit to be built test-first, and the early code to be backfilled with tests that name the requirements they prove.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    the knowledge graph was bootstrapped, and a Python port of Noesis's graph checker landed. The first build phase produced working code before tests. A later directive required every unit to be built test-first, and the early code to be backfilled with tests that name the requirements they prove.</p>
 
     <h2>30 November to 1 December: a launcher and day guide</h2>
     <p>The app became the phone's launcher and day guide, with an assistant chat and a
@@ -64,19 +72,19 @@
     <h2>2 December: an experiment in going faster</h2>
     <p>The owner tried a "fast mode": features first, with no tests, reviews or merges, first in
     one lane and then with four agents sharing one working copy. It was reverted within the hour
-    ("go back to build as normal"), and the normal loop has stood since. The episode is recorded as decisions in the graph, and it is a small data point about the method: the review and test loop was judged worth its cost even under time pressure.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    ("go back to build as normal"), and the normal loop has stood since. The episode is recorded as decisions in the graph, and it is a small data point about the method: the review and test loop was judged worth its cost even under time pressure.</p>
 
     <h2>3 to 4 December: guardrails and browser tasks</h2>
     <p>A sealed vault and a purchase path that agents can only <em>propose</em> through were
     added, under the invariant that money moves only after the user confirms the exact payment
     on the phone. A browser service that can run a task in a signed-in browser was specified and
-    built, first inside the phone's Linux environment.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    built, first inside the phone's Linux environment.</p>
 
     <h2>5 December: the redesign</h2>
     <p>The owner moved the center of the system to a daemon, a background service on a home computer. The daemon becomes the system of record and the host of the AI sessions, and the phone becomes a paired interface,
     enrolled by QR code into mutual TLS with both sides pinned. The phone's Linux environment was
     retired, and a migration plan of about forty batches was written to move each module across
-    while the phone keeps running what is already built.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    while the phone keeps running what is already built.</p>
 
     <h2>6 to 13 December: the daemon takes shape</h2>
     <ul>
@@ -89,23 +97,17 @@
       <li>On 12 December a live test suite for the AI reasoning paths was added, run against an
       invented corpus with a hard cap on calls and time, so that no personal data is needed to
       test them.</li>
-      <li>On 13 December images began to be read into the document graph by OCR.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></li>
+      <li>On 13 December images began to be read into the document graph by OCR.</li>
     </ul>
 
     <h2>Where it stands</h2>
     <p>The phone app and its MCP door are built, and the daemon migration is under way. The connectome is partly built, with its root graph complete. The unified recall entry point is specified but not yet built. As with Noesis, the README is generated from the graph and
-    reports, spec by spec, how many requirements a test proves.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+    reports, spec by spec, how many requirements a test proves.</p>
 
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Phone Agent repository, commits of 29 November 2026; decision D4. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Phone Agent repository, decisions D17 and S91. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Phone Agent repository, decisions D39 to D41, as summarized in <code>README.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Phone Agent repository, decisions D42 and D47; invariant I-8. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Phone Agent repository, decision D51; the migration plan, batches B325 to B367. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Phone Agent repository, commits of 6 to 13 December 2026. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-7">Phone Agent repository, generated spec-status table in <code>README.md</code>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Model Context Protocol. Specification, version 2025-11-25. <a href="https://modelcontextprotocol.io/specification/2025-11-25">modelcontextprotocol.io/specification/2025-11-25</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

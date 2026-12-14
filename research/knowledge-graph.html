@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The cognitive knowledge graph | Noesis Project</title>
@@ -347,13 +355,13 @@ flowchart TB
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, <code>knowledge/SCHEMA.md</code>; <code>knowledge/specs/spec.knowledge-graph.md</code>; research notes <code>res.synthesis-tooling</code> and <code>res.F207</code>. Counts from <code>noesis-kg stats</code> and <code>coverage</code> on the tree of 1 December 2026 (commit <code>af201bc28</code>). <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, <code>knowledge/SCHEMA.md</code> sections 1 to 5; decision V187 (relative links in prose). <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, <code>knowledge/SCHEMA.md</code> section 6; <code>crates/noesis-kg/src/source.rs</code> (tag grammar, <code>is_requirement</code>). <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, <code>knowledge/specs/spec.kg-checker.md</code> ("Rules of check"); <code>crates/noesis-kg/src/{main,lib,note,check}.rs</code>; <code>knowledge/specs/spec.kg-upkeep.md</code> sections 9, 11 and 12; <code>knowledge/process/process.tdd.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, <code>knowledge/propositions/prop.P12.md</code>; <code>knowledge/specs/spec.learning-from-experience.md</code> (row LX-R3); <code>knowledge/research/res.theme-44-learning-from-experience.md</code>; <code>crates/noesis-circuits/src/lesson.rs</code> (first commit 24 November 2026); <code>knowledge/specs/spec.perception-event-to-scene.md</code>; <code>crates/noesis-scene/src/gate.rs</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.system.md</code>, <code>spec.kg-tree.md</code>, <code>spec.kg-web.md</code>; <code>knowledge/hubs/hub.base-assumptions.md</code>, <code>hub.emergent-properties.md</code>; decisions V235, V237, V252, V256. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-7">Noesis repository, <code>knowledge/specs/spec.kg-context.md</code> and children <code>-budget</code>, <code>-proof</code>, <code>-stages</code>; <code>crates/noesis-kg/context-weights.csv</code>, <code>context-profiles.csv</code>; decision V259. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Ramesh and Jarke (2001). Toward reference models for requirements traceability. <em>IEEE Transactions on Software Engineering</em> 27(1), 58&ndash;93. <a href="https://doi.org/10.1109/32.895989">doi:10.1109/32.895989</a>. Gotel and Finkelstein (1994). An analysis of the requirements traceability problem. <em>Proceedings of the IEEE International Conference on Requirements Engineering</em> 94&ndash;101. <a href="https://doi.org/10.1109/icre.1994.292398">doi:10.1109/icre.1994.292398</a>. Murphy, Notkin and Sullivan (2001). Software reflexion models: bridging the gap between design and implementation. <em>IEEE Transactions on Software Engineering</em> 27(4), 364&ndash;380. <a href="https://doi.org/10.1109/32.917525">doi:10.1109/32.917525</a>. The counts are the output of the project's own checker on the tree of 1 December 2026. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">The schema and its edge vocabulary are the project's own design, as of 1 December 2026. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Murphy, Notkin and Sullivan (2001). Software reflexion models: bridging the gap between design and implementation. <em>IEEE Transactions on Software Engineering</em> 27(4), 364&ndash;380. <a href="https://doi.org/10.1109/32.917525">doi:10.1109/32.917525</a>. M&auml;der and Egyed (2015). Do developers benefit from requirements traceability when evolving and maintaining a software system? <em>Empirical Software Engineering</em> 20(2), 413&ndash;441. <a href="https://doi.org/10.1007/s10664-014-9314-z">doi:10.1007/s10664-014-9314-z</a>. The tag grammar is the project's own. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Li, Liang, Soliman and Avgeriou (2022). Understanding software architecture erosion: a systematic mapping study. <em>Journal of Software: Evolution and Process</em> 34(3), e2423. <a href="https://doi.org/10.1002/smr.2423">doi:10.1002/smr.2423</a>. The rules are those of the project's own checker, as built on 1 December 2026. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Gershman and Daw (2017). Reinforcement learning and episodic memory in humans and animals: an integrative framework. <em>Annual Review of Psychology</em> 68, 101&ndash;128. <a href="https://doi.org/10.1146/annurev-psych-122414-033625">doi:10.1146/annurev-psych-122414-033625</a>. Schultz, Dayan and Montague (1997). A neural substrate of prediction and reward. <em>Science</em> 275(5306), 1593&ndash;1599. <a href="https://doi.org/10.1126/science.275.5306.1593">doi:10.1126/science.275.5306.1593</a>. Coricelli, Critchley, Joffily et al. (2005). Regret and its avoidance: a neuroimaging study of choice behavior. <em>Nature Neuroscience</em> 8(9), 1255&ndash;1262. <a href="https://doi.org/10.1038/nn1514">doi:10.1038/nn1514</a>. The chain itself is the project's own; the lesson rule was first built on 24 November 2026. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Guyatt, Oxman, Vist et al. (2008). GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. <em>BMJ</em> 336(7650), 924&ndash;926. <a href="https://doi.org/10.1136/bmj.39489.470347.ad">doi:10.1136/bmj.39489.470347.ad</a>. The tree, the two frames and the convergent web are design decisions in Noesis; the evidence grades follow the logic of GRADE. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Lewis, Perez, Piktus et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a>. M&auml;der and Egyed (2015). Do developers benefit from requirements traceability when evolving and maintaining a software system? <em>Empirical Software Engineering</em> 20(2), 413&ndash;441. <a href="https://doi.org/10.1007/s10664-014-9314-z">doi:10.1007/s10664-014-9314-z</a>. The recall figures are Noesis project measurements against hand-labeled gold sets. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

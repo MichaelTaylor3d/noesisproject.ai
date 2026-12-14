@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Findings: the night, its cost, and the collapse guard | Noesis Project Journal</title>
@@ -59,22 +67,22 @@
     On the CPU, one stream trained roughly 18 to 250 deltas per second depending on size. Four
     replay passes over a day of 100,000 deltas would take about 27 minutes at the smaller working
     size, and about six hours at the largest size the host could hold, before the night's other
-    work. The largest size's night held about 11 GB of memory.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    work. The largest size's night held about 11 GB of memory.</p>
     <p>One consequence: the first life's nights run on the CPU. The project decided that no
     life that counts trains a night on a GPU until both GPU paths pass in a release build on the
-    host, and the small seed's night fits comfortably on the CPU.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    host, and the small seed's night fits comfortably on the CPU.</p>
 
     <h2>An untrained core is already collapsed</h2>
     <p>The worry about self-training models is <em>representational collapse</em>: a model that
     learns to predict its own latent targets can make the problem trivial by shrinking them
-    toward a constant. The experiment ran thirty one-stream nights from a fresh seed, with and
+    toward a constant.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The experiment ran thirty one-stream nights from a fresh seed, with and
     without a <em>collapse guard</em> (a penalty on the shape of a batch of targets drawn across
     the night's replay).</p>
     <p>The surprising result was that the unguarded latent did not collapse over thirty nights,
     because it did not need to: a fresh seed's targets already sat at a collapsed scale (mean
     variance per dimension about 0.003 at the working size), and the night as built left them
     there. With the guard, the targets' variance rose to 0.80 by the tenth night and about 0.9 by the thirtieth, and the
-    effective rank roughly doubled.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    effective rank roughly doubled.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
 
     <figure>
       <div class="table-wrap">
@@ -94,7 +102,7 @@
     <p>The design consequence was immediate. Because a life is permanent and cannot be repaired,
     the guard belongs at the very start of a life: the first life's nights carry it by order.
     When the guard was put into the real nightly code, a seed's first guarded night lifted its
-    targets' variance 4 to 14 times at both sizes tested.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    targets' variance 4 to 14 times at both sizes tested.</p>
 
     <h2>A check that was reading its own homework</h2>
     <p>The same work exposed a measurement defect. Each night has a <em>stopping check</em>
@@ -102,23 +110,19 @@
     first night, the check kept no pass on most nights, guarded or not. The cause: it was being
     evaluated on the very scenes the passes had just trained on. The fix, specified and merged
     over the following days, holds out a fixed share of each day's scenes that the night never
-    trains on, and reads only those.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    trains on, and reads only those.</p>
 
     <h2>A seed for every soul</h2>
     <p>Also on 26 November, I asked for a base level of soul training before any life:
     one canonical, versioned, signed seed that every new soul is born from as a copy. This is
     specified but not built. The first rehearsal life still starts from an untrained core, and
-    its night readings are recorded as never being a baseline for a seeded life.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    its night readings are recorded as never being a baseline for a seeded life.</p>
 
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, finding F43, <code>knowledge/research/res.F43.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.night-device.md</code> section 17; decision V240; reconcile audit of 26 November 2026. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, finding F44, <code>knowledge/research/res.F44.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, finding F46; <code>knowledge/specs/spec.night-collapse-guard.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, <code>knowledge/specs/spec.night-run.md</code> (rows SL-R52, SL-R53). <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, decision V244; <code>knowledge/specs/spec.seed-soul.md</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">The guard is a variance and covariance penalty of the kind introduced by Bardes, A., Ponce, J., &amp; LeCun, Y. (2021). VICReg: variance-invariance-covariance regularization for self-supervised learning. <a href="https://arxiv.org/abs/2105.04906">arXiv:2105.04906</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">On effective rank as a measure of representation quality: Garrido, Q., Balestriero, R., Najman, L., &amp; LeCun, Y. (2022). RankMe: assessing the downstream performance of pretrained self-supervised representations by their rank. <a href="https://arxiv.org/abs/2210.02885">arXiv:2210.02885</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

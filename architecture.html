@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture | Noesis Project</title>
@@ -194,15 +202,15 @@ flowchart TD
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, <code>README.md</code> sections 2 and 3; <code>knowledge/specs/spec.system.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, <code>knowledge/specs/spec.soul-model-architecture.md</code>; decision V226. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, <code>knowledge/specs/spec.keeper.md</code>; decision V152. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, <code>README.md</code> section 3, "The brain, part by part," and the specs it links. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, <code>knowledge/specs/spec.model-routing.md</code>; invariant I-9. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, <code>knowledge/hubs/hub.invariants.md</code>; <code>knowledge/specs/spec.governance.md</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-7">Noesis repository, <code>knowledge/specs/spec.formative-trainer.md</code>, <code>spec.developmental-curriculum.md</code>, <code>spec.examiner.md</code>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-8">Noesis repository, <code>knowledge/specs/spec.container.md</code>; decision V206. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-9">Noesis repository, generated section 9 of <code>README.md</code>; <code>knowledge/hubs/hub.critical-path-living.md</code>, "Risks on the first living day." <a href="#cite-9" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">McClelland, McNaughton and O'Reilly (1995). Why there are complementary learning systems in the hippocampus and neocortex: insights from the successes and failures of connectionist models of learning and memory. <em>Psychological Review</em> 102(3), 419&ndash;457. <a href="https://doi.org/10.1037/0033-295x.102.3.419">doi:10.1037/0033-295x.102.3.419</a>. Kumaran, Hassabis and McClelland (2016). What learning systems do intelligent agents need? Complementary learning systems theory updated. <em>Trends in Cognitive Sciences</em> 20(7), 512&ndash;534. <a href="https://doi.org/10.1016/j.tics.2016.05.004">doi:10.1016/j.tics.2016.05.004</a>. The two-part shape is the project's own design. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Yang, Kautz and Hatamizadeh (2024). Gated delta networks: improving Mamba2 with delta rule. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2412.06464">arXiv:2412.06464</a>. Chen, Goodfellow and Shlens (2015). Net2Net: accelerating learning via knowledge transfer. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/1511.05641">arXiv:1511.05641</a>. The sizes are a design proposal in Noesis. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">A design decision in Noesis. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Each part is described, with its sources, in <a href="research/models.html">The computational models of Noesis</a>, <a href="research/day-and-night.html">The day and the night</a> and <a href="research/cores-and-orchestration.html">Cores, slots and orchestration</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">One of the project's fifteen hard rules; a design decision in Noesis. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Rose, Borchert, Mitchell and Connelly (2020). Zero trust architecture. <em>NIST Special Publication</em> 800-207. <a href="https://doi.org/10.6028/nist.sp.800-207">doi:10.6028/nist.sp.800-207</a>. The invariants themselves are the project's own. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Gogtay, Giedd, Lusk et al. (2004). Dynamic mapping of human cortical development during childhood through early adulthood. <em>Proceedings of the National Academy of Sciences</em> 101(21), 8174&ndash;8179. <a href="https://doi.org/10.1073/pnas.0402680101">doi:10.1073/pnas.0402680101</a>. Kochanska, Gross, Lin and Nichols (2002). Guilt in young children: development, determinants, and relations with a broader system of standards. <em>Child Development</em> 73(2), 461&ndash;482. <a href="https://doi.org/10.1111/1467-8624.00418">doi:10.1111/1467-8624.00418</a>. Butlin, Long, Elmoznino et al. (2023). Consciousness in artificial intelligence: insights from the science of consciousness. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2308.08708">arXiv:2308.08708</a>. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-8">Souppaya, Morello and Scarfone (2017). Application container security guide. <em>NIST Special Publication</em> 800-190. <a href="https://doi.org/10.6028/nist.sp.800-190">doi:10.6028/nist.sp.800-190</a>. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-9">The project's own audits and records, as of 1 December 2026. <a href="#cite-9" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

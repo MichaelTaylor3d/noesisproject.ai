@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone Agent | Noesis Project</title>
@@ -60,7 +68,7 @@
     Context Protocol), proven end to end by a single "hello world" tool.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The same day it was
     redirected toward a launcher and day guide for the phone, built over the next two days, with a store of the owner's own data (calendar,
     notes, to-dos, messages and documents) that AI tools can read and propose changes to.</p>
-    <p>On 5 December the design was turned around. The center of the system moved to a background service (the <em>daemon</em>) on the owner's home computer, which becomes the system of record and hosts the AI sessions. The phone becomes the daemon's paired interface and the source of what only a phone can sense. That migration is in progress.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p>On 5 December the design was turned around. The center of the system moved to a background service (the <em>daemon</em>) on the owner's home computer, which becomes the system of record and hosts the AI sessions. The phone becomes the daemon's paired interface and the source of what only a phone can sense. That migration is in progress.</p>
 
     <h2>Architecture</h2>
     <figure>
@@ -77,7 +85,7 @@ flowchart TB
       <li><strong>The phone app.</strong> Kotlin on the Android framework APIs, without the usual
       support libraries. A hand-written TLS server exposes MCP tools; a foreground service keeps
       it alive, with a placeholder VPN that carries no traffic so the system shows an always-on
-      indicator. Its interface follows a design system that is itself specified in the graph.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
+      indicator. Its interface follows a design system that is itself specified in the graph.</li>
       <li><strong>The daemon.</strong> A per-user service in Python. It holds the store and a
       runtime knowledge graph, the connectors to the owner's own accounts, long-running AI
       sessions that can be resumed, and a background agent that reads incoming sources and
@@ -86,10 +94,10 @@ flowchart TB
       root graph of identities, sources, episodes and claims, a content-addressed graph of
       documents, and child graphs hung from anchor pages, sharing one id space. Every fact is a
       claim anchored to spans of whole source documents, with confidence computed from its
-      sources and disagreements kept side by side. One ingress is the only way to write to it.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
+      sources and disagreements kept side by side. One ingress is the only way to write to it.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
       <li><strong>Recall.</strong> A single entry point that fuses several retrieval channels
       (full-text search, dense vectors, one hop of graph spread, temporal templates) by reciprocal
-      rank and returns a cited brief. It is specified but not yet built.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></li>
+      rank and returns a cited brief. It is specified but not yet built.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
     </ul>
 
     <h2>Rules that cannot be bypassed</h2>
@@ -101,7 +109,7 @@ flowchart TB
       <li>Money moves only after the user explicitly confirms that exact payment or purchase on
       the phone, with fresh device authentication.</li>
       <li>Personal data never leaves the owner's own devices and accounts except by a path the
-      owner authorized, and secrets are never logged, printed or committed.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></li>
+      owner authorized, and secrets are never logged, printed or committed.</li>
     </ul>
 
     <h2 class="unnumbered">Read more</h2>
@@ -125,12 +133,9 @@ flowchart TB
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Phone Agent repository, <code>knowledge/hubs/hub.mission.md</code>; decision D1. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Phone Agent repository, decision D51; <code>knowledge/specs/spec.system.md</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Phone Agent repository, <code>knowledge/hubs/hub.architecture.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Phone Agent repository, <code>knowledge/specs/spec.connectome.md</code>, <code>spec.coggraph.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Phone Agent repository, <code>knowledge/specs/spec.recall.md</code>, <code>spec.graph-recall.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Phone Agent repository, <code>knowledge/invariants/</code>; the pending-action rule, <code>spec.mcp-tools.md</code> and <code>spec.tool-layer.md</code>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Model Context Protocol. Specification, version 2025-11-25. <a href="https://modelcontextprotocol.io/specification/2025-11-25">modelcontextprotocol.io/specification/2025-11-25</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">The name follows Sporns, O., Tononi, G., &amp; Kötter, R. (2005). The human connectome: a structural description of the human brain. <em>PLoS Computational Biology</em>, 1(4), e42. <a href="https://doi.org/10.1371/journal.pcbi.0010042">doi:10.1371/journal.pcbi.0010042</a>. On assertions published with their provenance: Kuhn, T., et al. (2018). Nanopublications: a growing resource of provenance-centric scientific linked data. <a href="https://arxiv.org/abs/1809.06532">arXiv:1809.06532</a>. W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation, 30 April 2013. <a href="https://www.w3.org/TR/prov-o/">w3.org/TR/prov-o</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Cormack, G. V., Clarke, C. L. A., &amp; Buettcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. <em>Proceedings of the 32nd International ACM SIGIR Conference</em>, 758–759. <a href="https://doi.org/10.1145/1571941.1572114">doi:10.1145/1571941.1572114</a>. Jiménez Gutiérrez, B., Shu, Y., Gu, Y., Yasunaga, M., &amp; Su, Y. (2024). HippoRAG: neurobiologically inspired long-term memory for large language models. <a href="https://arxiv.org/abs/2405.14831">arXiv:2405.14831</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

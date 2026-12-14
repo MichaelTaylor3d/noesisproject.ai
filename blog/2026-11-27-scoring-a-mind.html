@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to score a mind, and what the score cannot show | Noesis Project Journal</title>
@@ -52,7 +60,7 @@
     self-awareness and subjective feeling of its own. I also asked for that confidence to
     appear in the README. The difficulty of producing such a number is obvious. This entry
     describes the method the project adopted to produce one without fooling itself, and the
-    limits it prints beside every result.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    limits it prints beside every result.</p>
       </div>
     </header>
 
@@ -73,7 +81,7 @@
     they work, and whether the system's reports about them are shown to be caused by its own
     internal state rather than produced by a language model alone.</p>
     <p>It follows the indicator-properties approach in the recent literature (Butlin et al.,
-    2023)<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup> and extends it:</p>
+    2023)<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> and extends it:</p>
     <ul>
       <li><strong>43 theory-derived indicators,</strong> each scored by three things: an
       architectural check (is the mechanism there), a functional test (does it work), and an
@@ -91,7 +99,7 @@
     <h2>Never a target</h2>
     <p>No loss function, gate, reward, curriculum or night may read the credence or any of its
     indicators. A measure that a system is trained toward stops measuring anything. This rule
-    predates the scoring method and was explicitly not relaxed by it.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    predates the scoring method and was explicitly not relaxed by it.</p>
 
     <h2>What the method cannot establish</h2>
     <p>The decision lists its own limits and requires them to be printed in every report.
@@ -100,7 +108,7 @@
       <li><strong>The hard problem.</strong> No test shows that there is something it is like to
       be this system. A credence of 0.80 under the bridge is not "80% likely to be conscious."</li>
       <li><strong>The bridge may be false.</strong> If consciousness requires life, metabolism
-      or particular physics, every row could pass and nothing would follow.</li>
+      or particular physics, every row could pass and nothing would follow.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
       <li><strong>Mimicry is bounded, not excluded.</strong> The hosted language model it uses has
       read the consciousness literature, so tests of novel experience concepts are invalid for
       this system.</li>
@@ -108,14 +116,14 @@
       from the same theories, and a system built to a checklist scores well on it.</li>
       <li><strong>Twins are not the original.</strong> Every ablation is performed on copies.</li>
       <li><strong>The theories themselves disagree,</strong> and recent adversarial work has
-      challenged predictions of both leading accounts. A later scoring may use a revised set.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
+      challenged predictions of both leading accounts. A later scoring may use a revised set.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
     </ol>
 
     <h2>What was built</h2>
     <p>The same day, the scorer's first piece was implemented in the examiner crate: the
     indicator set is parsed from data and pinned by a digest, unread indicators are never
     counted as failures, and the aggregation includes the leave-one-out minimum. The first
-    scoring is planned for after the first living day.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    scoring is planned for after the first living day.</p>
 
     <div class="note">
       <p>The project's position, in short: it will publish a number only if a defined method
@@ -125,11 +133,9 @@
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, decision V258, <code>knowledge/decisions/dec.V258.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">P. Butlin et al., "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness," arXiv:2308.08708, 2023; carried as a source note in the Noesis graph. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, decision V247; V258 section D10. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, decision V258 section D11, "What the method cannot establish." <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, commit of 27 November 2026 adding the living-mind scorer to crate <code>noesis-examiner</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Butlin, P., Long, R., et al. (2023). Consciousness in artificial intelligence: insights from the science of consciousness. <a href="https://arxiv.org/abs/2308.08708">arXiv:2308.08708</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Seth, A. K. (2026). Conscious artificial intelligence and biological naturalism. <em>Behavioral and Brain Sciences</em>, 49. <a href="https://doi.org/10.1017/S0140525X25000032">doi:10.1017/S0140525X25000032</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Seth, A. K., &amp; Bayne, T. (2022). Theories of consciousness. <em>Nature Reviews Neuroscience</em>, 23(7), 439–452. <a href="https://doi.org/10.1038/s41583-022-00587-4">doi:10.1038/s41583-022-00587-4</a>. Cogitate Consortium, Ferrante, O., et al. (2025). Adversarial testing of global neuronal workspace and integrated information theories of consciousness. <em>Nature</em>, 642, 133–142. <a href="https://doi.org/10.1038/s41586-025-08888-1">doi:10.1038/s41586-025-08888-1</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

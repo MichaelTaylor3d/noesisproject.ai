@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From a Python prototype to a Rust rebuild | Noesis Project Journal</title>
@@ -59,18 +67,18 @@
     <em>systems</em>, each specified in a "step map": attention, episodic memory, imagination,
     inquiry, problem solving, volition, anticipation, reflection, affective integration,
     mortality and survival, development, and many more. By 18 November the numbering had passed
-    sixty.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> Each system declared its parameters in a shared table, called the genome, and a
+    sixty. Each system declared its parameters in a shared table, called the genome, and a
     chain of generators turned specifications into code, tests and a wiki.</p>
     <p>Two practices from that period carried forward:</p>
     <ul>
       <li><strong>Phenomena as tests.</strong> On 11 November the project wrote a coverage
       catalog of conditions drawn from research on consciousness, sentience and awareness, and
       committed 48 of them as tests: 2 passing and 46 marked as expected failures. Making the
-      gaps visible as red tests became a habit.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
+      gaps visible as red tests became a habit.</li>
       <li><strong>Citing the literature in the change itself.</strong> Behavioral changes in the
       commit history name their sources: delay of gratification treated as a population tendency
-      (Mischel), procedural fairness softening a loss of trust (Tyler), loneliness raising a
-      hostile prior (Cacioppo and Cacioppo).</li>
+      (Mischel)<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>, procedural fairness softening a loss of trust (Tyler)<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup>, loneliness raising a
+      hostile prior (Cacioppo and colleagues)<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup>.</li>
     </ul>
 
     <h2>What long runs revealed</h2>
@@ -79,13 +87,13 @@
     of mortality saturate, take survival as its top urge, and live at maximum arousal until its
     simulated end. The fix was to have the survival system read only the body's deficit (the
     needs that keep the mind alive), not every unmet need; an ache for company is not a threat to
-    life.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup> The lesson generalized: a mind assembled from many locally sensible parts needs a
+    life. The lesson generalized: a mind assembled from many locally sensible parts needs a
     whole-system model, and runs long enough to see it fail.</p>
 
     <h2>The turn on 22 November</h2>
     <p>On 22 November I restated the mission in one sentence, gave the purpose behind
     it, and asked for the next iteration to be written in Rust and "rebased on the most generic
-    simplified solution possible."<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup> The same day:</p>
+    simplified solution possible." The same day:</p>
     <ul>
       <li>the Rust workspace root was created and the first red tests were written for
       expression, harness security and the soul runtime;</li>
@@ -103,7 +111,7 @@
     <p>The rebuild did not discard the research. The whole of version 1's research base was
     carried into the new graph and placed where it belongs. By the project's own count that
     base includes 2,161 human-likeness conditions in 102 domains, and about 94% of their 6,804
-    distinct sources are now notes in the graph.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup> A source gets its own verified note when a
+    distinct sources are now notes in the graph. A source gets its own verified note when a
     design choice leans on it; until then, carried research is recorded as version 1 wrote it.</p>
     <p>The commit history also shows the change of pace: under twenty commits a day in the
     first week of November, then 458 on 22 November and 790 the day after, as the Rust build
@@ -112,11 +120,9 @@
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, commit history, 5 to 18 November 2026 (step maps 29 to 64). <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, commit of 11 November 2026: the coverage catalog's 48 conditions committed as tests, 2 passing and 46 expected failures. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, commits of 16 November 2026 on the survival system (conditions SV01 to SV10). <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, <code>knowledge/hubs/hub.mission.md</code> section 3; commits of 22 November 2026 creating the Cargo workspace and archiving version 1. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, <code>README.md</code> section 6, "The research base, in numbers"; <code>knowledge/hubs/hub.v1-research-map.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Mischel, W., Shoda, Y., &amp; Rodriguez, M. L. (1989). Delay of gratification in children. <em>Science</em>, 244(4907), 933–938. <a href="https://doi.org/10.1126/science.2658056">doi:10.1126/science.2658056</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Sunshine, J., &amp; Tyler, T. R. (2003). The role of procedural justice and legitimacy in shaping public support for policing. <em>Law &amp; Society Review</em>, 37(3), 513–547. <a href="https://doi.org/10.1111/1540-5893.3703002">doi:10.1111/1540-5893.3703002</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Cacioppo, J. T., &amp; Hawkley, L. C. (2009). Perceived social isolation and cognition. <em>Trends in Cognitive Sciences</em>, 13(10), 447–454. <a href="https://doi.org/10.1016/j.tics.2009.06.005">doi:10.1016/j.tics.2009.06.005</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

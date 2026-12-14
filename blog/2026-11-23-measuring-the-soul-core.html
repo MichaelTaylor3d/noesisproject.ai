@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Findings: measuring the soul core in a spike | Noesis Project Journal</title>
@@ -49,7 +57,7 @@
         <h2>Abstract</h2>
         <p>Before committing to a model for the soul, the project built a throwaway
     version of it, a spike, and measured whether it could do what the design needs. The results are
-    recorded as findings in the knowledge graph. They were measured once, on one machine, mostly
+    recorded as findings in the knowledge graph. All of the measurements below are the project's own; they were measured once, on one machine, mostly
     on a synthetic world, and they are marked that way.</p>
       </div>
     </header>
@@ -57,10 +65,10 @@
     <h2>The candidate</h2>
     <p>The proposed soul core is a small recurrent model built on the <em>delta rule</em>: a
     fast-weight state that is written each tick in closed form, so that an association is
-    learned the moment it is seen, with no optimizer step. The state is split into four banks
+    learned the moment it is seen, with no optimizer step.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The state is split into four banks
     (self, scene, memory and prediction). The model's slow weights are not trained while it is
-    awake; they are trained offline by replaying the day. The spike was written in Rust on the
-    <code>burn</code> deep-learning framework.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    awake; they are trained offline by replaying the day.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup> The spike was written in Rust on the
+    <code>burn</code> deep-learning framework.</p>
 
     <h2>Step 0: can it be trained at all, in time?</h2>
     <p>The pass condition was a billion training steps within two weeks on a single laptop
@@ -68,7 +76,7 @@
     steps, training ran at about 2,000 ticks per second, or roughly 5.6 days per billion steps.
     The more useful finding was <em>why</em>: the cost was per operation, not per parameter. A
     model less than half the size ran at the same rate. Throughput came from running many
-    streams side by side, bounded by memory.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    streams side by side, bounded by memory.</p>
 
     <h2>Step 1: does the state behave?</h2>
     <ul>
@@ -79,14 +87,14 @@
       100,000 ticks with no reset, each bank's norm settled at its own level and stayed flat.</li>
       <li><strong>Forking is cheap.</strong> A complete copy of the state was about 0.6 MB, and a
       fork left its source bit-identical. This matters because the design probes and tests the mind
-      on forks of its state.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
+      on forks of its state.</li>
     </ul>
 
     <h2>Step 2: does it stay useful?</h2>
-    <p>With one architectural addition (a token shift), the trained state learned each
+    <p>With one architectural addition (a token shift)<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup>, the trained state learned each
     stream's rules and stayed useful over 100,000 ticks with no reset. Unit-length keys turned
     out to be required. A rule was also adopted for measurement: learning in the state is
-    measured on a frozen core, so that slow-weight training cannot masquerade as it.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    measured on a frozen core, so that slow-weight training cannot masquerade as it.</p>
 
     <h2>Step 3: does a night of sleep consolidate a day?</h2>
     <p>A trained core lived one frozen "day" across 64 streams, and a shadow copy was then
@@ -97,16 +105,16 @@
     <p>A functional anchor, which penalizes change to the readout of a fixed set of probes
     standing in for the soul's identity, held those probes almost perfectly still at no cost to
     consolidation. The step also found a new risk: replaying one day alone eroded the state's
-    ability to learn new rules, while interleaving other material preserved it. A follow-up
-    (step 3b) found that an importance-weighted alternative kept learning but stopped
+    ability to learn new rules, while interleaving other material preserved it.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup> A follow-up
+    (step 3b) found that an importance-weighted alternative<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup> kept learning but stopped
     consolidation; the best night at that point was day replay with the functional anchor, four
-    passes.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    passes.</p>
 
     <h2>Framework choice</h2>
     <p>Later the same day, further measurements compared GPU backends. On one driver, CUDA was no faster than Vulkan
     because the rate was set on the host, with the GPU under 10% busy; on a newer driver a
     different Rust framework trained several times faster but used more memory. I
-    chose to stay with <code>burn</code>, and the decision is recorded with its evidence.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    chose to stay with <code>burn</code>, and the decision is recorded with its evidence.</p>
 
     <h2>What this does and does not show</h2>
     <p>The spike shows that the chosen mechanism has the basic properties the design relies on:
@@ -117,12 +125,11 @@
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, <code>knowledge/specs/spec.soul-model-architecture.md</code> and <code>knowledge/specs/spec.soul-model-spike.md</code>; crate <code>noesis-core-spike</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, finding F23, <code>knowledge/research/res.F23.md</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, finding F24, <code>knowledge/research/res.F24.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, finding F33 and steward decision SP-49. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, findings F34 and F36, <code>knowledge/research/res.F34.md</code>, <code>res.F36.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, findings F35 and F37; decision V169. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Yang, S., Kautz, J., &amp; Hatamizadeh, A. (2024). Gated delta networks: improving Mamba2 with delta rule. <a href="https://arxiv.org/abs/2412.06464">arXiv:2412.06464</a>. Schlag, I., Irie, K., &amp; Schmidhuber, J. (2021). Linear transformers are secretly fast weight programmers. <a href="https://arxiv.org/abs/2102.11174">arXiv:2102.11174</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Kumaran, D., Hassabis, D., &amp; McClelland, J. L. (2016). What learning systems do intelligent agents need? Complementary learning systems theory updated. <em>Trends in Cognitive Sciences</em>, 20(7), 512–534. <a href="https://doi.org/10.1016/j.tics.2016.05.004">doi:10.1016/j.tics.2016.05.004</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Peng, B., et al. (2023). RWKV: reinventing RNNs for the transformer era. <a href="https://arxiv.org/abs/2305.13048">arXiv:2305.13048</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">On interleaved replay protecting a slow learner, and on the loss of the ability to learn in long continual training: McClelland, J. L., McNaughton, B. L., &amp; O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex: insights from the successes and failures of connectionist models of learning and memory. <em>Psychological Review</em>, 102(3), 419–457. <a href="https://doi.org/10.1037/0033-295X.102.3.419">doi:10.1037/0033-295X.102.3.419</a>. Dohare, S., et al. (2024). Loss of plasticity in deep continual learning. <em>Nature</em>, 632, 768–774. <a href="https://doi.org/10.1038/s41586-024-07711-7">doi:10.1038/s41586-024-07711-7</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Kirkpatrick, J., et al. (2017). Overcoming catastrophic forgetting in neural networks. <em>Proceedings of the National Academy of Sciences</em>, 114(13), 3521–3526. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

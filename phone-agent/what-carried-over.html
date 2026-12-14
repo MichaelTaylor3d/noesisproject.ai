@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What carried over from Noesis, and what was changed on purpose | Phone Agent | Noesis Project</title>
@@ -54,7 +62,7 @@
     <h2>The method transferred whole</h2>
     <p>On its first day the owner asked for the project to receive "a new knowledge graph with
     the same form and structure" as Noesis, the relevant agents and skills, and Noesis's
-    "highly engineered development loop."<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> In practice that meant:</p>
+    "highly engineered development loop." In practice that meant:</p>
     <ul>
       <li>the same note types (specs with numbered requirement rows, decisions in the owner's
       words, research, questions, invariants) and the same rule that the graph is normative;</li>
@@ -74,42 +82,41 @@
       <li>the design graph's <strong>context packs</strong>, built and measured against gold and
       held-out sets;</li>
       <li>the live mind's <strong>activation-based memory</strong>, partly built: a single
-      write path, versioned notes, a use history ranked by the base-level equation of the ACT-R cognitive architecture (which scores a memory by how recently and how often it was used), and
-      a spread of activation that discounts links shared by many notes (the "fan" effect);</li>
-      <li>a <strong>recall router</strong> from Noesis's first version, designed but never built.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
+      write path, versioned notes, a use history ranked by the base-level equation of the ACT-R cognitive architecture (which scores a memory by how recently and how often it was used)<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>, and
+      a spread of activation that discounts links shared by many notes (the "fan" effect);<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
+      <li>a <strong>recall router</strong> from Noesis's first version, designed but never built.</li>
     </ul>
     <p>The survey also recorded the gaps: Noesis's live memory records no measured recall number,
     and most of its planned index stores do not yet exist. Phone Agent took the parts that were
     built and sound (one write path, indexes that can be rebuilt from the graph, the use prior,
     the fan discount). Its first recall study rejected a model call inside recall as too slow
     and as an unnecessary flow of data off the device; the later recall specification allows one
-    only when a cheaper plan's evidence is judged insufficient and the caller permits it.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    only when a cheaper plan's evidence is judged insufficient and the caller permits it.</p>
 
     <h2>The deliberate inversion</h2>
     <p>Noesis makes recall <em>human</em> on purpose. Competing memories are penalized,
     suppression is possible, dreams are faint, and effort sets the threshold for what comes to
-    mind. In a model of a person those are features, because forgetting and interference are part of how a mind works.</p>
+    mind.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup> In a model of a person those are features, because forgetting and interference are part of how a mind works.</p>
     <p>For an assistant, the same behaviour is a defect. Phone Agent's research stated the conflict plainly ("a hidden correct fact is a defect") and resolved it with three rules:</p>
     <ol>
       <li>use the human-style use prior only to <em>rank</em> results;</li>
       <li>never let recall lower a fact's reachability;</li>
-      <li>forget nothing that the graph's history rule keeps.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></li>
+      <li>forget nothing that the graph's history rule keeps.</li>
     </ol>
     <p>The point generalizes: a model of human cognition is not automatically a good model for a tool. Borrowing from cognitive science works best when each mechanism is examined for
     whether its human purpose matches the new system's purpose, and inverted when it does not.</p>
 
     <h2>A shared vocabulary</h2>
     <p>Phone Agent also borrowed a name. Its runtime knowledge graph is called the
-    <em>connectome</em>, as the wiring of Noesis's brain is. The structures differ (a graph of claims about documents rather than a gated wiring of cores and circuits), but the idea is shared: one structure with typed, sourced links should hold everything the system can reach.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <em>connectome</em>, as the wiring of Noesis's brain is. The structures differ (a graph of claims about documents rather than a gated wiring of cores and circuits), but the idea is shared: one structure with typed, sourced links should hold everything the system can reach.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
 
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Phone Agent repository, decision D4, <code>knowledge/decisions/dec.D4.md</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Phone Agent repository, research notes <code>res.src-noesis-recall-survey.md</code> and <code>res.src-noesis-live-memory.md</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Phone Agent repository, <code>knowledge/research/res.theme-36-life-graph-recall.md</code>; <code>knowledge/specs/spec.recall.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Phone Agent repository, theme 36, "The conflict" and its resolution. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Phone Agent repository, <code>knowledge/specs/spec.connectome.md</code>; compare Noesis <code>knowledge/specs/spec.connectome.md</code>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Anderson, J. R., Bothell, D., Byrne, M. D., Douglass, S., Lebiere, C., &amp; Qin, Y. (2004). An integrated theory of the mind. <em>Psychological Review</em>, 111(4), 1036–1060. <a href="https://doi.org/10.1037/0033-295X.111.4.1036">doi:10.1037/0033-295X.111.4.1036</a>. Anderson, J. R., &amp; Schooler, L. J. (1991). Reflections of the environment in memory. <em>Psychological Science</em>, 2(6), 396–408. <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x">doi:10.1111/j.1467-9280.1991.tb00174.x</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Anderson, J. R. (1974). Retrieval of propositional information from long-term memory. <em>Cognitive Psychology</em>, 6(4), 451–474. <a href="https://doi.org/10.1016/0010-0285(74)90021-8">doi:10.1016/0010-0285(74)90021-8</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Anderson, M. C., Bjork, R. A., &amp; Bjork, E. L. (1994). Remembering can cause forgetting: retrieval dynamics in long-term memory. <em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em>, 20(5), 1063–1087. <a href="https://doi.org/10.1037/0278-7393.20.5.1063">doi:10.1037/0278-7393.20.5.1063</a>. Anderson, M. C., &amp; Green, C. (2001). Suppressing unwanted memories by executive control. <em>Nature</em>, 410, 366–369. <a href="https://doi.org/10.1038/35066572">doi:10.1038/35066572</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Sporns, O., Tononi, G., &amp; Kötter, R. (2005). The human connectome: a structural description of the human brain. <em>PLoS Computational Biology</em>, 1(4), e42. <a href="https://doi.org/10.1371/journal.pcbi.0010042">doi:10.1371/journal.pcbi.0010042</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

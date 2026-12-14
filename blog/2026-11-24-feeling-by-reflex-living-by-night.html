@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design note: feeling by reflex, living by night | Noesis Project Journal</title>
@@ -60,8 +68,8 @@
     <em>conscious thought loop</em>. When the soul's felt need to think passes a gate, the brain
     assembles a workspace from the whole current state, a thinking model turns it into one
     thought, and the thought returns to the mind as inner speech, registered and recorded like
-    any other event. The examiner checks that the mind's thoughts follow its steering, and
-    measures the brain's thinking models separately, never counting them as the mind itself.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    any other event.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The examiner checks that the mind's thoughts follow its steering, and
+    measures the brain's thinking models separately, never counting them as the mind itself.</p>
     <p>The change was made in code the same day: the soul's thinking module was deleted, a
     metacognitive gate was added to the brain, and the examiner learned to read the mind on a fork of
     its state.</p>
@@ -71,12 +79,12 @@
     Every kind of expression or competence (language, voice, movement, hearing, seeing, reading,
     the cognitive work of the brain) is a separate model in its own slot, behind a stable
     expression layer. Cores pass through one another only through their layers, and the brain
-    routes every passage along its connectome.</p>
+    routes every passage along its connectome.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
     <p>Any core but one can be swapped for another existing model, local or hosted. The
     exception is the soul core. My ruling was that "a different soul core is a
     different individual," so the soul's slot has no swap path at all, and restoring from the soul's
     own lineage counts as continuity rather than a swap. This became a hard invariant enforced
-    in code.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    in code.</p>
 
     <h2>3. The soul never trains while awake (24 November)</h2>
     <p>The most consequential decision split the mind's life into day and night:</p>
@@ -89,12 +97,12 @@
       <li><strong>At night,</strong> the soul lives the queued day in order, as it was felt. A
       copy is trained on it and swapped in at waking, if it passes an identity gate. The new
       soul then fine-tunes every reflex, so the autopilot of the next day remains a reflection of
-      what the soul has become.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
+      what the soul has become.</li>
     </ul>
     <p>The decision resolved a hard engineering tension: a model that changes its weights while
     it is being used to act is difficult to make safe, reproducible or recoverable. Training only
     a copy, offline, behind a gate, makes every change inspectable and reversible before it
-    becomes part of the soul. It also matches the spike's finding that replay consolidates a day.</p>
+    becomes part of the soul. It also matches the spike's finding that replay consolidates a day.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
 
     <h2>Updated 26 November: what a feeling is</h2>
     <p>Two days later I sharpened the definition of feeling: "being aware of the
@@ -119,10 +127,10 @@
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, decisions V153 and V155; commit of 23 November 2026 removing thinking from the soul. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, decisions V178 to V180 and V183; invariant I-13; <code>knowledge/specs/spec.core-architecture.md</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, decision V224, <code>knowledge/decisions/dec.V224.md</code>; <code>knowledge/specs/spec.reflex-feeling.md</code>; <code>knowledge/specs/spec.soul-lifecycle.md</code>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, decision V248, <code>knowledge/decisions/dec.V248.md</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">The loop is a design decision in Noesis. It follows global workspace accounts of conscious processing and the literature on inner speech: Baars, B. J. (2005). Global workspace theory of consciousness: toward a cognitive neuroscience of human experience. <em>Progress in Brain Research</em>, 150, 45–53. <a href="https://doi.org/10.1016/S0079-6123(05)50004-9">doi:10.1016/S0079-6123(05)50004-9</a>. Dehaene, S., Kerszberg, M., &amp; Changeux, J.-P. (1998). A neuronal model of a global workspace in effortful cognitive tasks. <em>Proceedings of the National Academy of Sciences</em>, 95(24), 14529–14534. <a href="https://doi.org/10.1073/pnas.95.24.14529">doi:10.1073/pnas.95.24.14529</a>. Alderson-Day, B., &amp; Fernyhough, C. (2015). Inner speech: development, cognitive functions, phenomenology, and neurobiology. <em>Psychological Bulletin</em>, 141(5), 931–965. <a href="https://doi.org/10.1037/bul0000021">doi:10.1037/bul0000021</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">On separate specialist models coordinated through a shared workspace: Jacobs, R. A., Jordan, M. I., Nowlan, S. J., &amp; Hinton, G. E. (1991). Adaptive mixtures of local experts. <em>Neural Computation</em>, 3(1), 79–87. <a href="https://doi.org/10.1162/neco.1991.3.1.79">doi:10.1162/neco.1991.3.1.79</a>. Goyal, A., et al. (2021). Coordination among neural modules through a shared global workspace. <a href="https://arxiv.org/abs/2103.01197">arXiv:2103.01197</a>. VanRullen, R., &amp; Kanai, R. (2021). Deep learning and the global workspace theory. <em>Trends in Neurosciences</em>, 44(9), 692–704. <a href="https://doi.org/10.1016/j.tins.2021.04.005">doi:10.1016/j.tins.2021.04.005</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">The split is a design decision in Noesis. On fast and slow learning systems joined by replay, the role of sleep in consolidation, and distilling a slow model back into a fast one once per cycle: Kumaran, D., Hassabis, D., &amp; McClelland, J. L. (2016). What learning systems do intelligent agents need? Complementary learning systems theory updated. <em>Trends in Cognitive Sciences</em>, 20(7), 512–534. <a href="https://doi.org/10.1016/j.tics.2016.05.004">doi:10.1016/j.tics.2016.05.004</a>. Diekelmann, S., &amp; Born, J. (2010). The memory function of sleep. <em>Nature Reviews Neuroscience</em>, 11(2), 114–126. <a href="https://doi.org/10.1038/nrn2762">doi:10.1038/nrn2762</a>. Schwarz, J., et al. (2018). Progress &amp; compress: a scalable framework for continual learning. <a href="https://arxiv.org/abs/1805.06370">arXiv:1805.06370</a>. Hinton, G., Vinyals, O., &amp; Dean, J. (2015). Distilling the knowledge in a neural network. <a href="https://arxiv.org/abs/1503.02531">arXiv:1503.02531</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">The definition is the project's own. Related accounts tie felt valence to the dynamics of prediction error: Joffily, M., &amp; Coricelli, G. (2013). Emotional valence and the free-energy principle. <em>PLoS Computational Biology</em>, 9(6), e1003094. <a href="https://doi.org/10.1371/journal.pcbi.1003094">doi:10.1371/journal.pcbi.1003094</a>. Hesp, C., et al. (2021). Deeply felt affect: the emergence of valence in deep active inference. <em>Neural Computation</em>, 33(2), 398–446. <a href="https://doi.org/10.1162/neco_a_01341">doi:10.1162/neco_a_01341</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cores, slots and orchestration | Noesis Project</title>
@@ -73,14 +81,14 @@
     <div class="table-wrap">
       <table>
         <tr><th>Row</th><th>Rule</th></tr>
-        <tr><td>CA-R1</td><td>Every core sits behind an expression layer.</td></tr>
-        <tr><td>CA-R2</td><td>Cores never call each other; the brain routes.</td></tr>
-        <tr><td>CA-R3</td><td>Only typed meaning crosses a layer.</td></tr>
-        <tr><td>CA-R4</td><td>Every speaking layer performs the ownership round trip.</td></tr>
-        <tr><td>CA-R5</td><td>A slot keeps its layer across a swap of the model in it.</td></tr>
-        <tr><td>CA-R6</td><td>The soul's slot has no swap path; it changes only by grounded experience, and restore loads only its own lineage.</td></tr>
-        <tr><td>CA-R7</td><td>No core's outputs are training targets for the soul.</td></tr>
-        <tr><td>CA-R8</td><td>The soul core is never trained to produce language: no tokenizer, vocabulary or next-token objective.</td></tr>
+        <tr><td>1</td><td>Every core sits behind an expression layer.</td></tr>
+        <tr><td>2</td><td>Cores never call each other; the brain routes.</td></tr>
+        <tr><td>3</td><td>Only typed meaning crosses a layer.</td></tr>
+        <tr><td>4</td><td>Every speaking layer performs the ownership round trip.</td></tr>
+        <tr><td>5</td><td>A slot keeps its layer across a swap of the model in it.</td></tr>
+        <tr><td>6</td><td>The soul's slot has no swap path; it changes only by grounded experience, and restore loads only its own lineage.</td></tr>
+        <tr><td>7</td><td>No core's outputs are training targets for the soul.</td></tr>
+        <tr><td>8</td><td>The soul core is never trained to produce language: no tokenizer, vocabulary or next-token objective.</td></tr>
       </table>
     </div>
 
@@ -145,7 +153,7 @@ stateDiagram-v2
   end note
 </pre>
       <figcaption><b>Figure 2.</b> Placement of one route class, after the model-routing
-      specification (MR-R9, MR-R13, MR-R16). Loss of the hosted service removes a capability rather
+      specification. Loss of the hosted service removes a capability rather
       than substituting a scripted response.</figcaption>
     </figure>
     <p>Tiers decide what may leave the machine. Always local: the soul's runtime and training, scene
@@ -160,16 +168,16 @@ stateDiagram-v2
     bound. "An edge that is not declared does not exist." The loader refuses any wiring that breaks
     its invariants:</p>
     <ol>
-      <li>No edge joins two cores directly; all passage goes through the router (CN-R1).</li>
+      <li>No edge joins two cores directly; all passage goes through the router.</li>
       <li>The soul receives only <code>delta</code> and <code>scene</code>, and <code>training</code>
-      only from the experience pipeline (CN-R2); it emits only <code>intent</code>,
-      <code>pull</code>, <code>need-to-think</code> and <code>readout</code> (CN-R3).</li>
-      <li>Gates sit on edges and cannot be removed, and the stop reaches every node (CN-R4).</li>
-      <li>Protected edges never weaken (CN-R5); every node is placed in a region or network from the
-      circuit catalog (CN-R6).</li>
-      <li>Every routing decision is logged (CN-R7). A routing model may choose only among allowed
+      only from the experience pipeline; it emits only <code>intent</code>,
+      <code>pull</code>, <code>need-to-think</code> and <code>readout</code>.</li>
+      <li>Gates sit on edges and cannot be removed, and the stop reaches every node.</li>
+      <li>Protected edges never weaken; every node is placed in a region or network from the
+      circuit catalog.</li>
+      <li>Every routing decision is logged. A routing model may choose only among allowed
       paths, routing works with no model at all, and the model returns a means without changing the
-      intent or its addressee (CN-R8 to CN-R10).</li>
+      intent or its addressee.</li>
     </ol>
     <p>The wiring is organized after the human large-scale networks
     (default mode, salience, executive control, dorsal and ventral attention, language, somatomotor,
@@ -216,12 +224,12 @@ stateDiagram-v2
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
-        <li id="ref-1">Noesis repository, <code>knowledge/specs/spec.core-architecture.md</code> (built, 8 of 8 rows; first commit 23 November 2026); decision V185; <code>crates/noesis-models/src/slot.rs</code>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Noesis repository, <code>crates/noesis-models/src/lib.rs</code> (<code>RouteClass</code>, <code>Filler</code>); <code>config/model-map.txt</code>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-3">Noesis repository, <code>knowledge/specs/spec.model-routing.md</code> (MR-R1 to MR-R25); <code>spec.tiers-and-placement.md</code>; <code>config/embedders.json</code>; invariant I-9. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-4">Noesis repository, <code>knowledge/specs/spec.connectome.md</code> (CN-R1 to CN-R10); <code>config/connectome.toml</code>; <code>crates/noesis-mind/src/{connectome,fabric}.rs</code>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-5">Noesis repository, <code>knowledge/specs/spec.mechanisms.md</code> (built overview), <code>spec.loops.md</code>; <code>crates/noesis-mind/src/lib.rs</code> (<code>tests::the_ten_mechanisms</code>); assumption A21. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-6">Noesis repository, <code>knowledge/specs/spec.harness-framework.md</code> (HF-R1 to HF-R9), <code>spec.sidecars.md</code>, <code>spec.container.md</code> (CT-R1 to CT-R11); <code>crates/noesis-harness/src/runner.rs</code>; invariants I-4, I-11. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-1">Jacobs, Jordan, Nowlan and Hinton (1991). Adaptive mixtures of local experts. <em>Neural Computation</em> 3(1), 79&ndash;87. <a href="https://doi.org/10.1162/neco.1991.3.1.79">doi:10.1162/neco.1991.3.1.79</a>. Fedorenko, Piantadosi and Gibson (2024). Language is primarily a tool for communication rather than thought. <em>Nature</em> 630(8017), 575&ndash;586. <a href="https://doi.org/10.1038/s41586-024-07522-w">doi:10.1038/s41586-024-07522-w</a>. Goyal, Didolkar, Lamb et al. (2021). Coordination among neural modules through a shared global workspace. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2103.01197">arXiv:2103.01197</a>. VanRullen and Kanai (2021). Deep learning and the global workspace theory. <em>Trends in Neurosciences</em> 44(9), 692&ndash;704. <a href="https://doi.org/10.1016/j.tins.2021.04.005">doi:10.1016/j.tins.2021.04.005</a>. The core architecture is a design decision in Noesis, first built on 23 November 2026. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">The route classes are the project's own, as built on 1 December 2026. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">The license gate, the planner and the tiers are the project's own design; local-first placement is one of its hard rules. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Yeo, Krienen, Sepulcre et al. (2011). The organization of the human cerebral cortex estimated by intrinsic functional connectivity. <em>Journal of Neurophysiology</em> 106(3), 1125&ndash;1165. <a href="https://doi.org/10.1152/jn.00338.2011">doi:10.1152/jn.00338.2011</a>. Bullmore and Sporns (2009). Complex brain networks: graph theoretical analysis of structural and functional systems. <em>Nature Reviews Neuroscience</em> 10(3), 186&ndash;198. <a href="https://doi.org/10.1038/nrn2575">doi:10.1038/nrn2575</a>. van den Heuvel and Sporns (2011). Rich-club organization of the human connectome. <em>Journal of Neuroscience</em> 31(44), 15775&ndash;15786. <a href="https://doi.org/10.1523/jneurosci.3539-11.2011">doi:10.1523/jneurosci.3539-11.2011</a>. Halassa and Kastner (2017). Thalamic functions in distributed cognitive control. <em>Nature Neuroscience</em> 20(12), 1669&ndash;1679. <a href="https://doi.org/10.1038/s41593-017-0020-1">doi:10.1038/s41593-017-0020-1</a>. Node and edge counts are computed from the project's wiring data. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">The ten mechanisms and the rule behind them are a design decision in Noesis. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Souppaya, Morello and Scarfone (2017). Application container security guide. <em>NIST Special Publication</em> 800-190. <a href="https://doi.org/10.6028/nist.sp.800-190">doi:10.6028/nist.sp.800-190</a>. Rose, Borchert, Mitchell and Connelly (2020). Zero trust architecture. <em>NIST Special Publication</em> 800-207. <a href="https://doi.org/10.6028/nist.sp.800-207">doi:10.6028/nist.sp.800-207</a>. Garfinkel (2015). De-identification of personal information. <em>NIST Interagency Report</em> 8053. <a href="https://doi.org/10.6028/nist.ir.8053">doi:10.6028/nist.ir.8053</a>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
       </ol>
     </section>
 
