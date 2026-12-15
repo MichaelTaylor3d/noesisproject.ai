@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress: the night that trained nothing, fixed and tested | Noesis Project Journal</title>
+<meta name="description" content="A dress rehearsal&#x27;s night trained nothing and said nothing. The fix as built: three units, nine tests, one measured run, and what it does not cover.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://noesisproject.ai/blog/2026-12-15-the-night-fix-built-and-tested.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="noesisproject.ai">
+<meta property="og:url" content="https://noesisproject.ai/blog/2026-12-15-the-night-fix-built-and-tested.html">
+<meta property="og:title" content="Progress: the night that trained nothing, fixed and tested | Noesis Project Journal">
+<meta property="og:description" content="A dress rehearsal&#x27;s night trained nothing and said nothing. The fix as built: three units, nine tests, one measured run, and what it does not cover.">
+<meta property="og:image" content="https://noesisproject.ai/og.png">
+<meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Noesis research project banner: building a mind from one blueprint of what is known about minds">
+<meta name="author" content="Michael Taylor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Progress: the night that trained nothing, fixed and tested | Noesis Project Journal">
+<meta name="twitter:description" content="A dress rehearsal&#x27;s night trained nothing and said nothing. The fix as built: three units, nine tests, one measured run, and what it does not cover.">
+<meta name="twitter:image" content="https://noesisproject.ai/og.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../research/index.html">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Progress Report</div>
+      <h1>The night that trained nothing: the fix, built and tested</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-15">15 December 2026</time> · covers 1 December</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>The last progress report ended with a dress rehearsal whose night trained nothing and
+        said nothing about why. The fix was written into the specifications that morning. This
+        entry reports what was then built: three units, nine tests, each test written and seen
+        to fail before the code that passes it. It also states what the fix does not cover, and
+        that the rehearsal itself has not yet been run again.</p>
+      </div>
+    </header>
+
+    <h2>The failure, in one paragraph</h2>
+    <p>During the day the system records what it lives as a series of scenes. A scene closes when
+    something marks a boundary: a change of place, a person arriving, a surprise.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>
+    In the rehearsal of 30 November a long quiet stretch had no such boundary, so one scene stayed
+    open for 55,045 ticks, about 92 minutes, and grew to 195 MB. That was past the 64 MiB limit on
+    how much the night may read back for one scene. The night could not read that one scene, so it
+    refused the whole day. It trained nothing, and no line in its output said so.
+    The <a href="2026-12-01-road-to-a-first-living-day.html">previous report</a> has the full account.</p>
+
+    <h2>Three defects, not one</h2>
+    <p>The oversized scene was the trigger. Reading the failure closely showed three separate
+    defects, and each got its own unit of work:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Defect</th><th>Fix</th></tr>
+        <tr><td>A quiet scene could grow without limit.</td><td>A scene now also closes when its record reaches a size bound.</td></tr>
+        <tr><td>One unreadable scene cost the whole day.</td><td>An unreadable scene now costs only itself. The rest of the day is read and trained on.</td></tr>
+        <tr><td>The night failed without saying so.</td><td>The night's summary line now counts failed days and skipped scenes.</td></tr>
+      </table>
+    </div>
+    <p>The third defect is the one I take most seriously. A system that fails loudly gets fixed.
+    A system that fails quietly gets trusted. If the rehearsal had been the real first day, a whole
+    day of lived record would have gone untrained and the only sign would have been an absence.</p>
+
+    <h2>What was built</h2>
+
+    <h3>1. A size bound on every scene</h3>
+    <p>The record of the open scene is now measured on every tick. When it reaches 917,504 bytes
+    the scene closes and a new one opens. That number is not arbitrary: it is the storage budget
+    for one stored scene, 262,144 bytes, multiplied by 3.5, a floor set below the lowest
+    compression ratio the rehearsal measured (4.02). A scene closed at the bound therefore still
+    fits its storage budget after compression.</p>
+    <p>A scene closed this way keeps its context. The place, the people present and the running
+    measure of surprise all carry over into the next scene, because nothing in the world changed.
+    Only the record was cut.</p>
+    <p>This is a storage ceiling and nothing more. It is not a claim about how memory divides time.
+    Surprise and context still segment the day. How human memory compresses a long uneventful
+    stretch remains logged in the project as an open research gap.</p>
+
+    <h3>2. An unreadable scene costs only itself</h3>
+    <p>The day's queue of scenes now holds a single read bound. A scene over the bound is refused
+    when it is written, before any file is made. If a stored scene still cannot be read back under
+    the bound, it is returned in its place as unreadable, and every reader skips it by the same
+    rule: the night, recall of a kept scene, and the examiner that reads days afterwards.</p>
+    <p>One protection was deliberately left strict. A day whose signatures do not verify, or whose
+    file ends in a torn write, is still refused whole. An oversized scene is a storage problem. A
+    bad signature is an integrity problem, and the two are not treated alike.</p>
+
+    <h3>3. The night reports what it could not do</h3>
+    <p>The line the night prints when it finishes gained two counts: <code>failed</code>, the days
+    it could not read, and <code>skipped</code>, the scenes it passed over. A day stopped by the
+    operator is counted as interrupted, never as failed, so the two cannot be confused.</p>
+
+    <h2>How it was checked</h2>
+    <p>Each unit followed the project's rule: the test is written first and seen to fail, then the
+    code is written until it passes. The repository history shows that order for all three units.
+    Nine tests came out of it. Three of them matter most:</p>
+    <ul>
+      <li><strong>The quiet stretch.</strong> A stretch five bounds long is lived with no event at
+      all. Every scene kept must have closed at the size bound, and the ticks kept plus the ticks
+      still open must equal the ticks lived. Nothing may be lost at a cut.</li>
+      <li><strong>The rehearsal's failure, reproduced.</strong> A day is built with a quiet stretch
+      more than four times the read bound. Without the fix, that stretch is one unreadable scene
+      and the night counts it as skipped. With the fix, the night reads the day whole.</li>
+      <li><strong>The same day on the real core.</strong> The reproduction is then run on the real
+      model, not a stand-in. It took 476 seconds in a debug build, too long for the everyday test
+      run, so it is set to run with the acceptance test during rehearsal preparation.</li>
+    </ul>
+    <p>That last run is the only measurement in this entry, so here it is in full. Two scenes
+    closed at the size bound. They were stored in 235,635 and 224,363 bytes, both under the
+    262,144-byte budget. The worse of the two compressed 3.89 to 1. That is below the lowest ratio
+    the rehearsal had measured (4.02) and above the 3.5 floor the bound was designed around, which
+    is the margin doing its job. The night's line read:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>trained</th><td>1</td></tr>
+        <tr><th>failed</th><td>0</td></tr>
+        <tr><th>skipped</th><td>0</td></tr>
+        <tr><th>swaps</th><td>1</td></tr>
+        <tr><th>sealed</th><td>true</td></tr>
+        <tr><th>replayed</th><td>4</td></tr>
+      </table>
+    </div>
+    <p>One run on one machine is a single observation. It shows the mechanism works once. It says
+    nothing yet about a full day.</p>
+
+    <h2>What this does not cover</h2>
+    <ul>
+      <li><strong>The rehearsal has not been run again.</strong> The fix was built and tested on
+      1 December. No repeat of the dress rehearsal is in the record I am writing from. Until one
+      passes, the first living day stays where it was: not yet run.</li>
+      <li><strong>The units await review.</strong> Each build record has a section for what review
+      changed. All three still read "none yet".</li>
+      <li><strong>A quiet scene at the end of the day.</strong> A scene with no event that is
+      still open when the system sleeps, or when it is stopped, is not yet kept. That is recorded
+      as a separate later unit.</li>
+      <li><strong>The size of the tick record itself.</strong> The bound limits how large a scene
+      can get. It does not make each tick's record smaller. Thinning that record is a separate
+      design question, left to the part of the project that owns the soul.</li>
+    </ul>
+
+    <h2>Where things stand</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>First living day</th><td>not yet run</td></tr>
+        <tr><th>Dress rehearsal</th><td>awake half passed; night failed; fix built and tested; rerun pending</td></tr>
+        <tr><th>Fix</th><td>3 units, 9 tests, review pending</td></tr>
+        <tr><th>Credence scoring</th><td>not yet scored</td></tr>
+      </table>
+    </div>
+    <p>The lesson I keep from this is about the third defect. The specification for the night now
+    says that it must count what it failed to do. That requirement exists because a rehearsal
+    failed in silence once, and a test now holds it in place.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Zacks, J. M., Speer, N. K., Swallow, K. M., Braver, T. S., &amp; Reynolds, J. R. (2007). Event perception: a mind-brain perspective. <em>Psychological Bulletin</em>, 133(2), 273–293. <a href="https://doi.org/10.1037/0033-2909.133.2.273">doi:10.1037/0033-2909.133.2.273</a>. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-12-01-road-to-a-first-living-day.html">Previous: The road to a first living day</a>
+      <a href="index.html">All journal entries</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>
