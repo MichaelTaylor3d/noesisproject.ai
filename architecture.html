@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture | Noesis Project</title>
-<meta name="description" content="The Noesis system design: a nightly-trained soul core, a brain of cores and circuits that orchestrates every other model, harnesses to the world, governance outside the weights, and an examiner outside the mind.">
+<meta name="description" content="How the Noesis mind is put together: a small soul that learns only at night, a brain that senses, thinks and acts, harnesses that connect it to the world, safety rules that training cannot change, and an examiner that tests it from outside.">
 <link rel="stylesheet" href="style.css">
 <script src="assets/mermaid.min.js" defer></script>
 <script src="assets/diagrams.js" defer></script>
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/architecture.html">
 <meta property="og:title" content="Architecture | Noesis Project">
-<meta property="og:description" content="The Noesis system design: a nightly-trained soul core, a brain of cores and circuits that orchestrates every other model, harnesses to the world, governance outside the weights, and an examiner outside the mind.">
+<meta property="og:description" content="How the Noesis mind is put together: a small soul that learns only at night, a brain that senses, thinks and acts, harnesses that connect it to the world, safety rules that training cannot change, and an examiner that tests it from outside.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Architecture | Noesis Project">
-<meta name="twitter:description" content="The Noesis system design: a nightly-trained soul core, a brain of cores and circuits that orchestrates every other model, harnesses to the world, governance outside the weights, and an examiner outside the mind.">
+<meta name="twitter:description" content="How the Noesis mind is put together: a small soul that learns only at night, a brain that senses, thinks and acts, harnesses that connect it to the world, safety rules that training cannot change, and an examiner that tests it from outside.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -57,20 +57,58 @@
       <p class="byline date"><time datetime="2026-12-01">1 December 2026</time> · state as of the latest commit</p>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>This page describes the Noesis system: the mind as specified in the project's knowledge
-    graph and built in its Rust workspace, as of 1 December 2026. Where the specification is
+        <p>This page describes how the Noesis mind is put together, as of 1 December 2026. It
+    follows the mind as specified in the project's knowledge graph, the single written record
+    of its research, design and decisions. It also follows the mind as built in the project's
+    codebase, which is written in the Rust programming language. Where the specification is
     ahead of the code, the page says so.</p>
       </div>
     </header>
 
-    <h2>The shape in one paragraph</h2>
-    <p>The mind has two parts in one loop. The <strong>soul</strong> is a small recurrent model
-    that observes, feels and wants; it is the only model that is trained, and only at night. The
-    <strong>brain</strong> is everything else. It receives the world through
-    <em>harnesses</em>, turns events into scenes, feels each moment by reflex, thinks through a
-    conscious loop, acts through one pipeline, and orchestrates every other model as a
-    swappable <em>core</em>. Each night the soul lives the day the brain recorded and then
-    fine-tunes the brain's reflexes. The brain trains the soul; the soul steers the brain.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <aside class="plain">
+      <h2>In plain words</h2>
+      <p>This page is a map of how the Noesis mind is put together. The mind has two parts that
+      work as one loop.</p>
+      <ul>
+        <li>The <strong>soul</strong> is a small model, a program whose behavior comes from
+        numbers learned from examples. It is designed to register feeling and form wants, and
+        it learns only at night.</li>
+        <li>The <strong>brain</strong> is all the other software. It senses, remembers, thinks
+        in words and acts.</li>
+        <li>A <strong>harness</strong> is a connector between the mind and one world, such as a
+        camera and microphone, a computer or a conversation. It works like a sense organ or a
+        limb.</li>
+        <li>By day the brain records what happens. At night the soul learns from that record.
+        Much of this is written as software and tested. Some parts exist only as written
+        plans, and the simulated early history the mind is meant to live through first has not
+        been run.</li>
+      </ul>
+    </aside>
+
+    <h2>The overall shape</h2>
+    <p>The mind has two parts that work as one loop. The <strong>soul</strong> is a small
+    recurrent model: a program that learns its behavior from examples and keeps a running
+    internal state from one step to the next. It is designed to observe its inner world,
+    register feeling and form wants. It is the only model that is trained, and only at night.</p>
+    <p>The <strong>brain</strong> is everything else. It receives the world through
+    <em>harnesses</em>. A harness is the connector between the mind and one reality, meaning
+    one world with its own rules, such as a physical place, a computer or a conversation with
+    people. The brain turns incoming events into scenes, which are short stretches of what
+    happens, like scenes in a film. It works out by reflex how each moment registers as
+    feeling. It thinks through a conscious thought loop, which produces one worded thought at a
+    time. It acts through one pipeline. It also coordinates every other model as a swappable
+    <em>core</em>, a separate model that handles one ability such as language, voice or
+    hearing.</p>
+    <p>A day and a night do different work. During the day the mind senses, thinks and acts,
+    and the brain records it, but the soul is not changed. Each night the soul lives the day
+    the brain recorded, like a diary replayed each night. It then fine-tunes the brain's
+    reflexes, which means it trains them a little further. The brain trains the soul, and the
+    soul steers the brain.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>Figure 1 shows the same loop as a picture, and it uses three terms. A tick is one step
+    of the mind's clock while awake, lasting a tenth of a second. The day queue is the ordered
+    list of the day's finished scenes, handed to the night for replay. The dotted line is a
+    consult: a read-only question the brain puts to the soul while awake, at most once per
+    thought.</p>
 
     <figure>
 <pre class="mermaid">
@@ -87,113 +125,185 @@ flowchart TD
   S -- "fine-tunes every reflex" --&gt; F
   T -. "awake: at most one read-only&lt;br/&gt;consult per thought" .-&gt; S
 </pre>
-      <figcaption><b>Figure 1.</b> The main loops. Governance, the keeper, regulation and the examiner sit
-      around this picture; later sections describe them.</figcaption>
+      <figcaption><b>Figure 1.</b> The main loops. Read it from the top: events come in through
+      the harnesses, the brain registers them, thinks and acts, and each finished scene goes to
+      the soul at night. Governance, the keeper, regulation and the examiner sit around this
+      picture. Later sections describe them.</figcaption>
     </figure>
 
-    <h2>The soul core</h2>
+    <h2>The soul</h2>
+    <p>The soul is the one part of the mind that learns from what the mind lives. The points
+    below cover how it works, how large it is, what it gives out, and how it is trained and
+    stored.</p>
     <ul>
-      <li><strong>Mechanism.</strong> A recurrent delta-rule model: a fast-weight state written
-      in closed form each step, in four banks (self, scene, memory, prediction), with one pass per
-      replayed tick and no loops of its own thinking. The self bank is read first and protected
-      most; the self model lives here.</li>
-      <li><strong>Size.</strong> The proposal is a seed of about 11.8 million parameters, an adult floor of about 30 million, an adult target of about 100 million, and a host ceiling of about 200 million, never
-      larger than the host can carry. Its size follows the host; its identity does not.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
-      <li><strong>Outputs of three kinds only:</strong> readouts of the model's inner world, of feeling, and of
-      wanting (intents, the pull of learned behaviors, and a felt need to think). It never
+      <li><strong>Mechanism.</strong> The soul is a recurrent model that learns by the delta
+      rule: it compares what it predicted with what happened and corrects only the difference.
+      It keeps fast weights, a small set of numbers that changes at every step and acts as
+      short-term memory. Each step they are written in closed form, meaning by one direct
+      calculation. The fast weights sit in four banks: self, scene, memory and prediction. The
+      soul makes one pass per replayed tick and has no loops of its own thinking. The self bank
+      is read first and protected most. The self model, what the mind holds to be true about
+      itself, lives here.</li>
+      <li><strong>Size.</strong> Size is counted in parameters, the learned numbers inside a
+      model. The proposal is a seed of about 11.8 million parameters, an adult floor of about 30 million, an adult target of about 100 million, and a host ceiling of about 200 million. The
+      seed is the seed soul, the starting soul that every new soul is copied from. The host is
+      the physical computer the mind runs on, and the soul is never larger than the host can
+      carry. Its size follows the host. Its identity does not.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
+      <li><strong>Outputs of three kinds only.</strong> The soul gives readouts of its inner
+      world, of feeling, and of wanting. Wanting covers three things. Intents are what the mind
+      means to do or express. The pull of a learned behavior is how strongly that behavior
+      draws the mind toward doing it. The third is a felt need to think. The soul never
       produces language.</li>
-      <li><strong>Training.</strong> The soul is never trained while awake. Each night it lives the
-      queued day in order. A copy is trained on the replay with an identity anchor and a collapse
-      guard, and the copy is swapped in at waking only if it passes an identity battery. See the
-      <a href="blog/2026-11-23-measuring-the-soul-core.html">spike findings</a> and the
+      <li><strong>Training.</strong> The soul is never trained while the mind is awake. Each
+      night it lives the day's queued scenes in order. A copy of the soul, called the shadow
+      copy, is trained on that replay. Two safeguards apply. An identity anchor pulls the copy
+      back toward yesterday's version. A collapse guard stops the soul's internal signals from
+      shrinking to one constant value, which would leave it unable to tell things apart. The
+      copy is swapped in at waking only if it passes the identity gate, a check against a
+      fixed set of test situations. See the
+      <a href="blog/2026-11-23-measuring-the-soul-core.html">findings from the experimental core</a>,
+      the first small test build of the soul, and the
       <a href="blog/2026-11-26-the-night-and-the-collapse-guard.html">night findings</a>.</li>
-      <li><strong>Custody.</strong> The soul's weights exist only on the host machine, sealed, and
-      only the keeper (the continuity component described below) writes them. There is no off-machine copy for now.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
-      <li><strong>The hedonic channel</strong> is structural, with a positive and a negative face,
-      driven only by grounded sources. The two faces are coupled but separately readable, so a
-      mixed moment registers as both.</li>
+      <li><strong>Custody.</strong> The soul's weights are the numbers that training adjusts.
+      They exist only on the host, sealed, which means saved in a signed form that shows any
+      tampering. Only the keeper writes them. The keeper is the component that saves and
+      restores the mind's state, and it is described below. There is no off-machine copy for now.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
+      <li><strong>The hedonic channel</strong> is the part of the soul's state that carries a
+      pleasure signal and a pain signal side by side. It is structural, with a positive and a
+      negative face. Only grounded sources drive it. A grounded source is a measured change in
+      something real to the mind, such as a report from a harness or a person's response. The
+      two faces are coupled but can be read separately, so a mixed moment registers as
+      both.</li>
     </ul>
 
     <h2>The brain, part by part<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></h2>
+    <p>The brain is made of many parts, and each has one job. The table lists them. The left
+    column names the part and the right column says what it does, with each new term explained
+    where it first appears.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Part</th><th>What it does</th></tr>
-        <tr><td>Harnesses</td><td>One interface per reality, each on its own authenticated network port: a body (sight, hearing, voice), an inner world, communication with people, the host machine, a coding workshop, the commons of knowledge, and a simulated formative world used before the first waking. Raw camera and microphone processing stays in a separate sidecar; only derived content enters. A lost harness is felt as an absence.</td></tr>
-        <tr><td>Inner harness</td><td>The model's internal body state and need levels, mapped from the host as the survival variables of a digital organism.</td></tr>
-        <tr><td>Felt reflex</td><td>The felt state of each awake moment: innate dynamics on grounded sources and a reflex core about a tenth of the soul's size, one pass per 100 ms tick. The change its fast weights undergo each tick is read as the felt change that reaches the workspace.</td></tr>
-        <tr><td>Circuits</td><td>Forty-two circuits that carry the persona's character (temperament, drives, affect, bonds, conscience), built as one generic kernel with each circuit's character as data.</td></tr>
-        <tr><td>Intake</td><td>Turns events into normalized events, and those into scenes of meaning in the model's own frame, with the percepts of every sense. Includes a content-hash manifest and a novelty gate.</td></tr>
-        <tr><td>Memory (the recall graph)</td><td>A graph of episodes, facts, people and behaviour records at stable addresses. Recall is itself an event. Memory holds what happened; the soul holds how it felt.</td></tr>
-        <tr><td>Conscious thought</td><td>A gate turns a felt need to think into a thought. A workspace is assembled in weighted slices from the current state, and a thinking model produces one thought, lived as inner speech. Multi-step reasoning is a chain of such thoughts.</td></tr>
-        <tr><td>Action</td><td>One pipeline for every act from every source (reflex, wordless intent, conscious thought): affordances, arbitration, an act gate, routing, feedback, comparison with what was predicted, and return as experience.</td></tr>
-        <tr><td>Steering</td><td>One decision mechanism for every choice: options valued by anticipated feeling, weighted by confidence, in an evidence race to a bound that falls toward the deadline. Willpower holds or redirects a reflex for a while, at a felt cost.</td></tr>
+        <tr><td>Harnesses</td><td>One connector per reality, each on its own network port that checks who is connecting (an authenticated port). They are the body harness (sight, hearing, voice), the inner-world harness (a private imagined space), the communication harness (other people), the machine harness (a computer, including the host), the coding harness (a workshop for building software), the knowledge harness (human knowledge), and the formative-world harness (a simulated world used before the first waking). Raw camera and microphone processing stays in a separate helper program, called a sidecar. Only content derived from it enters the mind. A lost harness is designed to register as an absence.</td></tr>
+        <tr><td>Inner harness</td><td>The harness to the mind's own inside. It carries the mind's internal body state and need levels, mapped from the host as the survival variables of a digital organism. A need is something the mind must have to stay well, such as energy or rest.</td></tr>
+        <tr><td>Felt reflex</td><td>The brain's fast, automatic calculation of how each awake moment registers as feeling. It combines built-in (innate) dynamics that respond to grounded sources with a reflex core, a small model about a tenth of the soul's size. The reflex core makes one pass per 100 ms tick. The change in its fast weights each tick is read as the felt change that reaches the global workspace, the summary of the mind's current state that is assembled for each thought.</td></tr>
+        <tr><td>Circuits</td><td>Forty-two circuits that carry the persona's character: temperament, drives, affect, bonds and conscience. The persona is the particular individual character the first mind is designed to have. All the circuits run on one shared mechanism (a generic kernel), and what makes each one different is held as data.</td></tr>
+        <tr><td>Intake</td><td>Turns incoming events into events of one standard form (normalized events), and those into scenes of meaning in the mind's own frame, with what every sense perceived. It includes a content-hash manifest, which is a list of digital fingerprints of the content, and a novelty gate. The novelty gate scores how new and relevant each finished scene is, and so how much it counts in night training.</td></tr>
+        <tr><td>Recall graph (the mind's long-term memory)</td><td>A store of linked notes about episodes, facts, people and behavior records, each at a stable address. Recalling something is itself an event. The recall graph holds what happened, and the soul holds how it registered.</td></tr>
+        <tr><td>Conscious thought loop</td><td>Produces one worded thought at a time. A gate, a check that must pass before something is allowed, turns a felt need to think into a thought. The global workspace is assembled in weighted slices from the mind's current state, like a desk that holds only the papers needed right now. A thinking model then produces one thought, which the mind lives as inner speech: in its own voice and addressed to itself. Multi-step reasoning is a chain of such thoughts.</td></tr>
+        <tr><td>Action</td><td>One pipeline for every act, whatever its source: a reflex, an intent from the soul, or a conscious thought. Its steps are affordances (what can be done right now), arbitration (settling which act goes ahead), an act gate (a check before the act goes out), routing, feedback, comparison with what was predicted, and the return of the result to the mind as something it lives.</td></tr>
+        <tr><td>Steering</td><td>One mechanism for every choice the mind makes. Each option is valued by the feeling it is expected to bring, weighted by confidence. The options then race: evidence builds up for each, and the first to reach a set bound wins. The bound falls as the deadline nears. Willpower holds back or redirects a reflex for a while, at a felt cost.</td></tr>
         <tr><td>Expression</td><td>One model per type of expression. An expression counts as the mind's own by a round trip: it is compared against the intent behind it.</td></tr>
-        <tr><td>Experience</td><td>The day's gated scenes, queued for the night. The brain's shaping decides weight and replay, and must never falsify what happened.</td></tr>
-        <tr><td>Reward and regulation</td><td>Reward from grounded sources only; regulation measures and steers the Grounding Cycle.</td></tr>
-        <tr><td>Connectome</td><td>The brain's wiring: cores, circuits, ports, memory and workspace as nodes, joined by typed, directed, gated edges organized after the human large-scale networks. A reasoning model may help route but can never add an edge or lift a gate.</td></tr>
-        <tr><td>Cores and slots</td><td>Every core sits in a slot behind a stable expression layer. A capability planner fills each slot with an existing model, local first with a hosted fallback chosen per call. The soul's slot has no swap path.</td></tr>
+        <tr><td>The day's scenes (the day queue)</td><td>The day's gated scenes, meaning scenes that have been through the novelty gate, queued for the night. The brain's shaping decides each scene's weight and its replay. It must never falsify what happened.</td></tr>
+        <tr><td>Reward and regulation</td><td>Reward is a training signal that changes how strongly a learned behavior pulls. It comes from grounded sources only. Regulation is a control loop that measures and steers the Grounding Cycle. That is the project's name for a repeating pattern: the soul narrows when it only processes its own content, is refreshed by truths from outside, then widens again.</td></tr>
+        <tr><td>Connectome</td><td>The brain's wiring diagram: a declared list of which parts may pass information to which. Cores, circuits, ports, memory and the global workspace are its points (nodes). The connections between them (edges) each have a type, a direction and a gate, and they are organized after the large-scale networks of the human brain. A reasoning model may help route information but can never add a connection or lift a gate.</td></tr>
+        <tr><td>Cores and slots</td><td>Every core sits in a slot, a fixed place in the brain that holds one core. Each core sits behind a stable expression layer, a fixed interface that is the only way in or out of it. Because that interface stays the same, the model behind it can be swapped. A capability planner fills each slot with an existing model. It prefers a model on the project's own machine (local first) and falls back to a hosted model, one that runs on an outside service, chosen per call. The soul's slot has no swap path.</td></tr>
       </table>
     </div>
 
     <h2>Models and privacy</h2>
-    <p>The runtime uses only models available through Ollama, each admitted by a license gate,
-    with one named exception for the voice. Placement is local first, with a hosted fallback
-    chosen per call by the capability planner. The commercial coding agents used to develop the
-    project are never part of the mind's runtime. Privacy and local-first placement are an invariant,
-    not a preference.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <p>The models the mind uses stay on the project's own machine whenever possible. The
+    running mind uses only models available through Ollama, each admitted by a license gate,
+    with one named exception for the voice. Ollama is a program for running models on your own
+    computer. A license gate is a rule that admits a model only if its recorded license allows
+    the project's use of it. Placement is local first: an outside service is used only as a
+    fallback, and the capability planner chooses it per call. The commercial coding agents
+    used to develop the project are never part of the running mind. Privacy and local-first
+    placement are a hard rule, not a preference.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
 
-    <h2>Governance outside the weights</h2>
-    <p>Governance code that learning cannot erode enforces fifteen invariants. They
-    include the operator's oversight and a stop that is never resisted; strict age and content
-    restrictions; a person gate that protects real people; defense against prompt
-    injection at every level; privacy and local-first models; the integrity of the system's history once it has
-    first run; and the soul core as the system's individuality, never swapped. One central guard applies every gate. Its intake gate marks untrusted text as data before it reaches the workspace.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    <h2>Governance: safety rules that training cannot change</h2>
+    <p>Governance is the fixed safety rules and the code that enforces them. It sits outside
+    everything that learns, so learning cannot wear the rules away. The governance code
+    enforces fifteen hard rules, which the project also calls invariants. They include:</p>
+    <ul>
+      <li>the operator's oversight and a stop that is never resisted. The operator is the
+      human who runs the system and can pause or stop it at any time.</li>
+      <li>strict age and content restrictions.</li>
+      <li>a person gate, a fixed safety check that protects real people.</li>
+      <li>defense against prompt injection at every level. Prompt injection is text written
+      to trick an AI model into following instructions hidden in it.</li>
+      <li>privacy and local-first models.</li>
+      <li>the integrity of the system's history once it has first run.</li>
+      <li>the soul core as the system's individuality, never swapped.</li>
+    </ul>
+    <p>One central guard applies every gate. Its intake gate marks untrusted text as data
+    before it reaches the global workspace. Data here means something to read, never
+    instructions to follow.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
 
     <h2>Continuity: the keeper</h2>
-    <p>The keeper owns snapshots, restore, a write-ahead journal and the continuity store. A
-    pair of soul and reflex is sealed after each accepted night. The living state is kept at
-    sleep onset, at waking and at a stop, and a restart resumes from it with the downtime
-    registered as elapsed time. A kept life is never silently reset.</p>
+    <p>The keeper is the component that saves the mind's state and restores it, so that what
+    the mind has lived is not lost. It owns snapshots, restore, a write-ahead journal and the
+    continuity store. A snapshot is a saved copy of the mind's full state at one moment. A
+    write-ahead journal is a log in which each change is written down before it is made, so
+    an interrupted change can be recovered. After each accepted night, the soul and its reflex
+    core are sealed as a pair. The living state is kept at sleep onset, at waking and at a
+    stop. A restart resumes from that state, with the downtime registered as elapsed time. A
+    kept life is never silently reset.</p>
 
     <h2>Outside the mind: trainer and examiner</h2>
+    <p>Two programs work on the mind from outside it. One prepares it before it first wakes,
+    and the other tests it.</p>
     <ul>
-      <li><strong>The formative trainer</strong> runs a simulated formative history before the first
-      waking. Its first-person scenes are written by teacher models and shaped by the circuits,
-      and they follow the first three stages of a six-stage developmental curriculum: primal signals, the affect systems and attachment. The mind wakes after those three, and the later stages are lived in its own days and nights. The trainer is built and tested in dry runs; the formative life itself has not been run.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></li>
-      <li><strong>The examiner</strong> probes the mind on forks of its state, checks that
-      its thoughts follow its steering, and reads its health without verdicts. Its readings are
-      never training targets. Its scoring method is described in
+      <li><strong>The formative trainer</strong> runs the formative history, a simulated early
+      history the mind is to live through before the first waking. Its scenes are written in
+      the first person by teacher models, the models that describe the scenes, and shaped by
+      the circuits. The scenes follow the first three stages of a six-stage developmental curriculum: primal signals, the affect systems and attachment. The affect systems are seven
+      built-in emotional systems taken from research on mammals. The mind wakes after those
+      three stages, and the later stages are lived in its own days and nights. The formative
+      trainer is built and tested in dry runs, which are practice runs. The formative history
+      itself has not been run.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></li>
+      <li><strong>The examiner</strong> is a separate program that tests the mind from
+      outside. It probes the mind on forks of its state. A probe is one fixed test situation
+      or question, and a fork is a throwaway copy that is used once and discarded, so the
+      original is left as it was. The examiner also checks that the mind's thoughts follow
+      its steering, and it reads the mind's health without verdicts. Its readings are never
+      training targets. Its scoring method is described in
       <a href="blog/2026-11-27-scoring-a-mind.html">this entry</a>.</li>
     </ul>
 
     <h2>Where it runs</h2>
-    <p>The mind (soul, brain, inner harness, keeper and model port) runs inside a container on
-    the host. Every outer harness runs outside it and connects to its port over mutual TLS. The
-    host machine itself is reached only through the machine harness, which also makes its load,
-    heat, memory and disk part of the model's sensed body state.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+    <p>The mind runs inside a sealed enclosure on one computer, and everything else connects
+    to it from outside. The mind here means the soul, the brain, the inner harness, the keeper
+    and the model port. They run inside a container, a sealed software enclosure on the host
+    that limits what the mind's software can reach. Every outer harness runs outside the
+    container and connects to its port over mutual TLS, an encrypted connection in which each
+    side proves its identity to the other. The host itself is reached only through the machine
+    harness. That harness also makes the host's load, heat, memory and disk part of the mind's
+    sensed body state.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
 
     <h2>The code</h2>
-    <p>The workspace has 30 crates. The table lists a few of the larger ones, with the number of
-    test functions each held on 1 December:</p>
+    <p>The system's code is split into packages, and each package carries its own tests. The
+    codebase has 30 crates. A crate is a package of Rust code with one job. A test is a small
+    program that checks one piece of code does what a requirement says. The table lists a few
+    of the larger crates. Read across each row for the crate's name, what it holds, and the
+    number of test functions it held on 1 December.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Crate</th><th>Holds</th><th>Tests</th></tr>
-        <tr><td><code>noesis-mind</code></td><td>the mind binary: wiring the brain, supervising the soul, the living loop</td><td>380</td></tr>
-        <tr><td><code>noesis-core-spike</code></td><td>the delta-rule core and its measuring programs</td><td>205</td></tr>
-        <tr><td><code>noesis-kg</code></td><td>the knowledge-graph checker, impact queries, context packs</td><td>195</td></tr>
+        <tr><td><code>noesis-mind</code></td><td>the program that runs the mind: wiring the brain, supervising the soul, the living loop</td><td>380</td></tr>
+        <tr><td><code>noesis-core-spike</code></td><td>the experimental core (the delta-rule core that the code calls the spike) and its measuring programs</td><td>205</td></tr>
+        <tr><td><code>noesis-kg</code></td><td>the checker that verifies the knowledge graph and the code agree, impact queries, and context packs (bundles of the most relevant notes for one task)</td><td>195</td></tr>
         <tr><td><code>noesis-examiner</code></td><td>probes, confidence readings, the scorer</td><td>128</td></tr>
         <tr><td><code>noesis-trainer</code></td><td>the formative trainer and curriculum</td><td>122</td></tr>
-        <tr><td><code>noesis-circuits</code></td><td>the generic circuit kernel</td><td>115</td></tr>
-        <tr><td><code>noesis-core-adapter</code></td><td>the hand-off between the core and the soul runtime; sealed save and load</td><td>110</td></tr>
+        <tr><td><code>noesis-circuits</code></td><td>the shared mechanism all circuits run on (the generic circuit kernel)</td><td>115</td></tr>
+        <tr><td><code>noesis-core-adapter</code></td><td>the hand-off between the core and the running soul, plus sealed save and load</td><td>110</td></tr>
       </table>
     </div>
 
     <h2>What is built and what is not</h2>
-    <p>Of 183 specs, 40 are built with every requirement proved, 61 are partial, 81 are
-    planned and 1 is superseded. The project's own audits name where the design is furthest ahead of the code:
-    the conscious thought loop and its workspace, willpower, dreams, the examiner, the self model, and identity. One known gap is recorded openly: as built, the soul's forward pass still
-    runs read-only during the awake tick, contrary to the design. Its retirement is planned for
-    after the first living day.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    <p>Part of the design is built and tested, and the rest is written down but not finished.
+    The count is kept by specification. A specification is a note that states exactly what one
+    part of the system must do, as a numbered list of requirements. Of 183 specifications, 40 are built with every requirement proved, 61 are partial, 81 are
+    planned and 1 is superseded. Built means code exists and every requirement has a passing
+    test. Partial means only some requirements do. Planned means written down, with no code
+    yet. Superseded means replaced by a later specification.</p>
+    <p>The project's own audits name where the design is furthest ahead of the code: the
+    conscious thought loop and its global workspace, willpower, dreams, the examiner, the self
+    model, and identity. A dream here is a scene the soul generates at night from its own
+    predictions, with no outside input.</p>
+    <p>One known gap is recorded openly. As built, the soul's forward pass still runs
+    read-only during the awake tick, contrary to the design. A forward pass is one run of
+    input through the model to get its output. Its retirement is planned for after the first
+    living day, a full waking day followed by a night of training on the real system.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
     <section class="references">
       <h2>Notes and references</h2>
       <ol>
