@@ -102,6 +102,7 @@ p { hyphens: auto; }
 .abstract h2::before { content: none; }
 
 .plain {
+  text-align: left;
   margin: 1.5rem 0 2rem;
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--accent, #7a1f1f);
