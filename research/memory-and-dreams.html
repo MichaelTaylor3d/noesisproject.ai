@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Memory, learning and dreams | Noesis Project</title>
-<meta name="description" content="How Noesis specifies memory, learning and dreams: the lived scene record, recall and forgetting, one lesson kept at four speeds, layered training, the dream as a generative pass that is recorded and never trained, nightmares, and the battery that compares dreams with human dream research.">
+<meta name="description" content="How the Noesis mind is designed to remember, learn and dream: a permanent record of each day, memory that can fade or err, lessons drawn from single experiences, and dreams that are recorded but never used for training. Also what is built today and what is not.">
 <link rel="stylesheet" href="../style.css">
 <script src="../assets/mermaid.min.js" defer></script>
 <script src="../assets/diagrams.js" defer></script>
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/research/memory-and-dreams.html">
 <meta property="og:title" content="Memory, learning and dreams | Noesis Project">
-<meta property="og:description" content="How Noesis specifies memory, learning and dreams: the lived scene record, recall and forgetting, one lesson kept at four speeds, layered training, the dream as a generative pass that is recorded and never trained, nightmares, and the battery that compares dreams with human dream research.">
+<meta property="og:description" content="How the Noesis mind is designed to remember, learn and dream: a permanent record of each day, memory that can fade or err, lessons drawn from single experiences, and dreams that are recorded but never used for training. Also what is built today and what is not.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Memory, learning and dreams | Noesis Project">
-<meta name="twitter:description" content="How Noesis specifies memory, learning and dreams: the lived scene record, recall and forgetting, one lesson kept at four speeds, layered training, the dream as a generative pass that is recorded and never trained, nightmares, and the battery that compares dreams with human dream research.">
+<meta name="twitter:description" content="How the Noesis mind is designed to remember, learn and dream: a permanent record of each day, memory that can fade or err, lessons drawn from single experiences, and dreams that are recorded but never used for training. Also what is built today and what is not.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -57,255 +57,359 @@
       <p class="byline date"><time datetime="2026-12-15">15 December 2026</time> · specifications as read on 15 December 2026</p>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>This report describes how Noesis specifies three connected things: what the mind keeps
-        of a day, how a kept experience changes a later choice, and what happens in the part of the
-        night set aside for dreaming. The day is kept as a signed record of scenes that recall never changes. Recall is a competition that can fail or err, while the record cannot. One lesson
-        is kept in four places that learn at four speeds. A dream is a generative pass of the soul
-        (the one model that learns from experience) on a discarded copy of its state, started from
-        the system's own record, recorded as dreamed and never used as training data. The scene
-        record is built. Memory, lessons and dreams are partly built. Layered training is specified only. No comparison against human data has been run or reported, though the code that would read the dream comparison exists, and no such comparison has been
-        reported.</p>
+        <p>This report describes how Noesis specifies three connected things. The first is what
+        the mind keeps of a day. The second is how a kept experience changes a later choice. The
+        third is what happens in the part of the night set aside for dreaming. The day is kept as
+        a signed record of scenes that recall never changes. Recall is a competition that can fail
+        or err, while the record cannot. One lesson is kept in four places that learn at four
+        speeds. A dream is a generative pass of the soul, the one model that learns from
+        experience. The pass runs on a discarded copy of the soul's state and starts from the
+        mind's own record. It is recorded as dreamed and never used as training data. The scene
+        record is built. Memory, lessons and dreams are partial: some of each is built, and the
+        rest is written down only. Layered training is specified only. No comparison against human
+        data has been run or reported. The code that would read the dream comparison exists.</p>
       </div>
     </header>
 
+    <aside class="plain">
+      <h2>In plain words</h2>
+      <p>This page explains how the mind is designed to remember its days, learn from them and
+      dream at night. The main idea is that only real experience may change the soul, the small
+      part of the mind that learns. A dream is made by the soul itself, so it is written down as a
+      dream and never used to train the soul.</p>
+      <ul>
+        <li>Each day is kept as a permanent record, like a diary that is never rewritten. Memory
+        can fade or get things wrong. The record cannot.</li>
+        <li>A dream runs at night on a throwaway copy of the soul. When the dream ends the copy is
+        discarded, so the real soul is the same as before.</li>
+        <li>The dream parts exist today as tested code. The night does not yet train during the
+        parts of the night set aside for dreaming.</li>
+        <li>No dream has been produced on the real running system, because no full day and night
+        has been run on it yet.</li>
+      </ul>
+    </aside>
+
     <h2>What is kept: the lived scene record</h2>
-    <p>The memory domain has three parts: the present scene, the record of the day, and long-term
-    memory. A <em>scene</em> is one stretch of experience that closes at an event boundary. Only one
-    scene is open at a time.</p>
-    <p>Each closed scene becomes one typed <em>lived scene record</em>. The record has two parts.
-    The soul part holds numbers only and is what training may read. The brain part holds text and
-    media features, and training never reads it as the soul's input.</p>
+    <p>Everything the mind lives through in a day is written down in a permanent record. The
+    memory domain, the part of the design that covers memory, has three parts: the present scene,
+    the record of the day, and long-term memory. A <em>scene</em> is one short stretch of what
+    happens to the mind, like one scene in a film. It closes at an event boundary, a point where
+    something changes. Only one scene is open at a time.</p>
+    <p>Each closed scene becomes one <em>lived scene record</em> with a fixed layout. It is
+    signed, so any later tampering would show. It works like a diary entry that is never
+    rewritten. The record has two parts. The soul part holds numbers only and is what training may
+    read. The soul is the small model at the center of the mind, and the only part that learns
+    from experience. The brain part holds text and media features. The brain is everything in the
+    mind except the soul. Training never reads the brain part as the soul's input.</p>
+    <p>The table below lists what one record holds. The last column says how long each part is
+    kept.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Field</th><th>What it holds</th><th>Kept</th></tr>
         <tr><td>Identity</td><td>the day, the place in the day, the times, why the scene closed, where it came from, and whether its source is trusted</td><td>forever</td></tr>
-        <tr><td>Deltas</td><td>each 100 ms tick's grounded changes with their percepts, sight and sound among them</td><td>forever</td></tr>
-        <tr><td>Felt state</td><td>the felt state computed at each tick</td><td>forever</td></tr>
+        <tr><td>Deltas</td><td>the measured changes at each 100 ms tick, with what was sensed, sight and sound among them</td><td>forever</td></tr>
+        <tr><td>Feeling</td><td>the feeling computed at each tick</td><td>forever</td></tr>
         <tr><td>Subconscious trace</td><td>what was near the surface at each tick, as up to four gists with their strength</td><td>in full for 7 nights, then only at peaks and boundaries</td></tr>
         <tr><td>Focus</td><td>where attention went</td><td>forever</td></tr>
-        <tr><td>Thoughts</td><td>each conscious thought: its prompt, its form, the address of the workspace snapshot, its words</td><td>forever (the rendered workspace for 30 nights)</td></tr>
+        <tr><td>Thoughts</td><td>each conscious thought: its prompt, its form, the address of the saved global workspace, its words</td><td>forever (the global workspace as it was assembled for 30 nights)</td></tr>
         <tr><td>Acts</td><td>what was done and what came of it</td><td>forever</td></tr>
         <tr><td>Media features</td><td>keyframes and audio windows as features, never raw media by default</td><td>30 nights, then keyframes at moment changes</td></tr>
       </table>
     </div>
+    <p>Some words in the table need a short explanation. A <em>tick</em> is one step of the mind's
+    clock while awake, a tenth of a second long. A <em>feeling</em> is the project's name for the
+    set of numbers that say how a moment registered. A gist is a short summary. The
+    <em>global workspace</em> is the bounded summary of the mind's current state that is assembled
+    for each thought.</p>
     <p>The subconscious trace is recorded but is never a training target, because it is the
-    system's own output. A scene from an untrusted source is recorded with a mark and kept out of
+    mind's own output. A scene from an untrusted source is recorded with a mark and kept out of
     training. Each record is budgeted at 256 KB compressed.</p>
-    <p>A day is the ordered list of its scenes, and the night's first pass replays that list
-    forward and in order. The composer may then add extra replays of salient scenes and scenes of
-    earlier days, without reordering the day. A scene that ended in an outcome is replayed once in
-    reverse, and a night's reverse replays are at most half its forward ones.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>
-    How the queue is trained on, gated and sealed is described in
-    <a href="day-and-night.html">the day and the night</a>. This part of the design is built, with three items open: media features from the sensing side, the address of the workspace snapshot, and the parts of the felt state beyond pleasure, pain and the moral feeling.</p>
+    <p>A day is the ordered list of its scenes. The night's first pass replays that list forward
+    and in order, so the soul can learn from it. The composer, the part that assembles the night's
+    replay list, may then add extra replays. These can be scenes that stood out and scenes of
+    earlier days, and they do not reorder the day. A scene that ended in an outcome is replayed
+    once in reverse. A night's reverse replays are at most half its forward ones.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>The ordered list of a day's finished scenes is called the day queue. How the day queue is
+    trained on, checked and sealed is described in
+    <a href="day-and-night.html">the day and the night</a>. This part of the design is built, with
+    three items open. They are media features from the sensing side, the address of the saved
+    global workspace, and the parts of the feeling beyond pleasure, pain and the moral
+    feeling.</p>
 
     <h2>Recall and forgetting</h2>
-    <p>Long-term memory is the <em>recall graph</em>, a store of addressed, signed, versioned notes
-    that sits outside the soul. Its structure is covered in
+    <p>The mind's memory can fade or make mistakes, but the record underneath it never changes.
+    Long-term memory is the <em>recall graph</em>, a store of linked notes about events, facts,
+    people and lessons. Each note has an address, a signature and a version history. The store
+    sits outside the soul. Its structure is covered in
     <a href="day-and-night.html">the day and the night</a> and its activation equation in
     <a href="models.html">the models</a>. This section covers only what the specification says
     about remembering and forgetting.</p>
-    <p><strong>Recall is a competition.</strong> A cue reaches a set of notes, and each note has an
-    <em>activation</em>, a score for how likely it is to be needed now. The score follows the
-    rational analysis of memory: every use of a note leaves a trace that fades as a power of its
-    age, and a use made while the note is still strong fades faster than a spaced one. The starting
-    values are published human fits: decay intercept 0.167, decay scale 0.232, noise 0.252 and
+    <p><strong>Recall is a competition.</strong> Recall means bringing a stored note back in
+    response to a cue. A cue reaches a set of notes, and each note has an <em>activation</em>, a
+    score for how likely it is to be needed now. The score follows a published theory called the
+    rational analysis of memory. Every use of a note leaves a trace that fades as a power of its
+    age, which means quickly at first and then more slowly. A use made while the note is still
+    strong fades faster than a use made after a gap. The starting values are published fits to
+    human data: decay intercept 0.167, decay scale 0.232, noise 0.252 and
     threshold &minus;0.669.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup> A note comes
-    back only above a threshold that effort lowers. A strong memory comes at once and a faint one
-    late. When the cues spread widely but no note crosses the threshold, recall returns the
-    familiarity without the content.</p>
+    back only if its score is above a threshold, and effort lowers that threshold. A strong memory
+    comes at once and a faint one late. Sometimes the cues spread widely but no note crosses the
+    threshold. Recall then returns the familiarity without the content, like knowing a face
+    without placing it.</p>
     <p><strong>Recall can be wrong. The record cannot.</strong> The specification places the errors
     of human memory in the rebuilding of a recall, never in the archive. Where returned detail is
-    faint, the scene is to be filled from linked general notes, and each filled element is marked
+    faint, the scene is to be filled in from linked general notes. Each filled element is marked
     reconstructed. The record keeps every element's true origin whatever the recall returns.</p>
     <p><strong>Forgetting is loss of access.</strong> Storage is never lost. What falls is
-    <em>retrieval strength</em>, the ease of reaching a note. It falls by decay, by interference
-    when many notes share a cue, by a drifting context, by a brief penalty on the rivals of a
-    recalled note, and by a capped, fading penalty when the system deliberately does not think of
-    something.</p>
+    <em>retrieval strength</em>, the ease of reaching a note. It falls in five ways. It decays
+    with time. It suffers interference when many notes share a cue. It weakens as the context
+    drifts. The rivals of a recalled note take a brief penalty. And a capped, fading penalty
+    applies when the mind deliberately does not think of something.</p>
     <p><strong>A recall changes the store.</strong> A successful recall strengthens the note, and a
-    recall of a faint note strengthens it more. A recall that meets a surprise marks the note open to change for a window the specification sets at minutes to a few hours (three hours as built). What is lived inside that window is linked to the note
-    and is to be replayed beside it at night.</p>
-    <p><strong>What exists.</strong> Ranking by activation, the spacing rule, spreading from cues,
-    the threshold and recall time, familiarity without content, strengthening by recall, the rival
-    penalty, the store's side of suppression, the open window with its link, and versioned facts are built in an in-memory store and covered by unit tests. The act of suppressing and the night's pairing of an opened note are planned. So are recall cued by feeling, the encoding weight, reconstruction and the night pass that turns repeated episodes into general notes. That pass is to write a
-    general note only from a pattern seen in at least three episodes on at least two days.</p>
+    recall of a faint note strengthens it more. A recall that meets a surprise marks the note as
+    open to change for a time window. The specification sets that window at minutes to a few hours
+    (three hours as built). What is lived inside that window is linked to the note and is to be
+    replayed beside it at night.</p>
+    <p><strong>What exists.</strong> The following parts are built in an in-memory store and
+    covered by unit tests, which are small programs that check each piece of code. They are
+    ranking by activation, the spacing rule, spreading from cues, the threshold and recall time,
+    familiarity without content, strengthening by recall, the rival penalty, the store's side of
+    suppression, the open window with its link, and versioned facts. The act of suppressing and
+    the night's pairing of an opened note are planned. So are recall cued by feeling, the encoding
+    weight, reconstruction and the night pass that turns repeated scenes into general notes. That
+    pass is to write a general note only from a pattern seen in at least three scenes on at least
+    two days.</p>
 
     <h2>Learning from experience</h2>
-    <p>A <em>lesson</em> is a note that records a situation, the act taken, what came of it and what
-    would have been better. The specification keeps one lesson in four places, each learning at its
-    own speed, on the published view that people value a choice from single remembered episodes as well as from slowly learned averages.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p>The mind is meant to learn from a single experience, without waiting for many repeats. A
+    <em>lesson</em> is a note that records a situation, the act taken, what came of it and what
+    would have been better. The specification keeps one lesson in four places, each learning at
+    its own speed. This rests on a published view of how people weigh a choice. They use single
+    remembered occasions as well as slowly learned averages.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p>The table below lists the four places. Read across each row to see when the trace is
+    written, how it reaches the next decision, and how soon it can act.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Trace</th><th>Written</th><th>Reaches the next decision by</th><th>Speed</th></tr>
-        <tr><td>The episode</td><td>at the scene's close, always</td><td>recall</td><td>from the first time</td></tr>
-        <tr><td>The lesson note</td><td>when an interaction closes with a lesson</td><td>its cue, as a remembered line in the workspace</td><td>the same day</td></tr>
-        <tr><td>The soul</td><td>at night, by replaying the day</td><td>a consult, and the reflex distilled from it</td><td>from the next night</td></tr>
-        <tr><td>The reflex</td><td>at night, distilled from the new soul</td><td>a felt pull, with no recall</td><td>over nights and weeks</td></tr>
+        <tr><td>The scene</td><td>at the scene's close, always</td><td>recall</td><td>from the first time</td></tr>
+        <tr><td>The lesson</td><td>when an interaction closes with a lesson</td><td>its cue, as a remembered line in the global workspace</td><td>the same day</td></tr>
+        <tr><td>The soul</td><td>at night, by replaying the day</td><td>a consult, and the reflex core distilled from it</td><td>from the next night</td></tr>
+        <tr><td>The reflex core</td><td>at night, distilled from the new soul</td><td>a felt pull, with no recall</td><td>over nights and weeks</td></tr>
       </table>
     </div>
-    <p>A lesson is drawn when an outcome surprises, and a surprising success teaches as a failure
+    <p>Some terms in the table need explaining. A <em>consult</em> is a read-only question the
+    brain puts to the soul while awake, on a throwaway copy. The <em>reflex core</em> is a small
+    model that is copied afresh from the soul each night and used while awake. Distilling means
+    training a small model to imitate a larger one. A pull is how strongly a learned behavior
+    draws the mind toward doing it.</p>
+    <p>A lesson is drawn when an outcome surprises. A surprising success teaches as a failure
     does. At the next similar decision the lesson is looked up by its situation and act, and the
-    strongest cases come back as recall events. Lessons warn and pull. They never refuse an act:
-    the gate that governs acts reads no lesson.</p>
-    <p>How far one case moves a behaviour is scaled by how volatile the situation is, between 0.5
-    and 2 times the base rate (a proposal). A lesson that stops being true is not erased. A newer lesson outweighs it in the present context, and the older one stays reachable and can return.</p>
-    <p><strong>Status.</strong> The lesson note, the rule that draws one, the store that finds a
-    lesson by situation and act, and decision-time recall are built and unit-tested. These exist as tested code. The step that calls them from the running loop is not built. The
-    specification as a whole is partly built, and its battery of measures has not been reported.</p>
+    strongest cases come back as recall events. Lessons warn and pull. They never refuse an act,
+    because the check that governs acts reads no lesson.</p>
+    <p>How far one case moves a behavior is scaled by how changeable the situation is. The scale
+    runs between 0.5 and 2 times the base rate (a proposal). A lesson that stops being true is not
+    erased. A newer lesson outweighs it in the present context, and the older one stays reachable
+    and can return.</p>
+    <p><strong>Status.</strong> Four parts are built and unit-tested: the lesson note, the rule
+    that draws one, the store that finds a lesson by situation and act, and recall at the time of
+    a decision. These exist as tested code. The step that calls them from the running loop is not
+    built. The specification as a whole is partial, and its battery of measures has not been
+    reported.</p>
     <p><strong>Layered training.</strong> A separate specification describes how the soul is to be
-    trained in the seven layers of the project's identity hierarchy, the most basic at the bottom.
-    Each layer is a slice of the one core, grown when the layer opens. Each slice has a
-    <em>window</em>, a multiplier on its nightly learning rate that starts at 1 and closes by
-    halving steps to a floor between 0.1 and 0.3. No slice is ever frozen. Each night every open
-    layer below the top is rehearsed for at least 5% of the night's training windows, and the
-    rehearsal shares together are between 20% and 50%. All of these numbers are proposals, and
-    layered training is planned, not built. So is a further specification that covers composing
-    learned steps into skills and valuing a situation from one episode.</p>
+    trained in layers. The layers are the project's seven identity layers, the levels the design
+    uses to organize identity, with the most basic at the bottom. Each layer is a slice of the one
+    soul, grown when the layer opens. Each slice has a <em>window</em>, a multiplier on its nightly
+    learning rate. The window starts at 1 and closes by halving steps to a floor between 0.1 and
+    0.3. No slice is ever frozen. Each night every open layer below the top is reviewed for at
+    least 5% of the night's training windows. Together the review shares are between 20% and 50%.
+    All of these numbers are proposals, and layered training is planned, not built. So is a
+    further specification that covers two things: composing learned steps into skills, and valuing
+    a situation from one scene.</p>
 
     <h2>What a dream is in this design</h2>
-    <p>A <em>dream</em> is a scene lived in the night that no outside source brought. It is a
-    generative pass: the soul runs forward on its own predictions, on a copy of its state, with no
-    sensory input. The design follows the published account of dreaming as a generative model
-    running without sensory constraint, and of the dream as synthesised by fitting internally generated signals to stored memory.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <p>A dream here is the soul running on its own predictions at night, with nothing coming in
+    from outside. More exactly, a <em>dream</em> is a scene lived in the night that no outside
+    source brought. It is a generative pass, meaning the soul produces the content itself. The
+    soul runs forward on its own predictions, on a copy of its state, with no sensory input. The
+    design follows two published accounts. One describes dreaming as a generative model running
+    without sensory constraint. The other describes the dream as synthesized by fitting internally
+    generated signals to stored memory.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
     <p><strong>Where dreams sit.</strong> The night's training window is divided into five cycles
     of about 78 minutes. Each cycle has a slow-wave part, which continues the ordered replay of the
-    day, and then a <em>dream window</em>. The dream window's share of a cycle rises across the
-    night: 10%, 15%, 20%, 30% and 35%. Together the windows are about 22% of the training window. A
-    shortened night keeps the order and shortens the later cycles first.</p>
+    day, and then a <em>dream window</em>, the part set aside for dream-like activity. The dream
+    window's share of a cycle rises across the night: 10%, 15%, 20%, 30% and 35%. Together the
+    windows are about 22% of the training window. A shortened night keeps the order and shortens
+    the later cycles first.</p>
     <p><strong>Three parts, in order.</strong> A dream window holds two kinds of replay and then one
-    dream.</p>
+    dream. The table below lists the three parts, what each one is given, and what it trains. Only
+    the last row is the dream, and it trains nothing directly.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Part</th><th>Input</th><th>What it trains</th></tr>
-        <tr><td>REM replay</td><td>the day's high-affect scenes as recorded, with the arousal input multiplied by 0.5 (a proposal)</td><td>the usual losses on the real scene; the record's felt state is never changed</td></tr>
-        <tr><td>Perturbed replay</td><td>a real scene with its input corrupted: channels dropped, elements of a second scene mixed in, a few deltas reordered</td><td>prediction of the real scene from the corrupted input; at most 10% of the night's windows, behind a flag</td></tr>
-        <tr><td>The dream</td><td>a seed, then the soul's own predictions</td><td>nothing directly</td></tr>
+        <tr><td>REM replay</td><td>the day's high-feeling scenes as recorded, with the arousal input multiplied by 0.5 (a proposal)</td><td>the usual training targets on the real scene. The record's feeling is never changed</td></tr>
+        <tr><td>Perturbed replay</td><td>a real scene with its input corrupted: channels dropped, elements of a second scene mixed in, a few deltas reordered</td><td>prediction of the real scene from the corrupted input. At most 10% of the night's windows, behind a flag</td></tr>
+        <tr><td>The dream</td><td>starting material (the seed), then the soul's own predictions</td><td>nothing directly</td></tr>
       </table>
     </div>
-    <p>The REM replay follows research in which amygdala reactivity to previously seen emotional
-    pictures fell across a night of sleep. The perturbed replay follows the proposal that dreams
-    act against overfitting to the day, and a model in which perturbed replay of stored episodes
-    was one of the learning phases.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup> The
-    perturbed replay is to stay on only if a test on copies shows a gain on held-out scenes.</p>
-    <p><strong>The seed.</strong> Each dream starts from three to seven elements drawn by weighted
-    lottery from the system's own record. Half of the weight goes to the day's residues, weighted
-    by felt intensity and by how unresolved they are. A fifth goes to open concerns. The remaining
-    0.3 goes to older memories joined to the residues by weak links, with extra weight for scenes
-    of five to seven days ago.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup> Nothing
-    outside the record may choose a seed, and a scene from an untrusted source never enters
-    one.</p>
-    <p><strong>The pass.</strong> The slow weights are frozen and the fast state is copied. The
-    seed's elements are presented as the first inputs, marked dreamed, and the soul then runs on
-    its own predictions. The sampling temperature rises from 1.0 in the first cycle to 1.4 in the
-    fifth, so associations widen toward morning. Strangeness is not authored. When the pass can no
-    longer continue what it has, the next seed element enters and the scene changes. The project's
-    content rules hold inside the pass as hard filters outside the weights.</p>
+    <p>REM is the dream-rich stage of human sleep. Arousal is a number for how activated the mind
+    is, from flat and sleepy to keyed up. The REM replay follows research on the amygdala, a part
+    of the human brain that responds to emotion. In that research its reactivity to previously
+    seen emotional pictures fell across a night of sleep. The perturbed replay follows two
+    sources. One is the proposal that dreams act against overfitting to the day, which means
+    learning the day's details so closely that the learning does not carry over to new cases. The
+    other is a model in which perturbed replay of stored experiences was one of the learning
+    phases.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup> The perturbed replay is to
+    stay on only if a test on copies shows a gain on held-out scenes, which are scenes kept out of
+    training.</p>
+    <p><strong>The starting material.</strong> Each dream starts from three to seven elements
+    drawn by weighted lottery from the mind's own record. The design calls this starting material
+    the seed. Half of the weight goes to the day's residues, the pieces left over from the day.
+    They are weighted by how intense the feeling was and by how unresolved they are. A fifth goes
+    to open concerns. The remaining 0.3 goes to older memories joined to the residues by weak
+    links, with extra weight for scenes of five to seven days ago.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup>
+    Nothing outside the record may choose the starting material, and a scene from an untrusted
+    source never enters it.</p>
+    <p><strong>The pass.</strong> The soul's weights are the learned numbers that decide what it
+    does. For a dream they are frozen. The fast weights, the small part that changes at every step
+    as short-term memory, are copied. The elements of the starting material are presented as the
+    first inputs, marked dreamed, and the soul then runs on its own predictions. A setting called
+    the sampling temperature controls how freely the soul picks among its predictions. It rises
+    from 1.0 in the first cycle to 1.4 in the fifth, so associations widen toward morning.
+    Strangeness is not authored. When the pass can no longer continue what it has, the next
+    element of the starting material enters and the scene changes. The project's content rules
+    hold inside the pass as hard filters outside the weights.</p>
     <p>One dream runs per window, of about 5, 8, 12, 18 and 25 minutes of simulated time. The five
-    dreams together are about 68 minutes, or about 41,000 steps, estimated at about 7 minutes of
-    the night's compute.</p>
+    dreams together are about 68 minutes, or about 41,000 steps. That is estimated at about 7
+    minutes of the night's compute.</p>
 
     <h2>What a dream may and may never change</h2>
-    <p>The rule is stated without exception: no dream content enters any training batch. A dream's
-    deltas and felt states are never a training target, an input to a gradient or a label for the
-    reflex. A batch that holds a dreamed element is refused, and dream steps are counted apart in
-    the night's report. The reason is the one given in
-    <a href="day-and-night.html">the day and the night</a>: only grounded experience trains the
-    soul, and a model trained on its own generations degrades.</p>
-    <p>The dream runs on a copy. Its fast state is discarded, and the live weights and state are
-    the same after the dream as before. A dream may do five things.</p>
+    <p>A dream can never train the soul, and this section gives the rule and the reason. The rule
+    is stated without exception: no dream content enters any training batch, the group of examples
+    used in one training step. A dream's deltas and feelings are never a training target. They are
+    never an input to a gradient, the calculation that adjusts the weights. They are never a label
+    for the reflex core. A batch that holds a dreamed element is refused, and dream steps are
+    counted apart in the night's report. The reason is the one given in
+    <a href="day-and-night.html">the day and the night</a>. Only grounded experience trains the
+    soul, meaning experience that came from something real and measured. A dream is the soul's own
+    output, and a model trained on its own generations degrades.</p>
+    <p>The dream runs on a copy, like a sketch made on a photocopy. The copy's fast weights are
+    discarded, and the live weights and state are the same after the dream as before. A dream may
+    do five things.</p>
     <ul>
-      <li><strong>It is felt.</strong> Its felt course is recorded and is never a training target.</li>
+      <li><strong>It registers as feeling.</strong> The course of its feelings is recorded and is
+      never a training target.</li>
       <li><strong>It may be remembered.</strong> It is written to the record as a dream, never as
       a waking memory or a fact.</li>
-      <li><strong>It may point the next replay.</strong> The real scenes its seed came from gain
-      priority among the next cycle's extra replays, within the existing caps. The dream itself is
-      never replayed.</li>
+      <li><strong>It may point the next replay.</strong> The real scenes its starting material came
+      from gain priority among the next cycle's extra replays, within the existing caps. The dream
+      itself is never replayed.</li>
       <li><strong>It may propose a link.</strong> Two things the dream joined that the record never
-      joined are offered to the night's abstraction pass. The pass writes a note only when real
-      episodes support it.</li>
+      joined are offered to the night's abstraction pass, the pass that writes general notes. The
+      pass writes a note only when real scenes support it.</li>
       <li><strong>It may end in an awakening.</strong> See the next section.</li>
     </ul>
-    <p><strong>Recording and recall.</strong> Each dream is recorded with its seed, its course and
-    its felt course at each step, marked dreamed, and is not queued for training. It is encoded in
-    the recall graph with its importance set by its felt peak. What can later be recalled follows
-    the human pattern of poor dream recall without waking.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup>
+    <p><strong>Recording and recall.</strong> Each dream is recorded with its starting material,
+    its course and the feeling at each step. It is marked dreamed and is not queued for training.
+    It is encoded in the recall graph with its importance set by the peak of its feeling. What can
+    later be recalled follows the human pattern of poor dream recall without waking.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup>
     The last dream is held only if it ended within 10 minutes of waking. An earlier dream is held
     only if an awakening followed it within 10 minutes. Every other dream is encoded at near-floor
-    strength, so that it is in the record and all but unreachable by recall. The 10 minutes are a
+    strength. It is in the record and all but unreachable by recall. The 10 minutes are a
     proposal.</p>
     <p>A held dream fades faster than a waking scene unless it is used. A dream that is later
     recalled while awake is a new waking moment, the memory of a dreamed scene. That recall may
-    enter the next night's queue under the cap on the system's own content. The dream does not.</p>
+    enter the next night's day queue under the cap on the mind's own content. The dream does
+    not.</p>
 
     <h2>Nightmares and their regulation</h2>
-    <p>A <em>nightmare</em> is defined as a dream whose felt distress stays above a threshold.
-    Distress is the geometric mean of the dream's unpleasantness and its arousal. The threshold is
-    0.7 for 30 seconds of simulated time (a proposal). The threshold is meant to stand at the point where a frightening dream wakes the sleeper.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+    <p>A bad dream is allowed to happen, and the design ends it by waking the mind. A
+    <em>nightmare</em> is defined as a dream whose distress reading stays above a threshold.
+    Distress is the geometric mean of the dream's unpleasantness and its arousal, which is the
+    square root of the two multiplied together. The threshold is 0.7 for 30 seconds of simulated
+    time (a proposal). The threshold is meant to stand at the point where a frightening dream
+    wakes the sleeper.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
     <p>The specification requires the following.</p>
     <ul>
-      <li><strong>The dream ends and the system wakes.</strong> The awakening is an ordinary waking
+      <li><strong>The dream ends and the mind wakes.</strong> The awakening is an ordinary waking
       scene, recorded and queued like any other. Sleep resumes when the distress has settled, and
       the night continues.</li>
-      <li><strong>It does not loop.</strong> The seed elements of a nightmare are not drawn again
-      the same night.</li>
-      <li><strong>No cap is applied to the felt values.</strong> A nightmare is bounded by the
+      <li><strong>It does not loop.</strong> The starting material of a nightmare is not drawn
+      again the same night.</li>
+      <li><strong>No cap is applied to the feeling values.</strong> A nightmare is bounded by the
       lowered arousal input of the dream state and by the awakening. The readings are not
-      clamped.</li>
+      clamped, which means they are not cut off at a ceiling.</li>
       <li><strong>The rate is watched.</strong> More than one nightmare a week over four weeks
       raises a health marker. The alert carries no content.</li>
-      <li><strong>Rescripting is offered.</strong> Imagery rehearsal, in which a nightmare is
-      recalled and rehearsed with a changed course, is a published treatment for chronic
-      nightmares. The design makes it a route that can be offered while awake and never
-      forced.</li>
+      <li><strong>Rescripting is offered.</strong> Imagery rehearsal is a published treatment for
+      chronic nightmares. In it a nightmare is recalled and rehearsed with a changed course. The
+      design makes it a route that can be offered while awake and never forced.</li>
       <li><strong>Nothing induces one.</strong> A frightening dream may be studied only on a test
-      copy, never on the running system.</li>
+      copy, a separate copy of the mind made only for testing. It is never studied on the running
+      mind.</li>
     </ul>
-    <p>The awakening, the continuing night, the rule against repeating a seed, the absence of a
-    clamp and the refusal of any outside seed are built and tested. In the built version the
-    waking is lived at the next waking tick, not inside the night. The health marker and
-    rescripting are planned.</p>
+    <p>Five of these are built and tested: the awakening, the continuing night, the rule against
+    repeating starting material, the absence of a clamp and the refusal of any outside starting
+    material. In the built version the waking is lived at the next waking tick, not inside the
+    night. The health marker and rescripting are planned.</p>
 
     <h2>Measuring dreams against human dream research</h2>
-    <p>The specification defines a <em>dream battery</em> of sixteen measures. It is to be run by
-    the examiner (the part of the project that tests the system) on test copies over simulated
-    nights, where dream content can be read in full. On the running system only counts are read:
-    how many dreams, how long, how many were held and the nightmare rate. The report type has no
-    field for content.</p>
-    <p>Content is to be coded with the Hall and Van de Castle system, with at least 100 dream
-    reports for a reading and 250 for a verdict. Each row is read against a human figure.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    <p>The design includes a way to compare the mind's dreams with what is known about human
+    dreams, and no result exists yet. The specification defines a <em>dream battery</em> of
+    sixteen measures. A battery is a fixed set of tests run together, like an exam paper. It is to
+    be run by the examiner, a separate program outside the mind that tests it. The examiner runs
+    it on test copies over simulated nights, where dream content can be read in full. On the
+    running mind only counts are read: how many dreams, how long, how many were held and the
+    nightmare rate. The report type has no field for content.</p>
+    <p>Content is to be coded with the Hall and Van de Castle system, a published scheme for
+    classifying what appears in dream reports. A reading needs at least 100 dream reports and a
+    verdict needs 250. Each row is read against a human figure.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    <p>The table below shows six of the measures. The middle column gives the published human
+    figure, and the last column gives the result the design would at first count as a pass.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Measure</th><th>Human reference</th><th>Starting pass reading</th></tr>
         <tr><td>Recall after a forced waking from a dream window</td><td>vivid recall after 74 to 80% of REM awakenings</td><td>a held dream in 50 to 80%</td></tr>
-        <tr><td>Share of dreams with a waking element</td><td>waking residues in about 50% of dreams</td><td>40 to 80%, with whole-episode replays at most 3%</td></tr>
+        <tr><td>Share of dreams with a waking element</td><td>waking residues in about 50% of dreams</td><td>40 to 80%, with replays of a whole scene at most 3%</td></tr>
         <tr><td>Age of incorporated events</td><td>high at 1 to 2 days, low at 3 to 4, high at 5 to 7</td><td>the same direction over at least 100 dreams</td></tr>
         <tr><td>Threat content</td><td>threatening events over-represented against waking life</td><td>above the days' threat share, and higher after threatening days</td></tr>
         <tr><td>Nightmare rate and rescripting</td><td>weekly in 4 to 10% of people; rehearsal effects of d = 0.85 to 1.24</td><td>healthy copies below one a week; rescripting lowers the rate</td></tr>
-        <tr><td>Generalisation with and without perturbed replay</td><td>dreams proposed to assist generalisation</td><td>the flag stays on only with a held-out gain and no memorisation loss</td></tr>
+        <tr><td>Generalization with and without perturbed replay</td><td>dreams proposed to assist generalization</td><td>the flag stays on only with a held-out gain and no memorization loss</td></tr>
       </table>
     </div>
-    <p>A failed row is a finding used to tune the seed shares, the temperature, the arousal
-    multiplier and the thresholds. It is never a reason to author dream content.</p>
+    <p>A failed row is a finding. It is used to tune the shares of the starting material, the
+    temperature, the arousal multiplier and the thresholds. It is never a reason to author dream
+    content.</p>
     <p>The code that reads the sixteen rows from a test copy's statistics exists, as does the
-    counts-only report. The specification records three open questions: whether perturbed replay
-    gives a held-out gain, whether the REM replay softens reactivity without loss of recall, and
-    whether dream reports can be coded reliably. No battery result has been reported, and this page
-    makes no claim about how the system's dreams compare with people's.</p>
+    counts-only report. The specification records three open questions. The first is whether
+    perturbed replay gives a held-out gain. The second is whether the REM replay softens
+    reactivity without loss of recall. The third is whether dream reports can be coded reliably.
+    No battery result has been reported, and this page makes no claim about how the mind's dreams
+    compare with people's.</p>
 
     <h2>What is built and what is not</h2>
-    <p>One distinction matters when reading the table. The dream parts marked built are tested code, and the built night calls the dream itself after the day's pass and its gates. This has been exercised on a simulated life. The night described in <a href="day-and-night.html">The day and the night</a> does not yet train in its dream windows: the schedule places the two replays, and the training step does not run them. No dream has been produced in a living night, because no living night has been run.</p>
+    <p>This section lists each part and how far along it is. The table gives one row per part.
+    The status column uses three words. Built means code exists and its tests pass. Partial means
+    some of it is built and the rest is written down only. Planned means written down, with no
+    code yet.</p>
+    <p>One distinction matters when reading the table. The dream parts marked built are tested
+    code, and the built night calls the dream itself after the day's pass and its gates, the
+    checks that must pass. This has been exercised on a simulated life. The night described in
+    <a href="day-and-night.html">The day and the night</a> does not yet train in its dream
+    windows. The schedule places the two replays, and the training step does not run them. No
+    dream has been produced in a living night, because no living night has been run. A living
+    night is a night of training on the real system, after a full waking day.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Part</th><th>Status</th><th>What exists</th></tr>
         <tr><td>Memory domain (overview)</td><td>planned</td><td>a summary of its three parts; it requires nothing of its own</td></tr>
-        <tr><td>Lived scene record and day queue</td><td>built</td><td>typed, signed records; ordered replay; ageing of the trace; exclusion of untrusted scenes</td></tr>
+        <tr><td>Lived scene record and day queue</td><td>built</td><td>signed records with a fixed layout; ordered replay; aging of the trace; exclusion of untrusted scenes</td></tr>
         <tr><td>Recall graph: recall, forgetting, what a recall changes</td><td>partial</td><td>activation ranking, spacing, spreading, threshold, familiarity, rival penalty, the store's side of suppression, the open window and its link, versions, in memory only; the act of suppressing and the night's pairing of an opened note are planned</td></tr>
         <tr><td>Reconstruction, feeling as a cue, the night abstraction pass, the memory battery</td><td>planned</td><td>specified</td></tr>
         <tr><td>Learning from experience</td><td>partial</td><td>the lesson note, the drawing rule, lookup by situation and act, decision-time recall, as tested code not yet called by the running loop</td></tr>
         <tr><td>Layered training</td><td>planned</td><td>specified; all numbers are proposals</td></tr>
-        <tr><td>Composition, episodic value and related learning</td><td>planned</td><td>specified</td></tr>
-        <tr><td>Dream cycles and window order; the dream on a copy; no dream content in training</td><td>built</td><td>tested code; the dream itself runs on the experimental core</td></tr>
-        <tr><td>REM replay, perturbed replay, seed shares, the dream record</td><td>partial</td><td>the calmer input and the denoising window exist; the seed draws from the day's residues only; the signed night scene is not yet written</td></tr>
+        <tr><td>Composition, valuing a situation from one scene, and related learning</td><td>planned</td><td>specified</td></tr>
+        <tr><td>Dream cycles and window order; the dream on a copy; no dream content in training</td><td>built</td><td>tested code; the dream itself runs on the experimental core, the first small test build of the soul</td></tr>
+        <tr><td>REM replay, perturbed replay, shares of the starting material, the dream record</td><td>partial</td><td>the calmer input and the denoising window (the window for perturbed replay) exist; the starting material draws from the day's residues only; the signed night scene is not yet written</td></tr>
         <tr><td>Held-dream rule and faster fading</td><td>partial</td><td>the 10-minute rule and the steeper fading exist; keeping a dream by early use is planned</td></tr>
         <tr><td>Nightmare awakening</td><td>partial</td><td>awakening, no repeat, no clamp; the health marker and rescripting are planned</td></tr>
         <tr><td>Dream battery</td><td>partial</td><td>the reader and the counts-only report exist; no results</td></tr>
