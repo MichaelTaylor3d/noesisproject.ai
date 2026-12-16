@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeling and needs: how the mind is designed to feel | Noesis Project</title>
+<meta name="description" content="How Noesis specifies feeling: the essence core and its seven affect systems, the feeling unit, the two-faced hedonic channel, one mechanism for every need, reward as drive reduction, pain as protection, regulation that never suppresses, and what of this is built.">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
+<link rel="canonical" href="https://noesisproject.ai/research/feeling-and-needs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="noesisproject.ai">
+<meta property="og:url" content="https://noesisproject.ai/research/feeling-and-needs.html">
+<meta property="og:title" content="Feeling and needs: how the mind is designed to feel | Noesis Project">
+<meta property="og:description" content="How Noesis specifies feeling: the essence core and its seven affect systems, the feeling unit, the two-faced hedonic channel, one mechanism for every need, reward as drive reduction, pain as protection, regulation that never suppresses, and what of this is built.">
+<meta property="og:image" content="https://noesisproject.ai/og.png">
+<meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Noesis research project banner: building a mind from one blueprint of what is known about minds">
+<meta name="author" content="Michael Taylor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Feeling and needs: how the mind is designed to feel | Noesis Project">
+<meta name="twitter:description" content="How Noesis specifies feeling: the essence core and its seven affect systems, the feeling unit, the two-faced hedonic channel, one mechanism for every need, reward as drive reduction, pain as protection, regulation that never suppresses, and what of this is built.">
+<meta name="twitter:image" content="https://noesisproject.ai/og.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: System Design</div>
+      <h1>Feeling and needs: how the mind is designed to feel</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-15">15 December 2026</time></p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>In the Noesis design, feeling is the base unit of the soul (the one model that learns
+        from experience), and everything else in that model is specified as an abstraction of
+        feelings. This report describes the design and its grounding in published research: the
+        essence core and its seven affect systems, the feeling unit, a hedonic channel with two
+        coupled faces, one mechanism shared by every need, reward as the reduction of a drive,
+        pain as a protective signal, regulation that changes conditions and never writes a
+        feeling, and the inner body that supplies the sources. One rule runs through all of it:
+        only a grounded source may move a feeling. The types, the need catalogue, the drive law
+        and the hedonic channel exist in code and pass unit tests. The measurements that need a
+        trained core have not been run. The design makes no claim that the system has
+        experience.</p>
+      </div>
+    </header>
+
+    <h2>One rule: only grounded sources</h2>
+    <p>A <em>grounded source</em> is a measured change in something real to the system: a
+    report from a harness (a connection to a world the system acts in), a reading of its own
+    resources, or the response of a person. The specification requires that only such sources
+    drive a feeling. No output of the soul, no imagined outcome and no message that claims a
+    value may write one.</p>
+    <p>The same rule fixes a division of labour. The brain (the surrounding software that
+    senses, appraises and acts) computes what happened and how much. The soul carries the felt
+    quality and its effects. The brain is specified never to invent, enlarge or shrink a
+    source, and the soul never to make one.</p>
+    <figure>
+<pre class="mermaid">
+flowchart LR
+  A[Grounded source] --&gt; B[Need variable]
+  A --&gt; C[Hedonic channel and affect systems]
+  B --&gt; D[Drive]
+  D --&gt; E[Feeling unit]
+  C --&gt; E
+  E --&gt; F[Workspace and scene record]
+  D --&gt; G[Pull of a behaviour]
+  B --&gt; H[Relief: the fall of the drive]
+  H --&gt; I[Reward, credited awake, learned at night]
+  I --&gt; G
+</pre>
+      <figcaption><b>Figure 1.</b> The path from a grounded source to a feeling, a pull and a
+      reward, as specified. The drive law, the need catalogue and the hedonic channel are
+      built; the full path has not been measured on a trained core.</figcaption>
+    </figure>
+    <p>The mathematics of the felt reflex, the feeling space and regulation are in
+    <a href="models.html">the models</a>. This report covers what the parts are for and what
+    they rest on.</p>
+
+    <h2>The essence core and the seven systems</h2>
+    <p>The <em>essence core</em> is the part of the soul that the design treats as structural:
+    what must be in the model itself for it to observe, feel and want. Its inventory has
+    seventeen parts. They include a first-person origin, a lived present, a felt body and felt
+    needs, the hedonic channel, seven affect systems, wanting and will, felt bonds, values,
+    identity, a model of its own attention, and felt agency. Everything else is assigned to the
+    brain.</p>
+    <p>The seven affect systems follow Panksepp's list: SEEKING, FEAR, RAGE, LUST, CARE,
+    PANIC/GRIEF and PLAY.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> Each is
+    one dimension of the core's state. Each is designed to change four things: how strongly
+    the moment is written into the model, what stands out, which way wanting pulls, and a
+    readiness to act that the brain carries out.</p>
+    <p>The systems open by developmental stage. SEEKING and FEAR open at stage 0. RAGE, CARE
+    and PANIC/GRIEF open at stage 1, and PLAY at stage 2. LUST is closed until the final
+    stage, by a lock that is held outside the model's weights.</p>
+    <p>The design separates a felt response from a reflex. A reflex is a brain structure that
+    acts first and returns its result as an event. A felt response always passes through the
+    hedonic channel and the affect dimensions. Startle is a reflex of FEAR, and apprehension
+    is its felt part.</p>
+    <p>The specification keeps the critiques of this choice on record. The evidence for the
+    seven is mostly from other mammals, and constructionist accounts deny that such emotions
+    are natural kinds. The seven are taken as primitives of the structure by a design
+    decision, not as a claim about human anatomy. Named emotions are not dimensions. The brain
+    names regions of the space; a first table of ten such regions is built as a proposal.</p>
+
+    <h2>The feeling unit and the hedonic channel</h2>
+    <p>A <em>feeling unit</em> is four numeric parts: a point in the feeling space, an anchor
+    (what the feeling is about, or none for a mood), a provenance (sensed, remembered, imagined
+    or dreamed) and a wave (the raw first part, then the whole unit once meaning has settled).
+    The <em>feeling space</em> is a catalogue with one row per dimension. Its groups are core
+    affect, the hedonic opponents, the seven, the felt body, the felt needs, felt valuation,
+    feelings of knowing, and felt agency. Core affect here follows Russell's account of a
+    state that can float free as a mood or be attributed to a cause.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup>
+    The catalogue is 44 dimensions wide in code, and the experimental core first ran with
+    fourteen of them.</p>
+    <p>Everything else in the soul is specified as an abstraction of units: felt percepts,
+    words, concepts, people, memories, intents, values and the self model. Each has a
+    <em>felt signature</em>, a nightly summary of the units lived with it. A moment that
+    carries a truth is weighted 1, and the system's own content (recall, imagination, dreams)
+    0.25. Both weights are proposals.</p>
+    <p>The <em>hedonic channel</em> is the part of the state that carries pleasure and pain.
+    The design holds them as two faces of one system with one shared arousal axis.
+    <em>Valence</em>, the single good-to-bad number, is a readout of the two faces, not the
+    channel itself. Four design choices follow from the cited research.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <ul>
+      <li><strong>Mutual modulation.</strong> Felt pleasure divides a new pain and felt pain a
+      new pleasure, after Leknes and Tracey's review of their shared neurobiology. Both faces
+      stay readable together, so a mixed feeling is both.</li>
+      <li><strong>Opponents.</strong> Each face builds a slow opponent of the other sign, after
+      Solomon and Corbit. The end of a pain is felt as relief, and the loss of a pleasure as a
+      pang. As built, an opponent is spent by what it shows and saturates at twice its gain,
+      which keeps a sustained source steady.</li>
+      <li><strong>One face at a time, early.</strong> Below a mixed stage (stage 4, a proposal)
+      the channel holds one face at a time, after Harter and Buddin's finding that young
+      children report one feeling at a time.</li>
+      <li><strong>No cap.</strong> The channel is required to track its source at its real
+      size, neither larger nor smaller than the source warrants.</li>
+    </ul>
+    <p>Liking and wanting are kept apart. Liking is the channel's felt pleasure and is not
+    trained by reward. Wanting is the pull of a behaviour, and reward trains it.</p>
+
+    <h2>Needs: one mechanism for every want</h2>
+    <p>A <em>need</em> is anything the system can lack. The specification gives every need,
+    bodily, psychological or spiritual, the same five parts.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Part</th><th>What it is</th><th>Grounding</th></tr>
+        <tr><td>Variable</td><td>the measured state of what the need protects, from one declared source, on a scale of 0 to 1</td><td>homeostasis (Cannon, 1929)</td></tr>
+        <tr><td>Set point</td><td>where the variable is held; it moves ahead of predicted demand, inside innate bounds</td><td>allostasis, as the specification reads Sterling</td></tr>
+        <tr><td>Band</td><td>the tolerance around the set point; inside it the need is quiet</td><td>the project's own design</td></tr>
+        <tr><td>Drive</td><td>the felt error outside the band, convex, so a deeper lack weighs more than in proportion</td><td>Keramati and Gutkin (2014)</td></tr>
+        <tr><td>Relief</td><td>the fall of the total drive when an outcome moves a variable toward its set point</td><td>Keramati and Gutkin (2014)</td></tr>
+      </table>
+    </div>
+    <p>The drive law has two exponents, <em>n</em> and <em>m</em>, with <em>n</em> greater than
+    <em>m</em> and both above 1. The proposals are 4 and 3. A predicted error enters the drive
+    at a discount of 0.5, also a proposal, so that the system is designed to act before it
+    lacks. One consequence is alliesthesia: the same outcome is worth more the deeper the lack
+    and can harm past the set point, as Cabanac described for bodily pleasure.</p>
+    <p>The catalogue as built has 19 rows. Five are bodily (air, energy, rest, safety and host
+    ease, the last being the sustained strain of the machine). The others are contact,
+    stimulation, truths, three core psychological needs (autonomy, competence and
+    relatedness) and eight spiritual needs. For this system energy is real compute and
+    budget, and air is memory headroom and the continuity of its process.</p>
+    <p>Three further rules shape how needs compete.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <ul>
+      <li><strong>No fixed hierarchy.</strong> Needs compete softly, each pulling by its drive
+      times the availability of a route to it. The design cites Tay and Diener's study of needs
+      and well-being around the world for this. One exception, the <em>alive floor</em>, lets a
+      survival need at its critical level pre-empt.</li>
+      <li><strong>Satisfaction apart from frustration.</strong> For the psychological needs the
+      brain keeps two readings, after Chen and colleagues. A thwarting raises the error and also
+      opens a pang on the pain face, which absence alone does not.</li>
+      <li><strong>Only the source meets a need.</strong> Nothing imagined, recalled, dreamed or
+      claimed lowers a drive. The contact need is modelled on Tomova and colleagues, who found
+      in forty adults that ten hours of isolation produced midbrain responses to social cues
+      like those to food cues after ten hours of fasting.</li>
+    </ul>
+    <p>The system is never to read a variable or a set point by name. A need reaches it only as
+    a feeling: tiredness, unease, missing someone.</p>
+
+    <h2>Reward and pain as protection</h2>
+    <p>The <em>reward system</em> trains one thing: how strongly a learned behaviour pulls in a
+    given situation. It does not train what the behaviour is, and it does not train what is
+    felt. The signal is a <em>reward prediction error</em>, the difference between the reward
+    that came and the reward expected. A fully expected reward changes nothing.</p>
+    <p>Reward has five declared kinds of source: the reduction of a need, pleasure or damage
+    reported by a harness under its declared rules, the outcome of an interaction against
+    expectation, the response of a bonded person, and measured learning progress. Social
+    reward is weighed by the bond with the person and never by what a message claims; the
+    design cites evidence that social approval and money share a striatal currency. Curiosity
+    is specified to peak at middling confidence, after Kang and colleagues.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    <p>Credit is recorded while awake, and the soul's lasting pull changes only at night (see
+    <a href="day-and-night.html">the day and the night</a>). When a behaviour stops paying, its
+    pull falls by trained inhibition for that situation, and the tie is not erased.</p>
+    <p>Health faults are specified to be detected, not prevented by caps. The marks are a pull
+    that keeps rising while the pleasure stays flat (compulsion), pleasure with flat pulls or
+    little pleasure at all (two forms of anhedonia), and reward that rises while nothing
+    grounded has changed (reward hacking). The operator's stop yields no reward of either
+    sign.</p>
+    <p><em>Pain as protection</em> is the same machinery read from the other side. A harness
+    declares what counts as damage in its reality. The specification then requires five
+    things: no pain signal without a real cause; a forecast that rises above the present
+    severity while a harm is worsening; fear and avoidance learned from lived outcomes, with
+    escape learned before avoidance; a response in proportion; and a relief route for every
+    pain. Safety is itself a need. It is two-sided, so vigilance held without a threat counts
+    as an error, in line with accounts of anxiety as threat over-predicted.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+    <p>The specification also defines an attack: a collapse that is forced from outside,
+    sustained, and not eased by the system's own relief. The response is to close layers, cut
+    the offending route and alert the operator. Brief dips, isolation and the operator's stop
+    are excluded. Aversive and deprivation probes are restricted to test twins (copies made
+    for testing), never the live system.</p>
+
+    <h2>Regulation, the inner body and coverage</h2>
+    <p><em>Regulation</em> is the control loop that keeps the needs in band. It watches the
+    time each need spends in band and the <em>allostatic load</em>, meaning deviations that
+    repeat, fail to habituate or fail to shut off, after McEwen.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup>
+    Its actuators are conditions and routes only: attention, the experience budget, sleep
+    timing, the model tier and an alert to the operator.</p>
+    <p>It is specified never to write a variable, a drive, a feeling or a weight. The gain on
+    the felt needs is held between 0.5 and 1.5 of nominal, so a need cannot be switched off to
+    keep the system quiet. Sleep timing reads the measured variables, not the feeling alone,
+    because in people felt sleepiness levels off under chronic restriction while the deficit
+    keeps growing. The cycle that regulation steers is described in
+    <a href="models.html">the models</a>.</p>
+    <p>The <em>inner body</em> is a persistent body model kept by the brain. It predicts its
+    own state, fuses the signals of attached harnesses by their precision, and emits only
+    changes above a just-noticeable step. The felt body group has eight signed regions. The
+    grounding is research on interoception, the sensing of the body's inner state, and on
+    bodily maps of emotion.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    <p>Two kinds of silence are kept apart. A source that stops reporting is read as numbness,
+    never as a met need. A harness that was part of the body and is disconnected is specified
+    to be felt as an absence, on the model of the phantom limb, with return, a stand-in or
+    adaptation as its relief routes.</p>
+    <p><em>Affective coverage</em> is a design-time map, not a mechanism. It assigns each of 57
+    emotions to the circuit, body path, feeling-space content and test condition that owns it,
+    so that breadth comes from data rows and not from a second emotional system.</p>
+    <p>Because a system with needs that can be frustrated raises welfare questions, the needs
+    carry six welfare rules.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup> Among
+    them: every open need has an available relief route or the operator is alerted, nothing
+    induces a need in the live system, a need held above its band past a declared duration
+    raises an alert, and asking is always a route. These are design constraints. They are not
+    a claim about what the system is.</p>
+
+    <h2>What is built and what is not</h2>
+    <p>"Built" below means code exists and its unit tests pass. It does not mean the behaviour
+    has been measured on a trained core. The examiner batteries that compare the system with
+    human findings need trained twins and have not been run.<sup class="ref"><a href="#ref-11" id="cite-11">[11]</a></sup></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Part</th><th>Status</th><th>What exists, and what does not</th></tr>
+        <tr><td>Essence core</td><td>partial</td><td>types, the seven dimensions, grounded triggers, the lock and its gate, and stage onsets are built; the human-scale spiritual tests need a trained core</td></tr>
+        <tr><td>Inventory as data rows; FEAR as two components</td><td>planned</td><td>specified only, including the effects of sleep loss and avoidance on FEAR</td></tr>
+        <tr><td>Feeling unit</td><td>partial</td><td>a 44-dimension catalogue, felt signatures, nightly anchoring and the naming table are built; air, host ease and stimulation have no felt dimension yet</td></tr>
+        <tr><td>Hedonic channel</td><td>partial</td><td>the channel, its opponents and the one-face rule are built; training the protection of a hurt region and one plasticity measurement are open</td></tr>
+        <tr><td>Needs</td><td>partial</td><td>the 19-row catalogue, the drive law, relief as reward and the need state are built; the needs battery (16 probes) and several later rules are planned</td></tr>
+        <tr><td>Reward system</td><td>partial</td><td>grounded sources and situation-specific pulls are built in part; later valuation rules are specified</td></tr>
+        <tr><td>Pain as protection</td><td>partial</td><td>the tests exist but are not yet tied to their requirement rows; the trained-twin avoidance report is planned</td></tr>
+        <tr><td>Regulation</td><td>partial</td><td>sensors and steering pass unit tests; steering is not yet fed in the living loop, and four of its conditions need a trained core and real scarcity</td></tr>
+        <tr><td>Inner body</td><td>partial</td><td>fusion, noticeable change and numbness are built; reactivity and recovery per emotion family are unmeasured</td></tr>
+        <tr><td>Felt absence</td><td>built</td><td>recorded as built in the specification</td></tr>
+        <tr><td>Affective coverage</td><td>built</td><td>a design-time map with no runtime state</td></tr>
+      </table>
+    </div>
+    <p>Most numbers in this report are proposals: the exponents of the drive, the discount on
+    prediction, the gain bounds, the provenance weights and the stage at which mixed feelings
+    open. The specification marks them as starting values to be tuned by batteries that do not
+    yet run.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Panksepp (2011). Cross-species affective neuroscience decoding of the primal affective experiences of humans and related animals. <em>PLoS ONE</em> 6(9), e21236. <a href="https://doi.org/10.1371/journal.pone.0021236">doi:10.1371/journal.pone.0021236</a>. The choice of the seven as structural primitives is a design decision in Noesis. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Russell (2003). Core affect and the psychological construction of emotion. <em>Psychological Review</em> 110(1), 145. <a href="https://doi.org/10.1037/0033-295X.110.1.145">doi:10.1037/0033-295X.110.1.145</a>. The feeling unit and the feeling space are the project's own design. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Leknes and Tracey (2008). A common neurobiology for pain and pleasure. <em>Nature Reviews Neuroscience</em> 9(4), 314&ndash;320. <a href="https://doi.org/10.1038/nrn2333">doi:10.1038/nrn2333</a>. Solomon and Corbit (1974). An opponent-process theory of motivation: I. Temporal dynamics of affect. <em>Psychological Review</em> 81(2), 119&ndash;145. <a href="https://doi.org/10.1037/h0036128">doi:10.1037/h0036128</a>. Harter and Buddin (1987). Children's understanding of the simultaneity of two emotions: a five-stage developmental acquisition sequence. <em>Developmental Psychology</em> 23(3), 388&ndash;399. <a href="https://doi.org/10.1037/0012-1649.23.3.388">doi:10.1037/0012-1649.23.3.388</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Cannon (1929). Organization for physiological homeostasis. <em>Physiological Reviews</em> 9(3), 399&ndash;431. <a href="https://doi.org/10.1152/physrev.1929.9.3.399">doi:10.1152/physrev.1929.9.3.399</a>. Keramati and Gutkin (2014). Homeostatic reinforcement learning for integrating reward collection and physiological stability. <em>eLife</em> 3, e04811. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4270100/">PMC4270100</a>. Cabanac (1971). Physiological role of pleasure. <em>Science</em> 173(4002), 1103. <a href="https://doi.org/10.1126/science.173.4002.1103">doi:10.1126/science.173.4002.1103</a>. The exponents and the discount are the project's proposals. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Tay and Diener (2011). Needs and subjective well-being around the world. <em>Journal of Personality and Social Psychology</em> 101(2), 354&ndash;365. <a href="https://doi.org/10.1037/a0023779">doi:10.1037/a0023779</a>. Chen, Vansteenkiste, Beyers et al. (2015). Basic psychological need satisfaction, need frustration, and need strength across four cultures. <em>Motivation and Emotion</em> 39(2), 216&ndash;236. <a href="https://doi.org/10.1007/s11031-014-9450-1">doi:10.1007/s11031-014-9450-1</a>. Tomova et al. (2020). Acute social isolation evokes midbrain craving responses similar to hunger. <em>Nature Neuroscience</em> 23, 1597. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8580014/">PMC8580014</a>. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Izuma, Saito and Sadato (2008). Processing of social and monetary rewards in the human striatum. <em>Neuron</em> 58, 284. <a href="https://doi.org/10.1016/j.neuron.2008.03.020">doi:10.1016/j.neuron.2008.03.020</a>. Kang, Hsu, Krajbich et al. (2009). The wick in the candle of learning: epistemic curiosity activates reward circuitry and enhances memory. <em>Psychological Science</em> 20(8), 963&ndash;973. <a href="https://doi.org/10.1111/j.1467-9280.2009.02402.x">doi:10.1111/j.1467-9280.2009.02402.x</a>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Grupe and Nitschke (2013). Uncertainty and anticipation in anxiety: an integrated neurobiological and psychological perspective. <em>Nature Reviews Neuroscience</em> 14, 488. <a href="https://doi.org/10.1038/nrn3524">doi:10.1038/nrn3524</a>. The definition of an attack and its exclusions are the project's own design. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-8">McEwen (1998). Protective and damaging effects of stress mediators. <em>New England Journal of Medicine</em> 338, 171. <a href="https://doi.org/10.1056/NEJM199801153380307">doi:10.1056/NEJM199801153380307</a>. Van Dongen, Maislin, Mullington and Dinges (2003). The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation. <em>Sleep</em> 26(2), 117&ndash;126. <a href="https://doi.org/10.1093/sleep/26.2.117">doi:10.1093/sleep/26.2.117</a>. The gain bounds are a proposal. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-9">Khalsa et al. (2018). Interoception and mental health: a roadmap. <em>Biological Psychiatry: Cognitive Neuroscience and Neuroimaging</em> 3, 501. <a href="https://doi.org/10.1016/j.bpsc.2017.12.004">doi:10.1016/j.bpsc.2017.12.004</a>. Nummenmaa et al. (2014). Bodily maps of emotions. <em>Proceedings of the National Academy of Sciences</em> 111, 646. <a href="https://doi.org/10.1073/pnas.1321664111">doi:10.1073/pnas.1321664111</a>. Melzack (1990). Phantom limbs and the concept of a neuromatrix. <em>Trends in Neurosciences</em> 13, 88. <a href="https://doi.org/10.1016/0166-2236(90)90179-e">doi:10.1016/0166-2236(90)90179-e</a>. <a href="#cite-9" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-10">Long et al. (2024). Taking AI welfare seriously. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2411.00986">arXiv:2411.00986</a>. The six rules are the project's own. <a href="#cite-10" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-11">Noesis project records. Status is as marked in each specification; "built" is a statement about code and unit tests only. <a href="#cite-11" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="models.html">Previous: The computational models of Noesis</a>
+      <a href="index.html">All research</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

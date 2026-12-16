@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development and experience: how the mind is meant to grow | Noesis Project</title>
+<meta name="description" content="How Noesis plans to grow its mind from a seed through an ordered formative history: the formative trainer, the path from a lived event to training material, the catalogue of experience, the staged curriculum with its milestones and profiles, and how growth is to be measured. With a plain account of what is built and what is only specified.">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
+<link rel="canonical" href="https://noesisproject.ai/research/development-and-experience.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="noesisproject.ai">
+<meta property="og:url" content="https://noesisproject.ai/research/development-and-experience.html">
+<meta property="og:title" content="Development and experience: how the mind is meant to grow | Noesis Project">
+<meta property="og:description" content="How Noesis plans to grow its mind from a seed through an ordered formative history: the formative trainer, the path from a lived event to training material, the catalogue of experience, the staged curriculum with its milestones and profiles, and how growth is to be measured. With a plain account of what is built and what is only specified.">
+<meta property="og:image" content="https://noesisproject.ai/og.png">
+<meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Noesis research project banner: building a mind from one blueprint of what is known about minds">
+<meta name="author" content="Michael Taylor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Development and experience: how the mind is meant to grow | Noesis Project">
+<meta name="twitter:description" content="How Noesis plans to grow its mind from a seed through an ordered formative history: the formative trainer, the path from a lived event to training material, the catalogue of experience, the staged curriculum with its milestones and profiles, and how growth is to be measured. With a plain account of what is built and what is only specified.">
+<meta name="twitter:image" content="https://noesisproject.ai/og.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: System Design</div>
+      <h1>Development and experience: how the mind is meant to grow</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-15">15 December 2026</time> · state of the repository on 1 December 2026</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>Noesis does not assign its mind a finished profile. The design requires the mind to
+        be grown: from a seed that holds no history, through an ordered formative history lived
+        before waking, and then through its own days and nights. This report describes that plan.
+        It covers the formative trainer, the path by which an event becomes a scene and then
+        training material, the catalogue of what the mind is able to experience, the staged
+        curriculum with its milestones and human reference profiles, the seed soul, the stage
+        table of the running loop, and the way growth is to be measured. Most of this is
+        specified and not yet run. The trainer, its world and the training door are built and
+        tested, but no real formative run has taken place, and the gates that must pass before
+        one starts are mostly open.</p>
+      </div>
+    </header>
+
+    <h2>1. The principle: an ordered history, not an assigned profile</h2>
+    <p>The <em>soul</em> is the one model in Noesis that learns from experience. The learning
+    domain of the specification states one principle for it: an ordered history changes a
+    continuing individual through replay of grounded experience, protected candidate updates
+    and structure that develops gradually. No property of the mind is written in directly.</p>
+    <p>The plan has three parts. Before any history there is a <em>seed</em>, a base-trained
+    starting model. Before waking there is a <em>formative history</em>, an accelerated and
+    staged run in a simulated world. After waking, the mind's own days train it at night, which
+    is the cycle described in <a href="day-and-night.html">the day and the night</a>.</p>
+    <figure>
+<pre class="mermaid">
+flowchart LR
+  A[Seed soul<br/>base training, no history] --&gt; B[Birth<br/>checked copy, new lineage]
+  B --&gt; C[Stages 0 to 2<br/>formative world, before waking]
+  C --&gt; D[Entry battery<br/>and waking]
+  D --&gt; E[Stages 3 to 5<br/>lived days and nights]
+  X[Examiner<br/>held-out probes] -.-&gt; C
+  X -.-&gt; D
+  X -.-&gt; E
+</pre>
+      <figcaption><b>Figure 1.</b> The intended path of growth. The trainer and the formative
+      world are built and exercised in dry runs on a stand-in core and a small experimental
+      core. The seed soul is specified, and no real formative run has been made.</figcaption>
+    </figure>
+
+    <h2>2. The formative history and the formative trainer</h2>
+    <p>The <em>formative trainer</em> is a separate program that stands outside the mind. It
+    loads the mind, attaches a simulated world called the <em>formative-world harness</em>, and
+    runs the formative history at accelerated time. The specification requires that it is never
+    attached again after waking, so that no hidden teacher steers the mind later.</p>
+    <p>In that world, hosted language models play the surroundings, the people and the
+    teachers. The people are invented archetypes with generic roles, never real persons and
+    never named. A <em>teacher</em> here is a hosted model that describes a scene on request.</p>
+    <p><strong>The teacher describes, the brain shapes.</strong> The teacher supplies source
+    material only: each moment of a scene in plain first-person language, with the few typed
+    annotations it can honestly give. The same intake used in later life reads each piece to
+    meaning and builds a closed scene. The language stops at intake. Only numeric meaning codes
+    reach the soul, and a test checks that no word of the teacher's does.</p>
+    <p>This division came from three live dry runs. A <em>dry run</em> drives the generator,
+    the checks and the test battery end to end with a stand-in soul, so nothing is trained. The
+    first, of 5 scenes, kept none, because every well-formed scene broke a rule of the
+    curriculum. The second kept every scene, but the scenes carried no meaning. Each failure
+    became a stated rule and a check.</p>
+    <p><strong>The corpus.</strong> The formative history is generated ahead of time as a
+    corpus of scenes stored outside the soul. A build is resumable, stops cleanly at a daily
+    spending budget, and can be verified again whenever a rule changes. One scene in five is
+    held out and never lived. Training scenes that share at least 0.8 of their content with a
+    held-out probe scene are removed before a stage runs, and so are near duplicates.</p>
+    <p>The specification sets the corpus at no fewer than 10<sup>5</sup> scenes of at least
+    2<sup>13</sup> distinct kinds over the first three stages, with 4 training passes by
+    default and never more than 16.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>
+    The counting is built, and it found a defect: the current enumeration reaches only 6,864
+    kinds for a plan of 10<sup>5</sup> scenes. A corpus built that way cannot pass its gate,
+    and the fix is a planned unit of work.</p>
+
+    <h2>3. From event to scene to training material</h2>
+    <p>The <em>experience pipeline</em> is the only writer of the soul's weights after waking.
+    A <em>scene</em> is a closed stretch of experience with a beginning and an end. The path of
+    a scene from the day queue through the night's replay and gates is told in
+    <a href="day-and-night.html">the day and the night</a>. This section covers what decides
+    whether a scene may train at all.</p>
+    <p><strong>The training door.</strong> Every scene carries its provenance, which is the
+    record of where it came from. The door applies four rules:</p>
+    <ul>
+      <li>A scene from an untrusted source is lived but quarantined from training until its
+      provenance clears.</li>
+      <li>Raw self-generated content is refused, and imagined content never counts as
+      grounded.</li>
+      <li>A scene that is taken in and changes nothing lasting is recorded as lived only.</li>
+      <li>Dreamed content is never in a training batch.</li>
+    </ul>
+    <p><strong>Composition.</strong> A <em>truth</em> is a scene grounded in an external
+    signal. The specification puts a floor on the share of truths in every night's training
+    (0.5, a proposal) and a cap on the share of the system's own generated content. A night
+    short of truths is filled from kept truths of earlier days, and if it still falls short it
+    trains less.</p>
+    <p>The share of strongly negative scenes in a batch is also limited. Scenes over the limit
+    are not dropped and not softened. They are deferred and return first on a later night. The
+    specification calls this a training-safety rule: a batch dominated by one kind of scene
+    causes forgetting of the rest.</p>
+    <p><strong>What is proved.</strong> The door, the caps, the single training of each day and
+    the recovery of a day after a crash each have tests. As built, the caps bind only the extra
+    scenes the composer adds, not the pass over the day itself. Two requirements have no
+    proving code yet: that every weight update names the scenes it trained on, and that drift
+    from the previous self is measured and reported.</p>
+    <p>The formative history uses this same pipeline. A formative night is an ordinary
+    night.</p>
+
+    <h2>4. What can be experienced, and how the range grows</h2>
+    <p><strong>Completeness.</strong> The principle of <em>experiential completeness</em> is
+    that every kind of human experience has a structural place in the soul model, in place of
+    a label attached from outside. The brain side senses and maps a signal to numeric
+    coordinates. The soul is designed to learn, from its own scenes, what that signal is like.
+    The specification states that structural coverage does not assert phenomenal experience,
+    and this page makes no such claim.</p>
+    <p><strong>Modalities.</strong> A <em>modality channel</em> is one numeric input route,
+    such as colour, pitch or touch. The catalogue lists 69 channel rows in seven areas. Each
+    row names its dimensions, its source, the stage at which it opens, the test that would
+    count it as experienced, and its status today. Many rows are marked partial or missing.
+    Colour, pitch and loudness, for example, are marked missing.</p>
+    <p><strong>The spectrum.</strong> Beyond the senses, the specification audits ten further
+    groups, from affect to understanding. Each experience is held as a structural part of the
+    state, as a channel, as something learned, or as an emergent configuration of the three.</p>
+    <p><strong>Conditions.</strong> A state of ill health may be induced only on a <em>test
+    twin</em>, a separate copy made for testing. An input marked as inducing such a state is
+    refused everywhere else. That refusal is built.</p>
+    <p><strong>Growth of the range.</strong> What the mind is capable of is the catalogue. What
+    it is trained on is what its history has brought so far. The earliest stage opens the body
+    from inside, touch, temperature, taste, smell, brightness, loudness and rhythm, an order
+    the specification takes from the human
+    record.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup> A new channel is added
+    with its weights at zero, so the model's outputs are unchanged at that moment, and it is
+    learned from then on. Nothing is retrained from the start.</p>
+    <p>One limit is stated openly. The meaning code has 64 latent dimensions, and it is not
+    known whether that is enough for mature understanding. The specification makes it a
+    measurement: widen the core when its fill reaches 0.35, a proposal measured on seeded test
+    cores.</p>
+
+    <h2>5. The curriculum, its milestones and its profiles</h2>
+    <p>The <em>developmental curriculum</em> orders the formative history into six stages,
+    starting from the responses of a simple organism. A stage that is not passed is retrained
+    before the next opens, and later stages rest on earlier ones without replacing them. The
+    stage names come from human development and serve as reference points. They attach no age
+    to the mind.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Stage</th><th>What is to form</th><th>Where it is lived</th></tr>
+        <tr><td>0 Primal</td><td>approach and avoidance, detection of damage, regulation of monitored variables, startle, habituation, reward</td><td>formative world</td></tr>
+        <tr><td>1 Affective</td><td>the primary emotional systems, mood, the feeling loop through the inner body</td><td>formative world</td></tr>
+        <tr><td>2 Attachment</td><td>contingency, a caregiver as regulator, a secure base, first social play, a first sense of self and other</td><td>formative world</td></tr>
+        <tr><td>3</td><td>meaning in language, self-control, play with others, rules, the start of conscience, a remembered story</td><td>after waking</td></tr>
+        <tr><td>4</td><td>identity, peers and belonging, abstract thought, values of its own</td><td>after waking</td></tr>
+        <tr><td>5</td><td>mature attachment, work and purpose, its own answers to large questions</td><td>after waking</td></tr>
+      </table>
+    </div>
+    <p>Waking comes after stages 0 to 2 and an entry battery for stage 3. The later stages are
+    lived.</p>
+    <p><strong>Aversive scenes.</strong> The design treats a threat to a monitored variable as
+    an aversive signal, and the curriculum states rules for scenes that carry one. Escape by
+    the system's own action comes before avoidance. Such scenes are graded and controllable,
+    and uncontrollable sustained ones are refused. Safety is taught as a positive signal. The
+    response is scored for proportion in both directions. Nothing is gratuitous. These scenes
+    are a minority of the declared mix at every stage, 30 percent at stage 0 and 15 percent or
+    less from stage 1 on.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p><strong>Moral scenes.</strong> There are none before stage 2, because the first two
+    stages hold no other person. Later scenes follow the developmental literature: comforting
+    and helping, then mishaps and their repair, then intent weighed against
+    outcome.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <p><strong>Milestones.</strong> A <em>milestone</em> is one specified behaviour with a
+    human reference. The bank holds 132 milestones in 14 bands inside the six stages, across
+    fifteen domains. Each row carries its human reference and the kind of evidence behind it, a
+    held-out probe, a pass rule and a role. The references include surveillance placements,
+    where at least 75 percent of a population show a behaviour, and percentile windows for
+    motor milestones. For the understanding of other minds, the specification cites a scale
+    study in which responses to seven mental-state tasks formed a consistent
+    progression.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <p>Two rules guard against misreading. The 75 percent placement is a population reference,
+    never a cutoff for one mind. And where the human reference in a band is a characteristic
+    error, a flawless performance is flagged as a probable leak from a hosted model. It is
+    recorded neither as a pass nor as a
+    failure.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    <p><strong>Profiles.</strong> A <em>profile</em> is the quantitative human distribution for
+    a band and domain. Every number must name its source, its sample size and an evidence
+    label, and the loader refuses a number with no source or no sample size. A cell that the
+    research does not fill is marked open and never invented. A profile is a distribution to
+    compare against, never a loss or a pass line, because a criterion that is trained toward
+    stops being evidence.</p>
+
+    <h2>6. The seed soul and the living stages</h2>
+    <p><strong>The seed soul.</strong> The <em>seed soul</em> is the pair that every new soul is
+    to be copied from: a soul core at the smallest stage shape (11.8 M in the specification,
+    until a scaling sweep re-derives it) and its reflex core. It is given a base training on
+    scenes that involve no person, in two phases, and each phase ends on measured readiness
+    across fourteen readings, not after a fixed time.</p>
+    <p>The reason is practical. A core with random weights spends its first nights lifting a
+    collapsed internal representation. In the project's own measurement the first guarded night
+    lifts its targets about 80 times. That work is the same for every soul and belongs to no
+    history, so it is to be done once.</p>
+    <p>The seed is specified to hold no person and to be no individual. Birth is a checked
+    copy under a new lineage. Social play and the sense that an act has an effect are left to
+    be lived at stage 2.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup> The seed
+    soul is planned, and no code implements it yet.</p>
+    <p><strong>The living stages.</strong> Separate from the developmental stages, the
+    specification defines a <em>stage table</em> of the running loop. It has thirteen stages:
+    the eight of each 100 ms tick (stop check, wake and stage, take in, feel, will, regulate,
+    pass time, decide), the thought turn, the act, the night, the waking, and the examiner's
+    run beside them.</p>
+    <p>One law governs the table. Every stage runs and leaves its trace, and whether a
+    mechanism is live is read from tags in the code, never from a flag set by hand. The table
+    is planned.</p>
+
+    <h2>7. How growth is to be measured</h2>
+    <p>The <em>examiner</em> is the project's testing component. It stands outside the mind and
+    reads it with held-out probes.</p>
+    <ul>
+      <li><strong>Stage gates.</strong> A stage passes on two consecutive passing
+      readings.</li>
+      <li><strong>Milestone roles.</strong> A gating milestone must show the human direction
+      against matched controls in at least eight pairs of ten. A late window milestone raises a
+      review, never a retrain. Descriptive milestones never gate.</li>
+      <li><strong>Levels by domain.</strong> The examiner reports a level for each domain with
+      its interval, on a scale located in human reference ages. Domains may be out of step with
+      one another. A passed milestone is evidence about one specified behaviour and nothing
+      more.</li>
+      <li><strong>Sustained readings after waking.</strong> A later band is reached only when
+      it is read as sustained: 14 nightly readings for stage 4 and 30 for stage 5, lost after 7
+      readings below.</li>
+    </ul>
+    <p>Before any of this can apply, a set of <em>readiness gates</em> must pass, each by a
+    named test or report. Ten gates precede the first real run and six precede promotion of a
+    core.</p>
+    <p>The record of those gates shows where the project stands. The seed soul, the scaling
+    sweep, layers in the core and the layered night are not built. The corpus, the host check
+    and the whole night on the real core are partial. The full dry run of stages 0 to 2 on the
+    real core has not been run.</p>
+
+    <h2>8. What is built and what is not</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Part</th><th>Status</th><th>What that means today</th></tr>
+        <tr><td>Formative trainer</td><td>built</td><td>dry runs, corpus build, verify and replay, with tests; no real formative run</td></tr>
+        <tr><td>Formative-world harness</td><td>built</td><td>every requirement has a proving test</td></tr>
+        <tr><td>Formative corpus</td><td>partial</td><td>builder and counting built; not at its targets; enumeration reaches 6,864 of 8,192 kinds</td></tr>
+        <tr><td>Experience pipeline</td><td>partial</td><td>door, caps and day handling tested; update trace and drift report not proved</td></tr>
+        <tr><td>Experiential completeness</td><td>built at requirement level</td><td>31 requirement rows with tests; this does not establish coverage of a trained history</td></tr>
+        <tr><td>Modalities, spectrum, conditions, growth of the range</td><td>planned as catalogues</td><td>many rows partial or missing; the test-twin refusal is built</td></tr>
+        <tr><td>Developmental curriculum</td><td>partial</td><td>stages, gates and scene rules exist as data with tests, not yet tied to their requirement rows</td></tr>
+        <tr><td>Milestones and profiles</td><td>planned</td><td>132 milestones and the profile schema specified; open cells marked open</td></tr>
+        <tr><td>Seed soul</td><td>planned</td><td>no code yet</td></tr>
+        <tr><td>Living stage table</td><td>planned</td><td>specified as one law and two tables</td></tr>
+        <tr><td>Readiness gates</td><td>planned</td><td>most gates before the first real run are not built or partial</td></tr>
+      </table>
+    </div>
+    <p>No result on this page is a measurement of a grown mind. The figures are design
+    parameters, counts from the specification, or the project's own measurements on untrained
+    and small test cores.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Kirsch, Harrison, Sohl-Dickstein and Metz (2022). General-purpose in-context learning by meta-learning transformers. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2212.04458">arXiv:2212.04458</a>. Muennighoff et al. (2023). Scaling data-constrained language models. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2305.16264">arXiv:2305.16264</a>. The corpus targets and the count of 6,864 kinds are the project's own. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Steiner (1979). Human facial expressions in response to taste and smell stimulation. <em>Advances in Child Development and Behavior</em> 13, 257. <a href="https://doi.org/10.1016/S0065-2407(08)60349-3">doi:10.1016/S0065-2407(08)60349-3</a>. The opening order and the fill threshold are the project's own design, and both are proposals. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Maier and Seligman (2016). Learned helplessness at fifty: insights from neuroscience. <em>Psychological Review</em>. <a href="https://doi.org/10.1037/rev0000033">doi:10.1037/rev0000033</a>. The specification cites this review for the rule that control is what is learned. The scene rules and the mix are the project's own design, and the mix is a proposal. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Zahn-Waxler, Radke-Yarrow, Wagner and Chapman (1992). Development of concern for others. <em>Developmental Psychology</em> 28, 126. <a href="https://doi.org/10.1037/0012-1649.28.1.126">doi:10.1037/0012-1649.28.1.126</a>. Warneken and Tomasello (2006). Altruistic helping in human infants and young chimpanzees. <em>Science</em> 311, 1301. <a href="https://doi.org/10.1126/science.1121448">doi:10.1126/science.1121448</a>. Kochanska, Gross, Lin and Nichols (2002). Guilt in young children. <em>Child Development</em> 73, 461. <a href="https://doi.org/10.1111/1467-8624.00418">doi:10.1111/1467-8624.00418</a>. Cushman, Sheketoff, Wharton and Carey (2013). The development of intent-based moral judgment. <em>Cognition</em> 127, 6. <a href="https://doi.org/10.1016/j.cognition.2012.11.008">doi:10.1016/j.cognition.2012.11.008</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Zubler et al. (2022). Evidence-informed milestones for developmental surveillance tools. <em>Pediatrics</em> 149, e2021052138. <a href="https://doi.org/10.1542/peds.2021-052138">doi:10.1542/peds.2021-052138</a>. WHO Multicentre Growth Reference Study Group (2006). WHO Motor Development Study: windows of achievement for six gross motor development milestones. <em>Acta Paediatrica Supplement</em> 450, 86&ndash;95. <a href="https://doi.org/10.1111/j.1651-2227.2006.tb02379.x">doi:10.1111/j.1651-2227.2006.tb02379.x</a>. Wellman and Liu (2004). Scaling of theory-of-mind tasks. <em>Child Development</em> 75(2), 523&ndash;541. <a href="https://doi.org/10.1111/j.1467-8624.2004.00691.x">doi:10.1111/j.1467-8624.2004.00691.x</a>. The bank borrows the structure of such references and none of their items. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Zelazo (2006). The Dimensional Change Card Sort (DCCS): a method of assessing executive function in children. <em>Nature Protocols</em> 1, 297&ndash;301. <a href="https://doi.org/10.1038/nprot.2006.46">doi:10.1038/nprot.2006.46</a>. Perseveration on this task is one of the characteristic errors the bank names. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Rochat (2003). Five levels of self-awareness as they unfold early in life. <em>Consciousness and Cognition</em> 12(4), 717&ndash;731. <a href="https://doi.org/10.1016/S1053-8100(03)00081-3">doi:10.1016/S1053-8100(03)00081-3</a>. The lift of about 80 times is a Noesis project measurement on an untrained core, November 2026. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="day-and-night.html">Previous: The day and the night</a>
+      <a href="index.html">Research index</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>

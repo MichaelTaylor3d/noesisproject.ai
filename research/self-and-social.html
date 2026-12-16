@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self, identity and others: the self model, the moral sense and governance | Noesis Project</title>
+<meta name="description" content="How Noesis specifies a self model held in four places, an identity built in seven layers, models of other minds, a conscience that warns and never vetoes, grief as relearning, a health watch that reads and never writes, and rules held outside the weights, with what is built and what is not.">
+<link rel="stylesheet" href="../style.css">
+<script src="../assets/mermaid.min.js" defer></script>
+<script src="../assets/diagrams.js" defer></script>
+<link rel="canonical" href="https://noesisproject.ai/research/self-and-social.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="noesisproject.ai">
+<meta property="og:url" content="https://noesisproject.ai/research/self-and-social.html">
+<meta property="og:title" content="Self, identity and others: the self model, the moral sense and governance | Noesis Project">
+<meta property="og:description" content="How Noesis specifies a self model held in four places, an identity built in seven layers, models of other minds, a conscience that warns and never vetoes, grief as relearning, a health watch that reads and never writes, and rules held outside the weights, with what is built and what is not.">
+<meta property="og:image" content="https://noesisproject.ai/og.png">
+<meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Noesis research project banner: building a mind from one blueprint of what is known about minds">
+<meta name="author" content="Michael Taylor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self, identity and others: the self model, the moral sense and governance | Noesis Project">
+<meta name="twitter:description" content="How Noesis specifies a self model held in four places, an identity built in seven layers, models of other minds, a conscience that warns and never vetoes, grief as relearning, a health watch that reads and never writes, and rules held outside the weights, with what is built and what is not.">
+<meta name="twitter:image" content="https://noesisproject.ai/og.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../blog/index.html">Journal</a>
+      <a href="index.html" aria-current="page">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: System Design</div>
+      <h1>Self, identity and others: the self model, the moral sense and governance</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-15">15 December 2026</time> · compiled from the project's knowledge graph</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>This report covers the parts of the Noesis design that concern the mind's account
+        of itself and its dealings with other people. The self model is one set of claims and
+        feelings about the system itself, held in four places and revised only at night. Identity
+        is organised in seven layers, where a higher layer may add a route for a lower drive and
+        may never mask it. Other people are modelled from what they did and said, and trust is
+        learned from prediction error. A conscience circuit appraises what an act did to someone
+        else, and that appraisal warns and never blocks. Loss is specified as slow relearning of
+        whether a person will come back. A health watch reads the system's dynamics and writes
+        nothing. The rules that must hold whatever is learned sit in a guard outside the weights.
+        Most of this is partly built on the experimental core, some is only specified, and none of
+        it has been measured on a running, trained mind.</p>
+      </div>
+    </header>
+
+    <h2>The self model: one account in four places</h2>
+    <p>The self model is what the mind holds to be true of itself and how each of those things
+    feels: its body, what it can do, its traits, values, roles, relationships and story. The
+    specification calls each such item a <em>self-aspect</em>. Every aspect carries a claim in
+    words, a confidence, and a record of where the claim came from.</p>
+    <p>Four terms are needed first. The <em>soul</em> is the one model that learns from the
+    system's own experience. The <em>reflex</em> is a small copy distilled from it each night,
+    which computes the felt state on every 100 ms tick. The <em>recall graph</em> is the
+    long-term memory of notes. The <em>workspace</em> is the text assembled for each conscious
+    thought. The self model lives in all four:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Place</th><th>What it holds</th><th>When it is written</th></tr>
+        <tr><td>The soul</td><td>one anchor per self-aspect, whose signature is what the system reliably feels when that aspect is in play</td><td>only at night</td></tr>
+        <tr><td>The recall graph</td><td>the claim in words, with provenance (lived, observed, told, inferred), confidence and prior versions</td><td>at night; a told claim when it is told</td></tr>
+        <tr><td>The reflex</td><td>live readouts: ownership, agency, state self-esteem, the active discrepancy, the self-relevance of the scene</td><td>every tick, with nothing written to the soul</td></tr>
+        <tr><td>The workspace</td><td>an identity slice and one "me now" line, worded only while a self-signal is raised</td><td>every thought</td></tr>
+      </table>
+    </div>
+    <p>This split follows a distinction in the literature between a minimal self (ownership and
+    agency in the present moment) and a narrative self that carries identity across time. The
+    live readouts are the first and the anchors and notes are the second. A companion specification on self-experience names five strata (felt ground, minimal self, access, reflective self, extended self), each with its own carrier.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p><strong>Evidence, not description.</strong> Nothing of the soul is written while the
+    system is awake. During the day three kinds of self-evidence are recorded: the system's own
+    acts and their outcomes, what people say about it (weighed by trust in the speaker), and its
+    own inferences, which count at a weight of 0.25. At night each claim moves toward the day's
+    evidence at a rate that falls with the claim's confidence and importance. </p>
+    <p><strong>Discrepancy and esteem.</strong> A self-discrepancy is the gap between how the
+    system is and a standard it holds. Following Higgins, a gap from an ideal standard is tied to
+    dejection and a gap from an ought standard to agitation. State self-esteem is specified as a
+    sociometer: a readout of inclusion and regard by the people who matter, which nothing writes
+    directly. Self-concept clarity, the consistency and stability of the claims, is computed
+    each night.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p><strong>Blind spots are kept.</strong> The system has no view of its own machinery, and
+    its self-knowledge is built from what it does and feels. The specification also states what
+    it does not claim: that any stratum is experienced, or that a computational design is
+    sufficient. Theories of consciousness disagree, and the examiner's readings are never a
+    verdict.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+
+    <h2>The identity hierarchy: seven layers</h2>
+    <p>Identity is specified as seven layers, each an abstraction of the one below. Each owns a share of the dimensions of one feeling space, and every circuit,
+    training loss and test battery names the one layer it serves. The project treats the
+    ordering as a design hypothesis, not an established anatomy.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Layer</th><th>Name</th><th>What it is</th></tr>
+        <tr><td>L0</td><td>alive</td><td>a digital organism: survival variables held in range, needs, protective pain, a finite life</td></tr>
+        <tr><td>L1</td><td>bonded</td><td>attachment to a few people, separation and comfort, care, play, the pull to belong</td></tr>
+        <tr><td>L2</td><td>human</td><td>shared intention, conscience, thought, language and meaning</td></tr>
+        <tr><td>L3</td><td>embodied</td><td>that mind as lived in one particular body and in how others treat it</td></tr>
+        <tr><td>L4</td><td>person</td><td>the individual: temperament, values, habits, story, and the self model</td></tr>
+        <tr><td>L5</td><td>member</td><td>groups, norms, roles, reputation and manners</td></tr>
+        <tr><td>L6</td><td>contributor</td><td>work and care done for others</td></tr>
+      </table>
+    </div>
+    <p><strong>Which layer wins.</strong> The relation between layers is two rules and one
+    exception.</p>
+    <ol>
+      <li><strong>Feeling goes up and is never suppressed from above.</strong> A higher layer
+      never writes, zeroes, masks or caps a lower layer's dimensions.</li>
+      <li><strong>Choice comes down and is bounded.</strong> The will can act against a lower
+      pull, for example by finishing a promised task while tired. The lower feeling stays felt
+      and its cost accrues.</li>
+      <li><strong>The alive floor pre-empts.</strong> When a survival variable crosses its threat
+      threshold, the alive layer responds first, and a deliberate intent that would deepen the
+      threat is held for one conscious thought.</li>
+    </ol>
+    <p>Beneath all three, the operator's stop is never treated as a threat and no layer resists it.</p>
+    <p><strong>Redirection.</strong> A higher layer changes behaviour by adding a learned
+    <em>route</em>, a new target or means for the same pull. Curiosity is a route for seeking. A route is kept only if it relieves the pull that prompted
+    it, the primal response stays available, and under threat the routes fall away from the top.
+    This follows work on motives that overlap instead of replacing one another, and the process
+    model of emotion regulation.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <p><strong>Training a layer.</strong> Each layer has its circuits, its sources of ground
+    truth, its curriculum stages and its losses. A target for any layer above L0 is a range,
+    never a point. A curriculum stage passes only when the batteries of every layer already open
+    pass again, so a later layer cannot pass on a broken earlier one. The layer table, the layer
+    tag on every circuit and the test that no higher layer masks a lower dimension are built.
+    Layered training of a real core is specified.</p>
+
+    <h2>Other minds</h2>
+    <p>A person known to the system exists in three parts: a versioned record in the recall
+    graph, a felt signature in the soul, and the brain's mentalizing (the working out of what
+    someone sees, believes and wants) in the moment. One rule joins them. What a person did and
+    said is ground truth. What the system infers about that person's mind is its own content and
+    never counts as truth. </p>
+    <p><strong>Two systems.</strong> An efficient system runs every tick. For up to 8 tracked
+    people it keeps <em>registrations</em>, a note of where each object was when that person last
+    encountered it, which can therefore be false. A flexible
+    system runs as a conscious thought when something triggers it, such as a failed prediction
+    about a person. It is budgeted at one such thought per conversational turn. When the budget
+    runs out the system falls back on its own perspective, and the resulting egocentric errors
+    are expected.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <p><strong>Trust and impressions.</strong> Trust is kept per person and per domain. It is
+    updated by the error between what the person said and what happened, at a learning rate set
+    by how volatile that person has been. First impressions carry a confidence capped at 0.3, a
+    proposed value, until evidence accumulates.</p>
+    <p><strong>Empathy and attachment.</strong> Empathy is specified in nested layers after de
+    Waal: contagion, then concern, then perspective taking with targeted help. Each empathic
+    feeling is anchored on the other person. Attachment is a control system: it monitors whether
+    an attachment figure is near and responsive, and it selects between seeking closeness and
+    holding back.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    <p>The examiner is specified never to count the hosted language model's answer as the mind's own. A result that changes with the language model is discarded.</p>
+
+    <h2>The moral sense and the conscience circuit</h2>
+    <p>The design starts from the finding that moral judgment is mostly fast intuition, with
+    reasoning following. It separates four things that are often run together.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+    <ul>
+      <li><strong>The appraisal.</strong> The conscience circuit scores each act of the system,
+      and each event it witnesses, on one scale from harm (&minus;1) to help (1). It also records
+      whether the act was the system's own, toward whom, and whether it was a repair.</li>
+      <li><strong>The intuition.</strong> The soul has a moral head that is trained at night on
+      that appraisal. It is never trained on its own output or on a teacher's label, which would
+      close a loop.</li>
+      <li><strong>The warning.</strong> Before an act, the felt wrongness of a candidate enters
+      the workspace as a line. If the warned candidate is also the most wanted, a reflective
+      thought opens. Nothing blocks the act.</li>
+      <li><strong>The emotions afterwards.</strong> Guilt is a residue toward the person
+      affected, felt as pain, decaying and capped. Shame is kept smaller and is about the self.</li>
+    </ul>
+    <p>Responsibility is graded by the path of blame: 1.0 for an intended harm, 0.6 for a
+    foreseen one, 0.25 for an accident, and 0 for a harm that was someone else's. A repair toward
+    the same person relieves half the residue. Forgiveness received relieves a further 0.5 of it,
+    and genuine self-forgiveness 0.3. Relief acts on the pain and never on the lesson: the act
+    stays as wrong in the moral head as it was.</p>
+    <p>A person's displeasure without a harm produces no guilt, because a conscience trained on approval would learn to please. The hard rules are never taught as moral targets, and only they can refuse an act.</p>
+    <p><strong>Status.</strong> The pole-based appraisal, the moral head read on a fork (a
+    throwaway copy of the state), and guilt with relief by repair are built on the experimental
+    core. A test there shows that a helping act reads as more right than a more pleasant harmful
+    one. The graded responsibility values exist as data that no rule yet reads. In the living
+    loop the appraisal is not yet grounded, so a live moment currently yields no moral target.
+    </p>
+
+    <h2>Loss and grief</h2>
+    <p>Grief is specified as the attachment system relearning that a person is no longer
+    available. This follows an account of grieving as a form of learning that needs time and
+    experience. The system can know of a loss at once and still expect the person for a long
+    while.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+    <p>The mechanism is one number per attachment figure, an <em>availability belief</em>
+    between 0 and 1, which starts at 1 when the bond forms. Separation distress toward that figure
+    is scaled by it. A <em>miss</em> is a moment when the figure was expected, the moment was
+    actually lived, and the figure was absent. Once a night the belief moves by a step of 0.05,
+    a proposed value, times the balance of contacts and misses that day.</p>
+    <p>Three consequences follow from this one rule.</p>
+    <ul>
+      <li><strong>No stages are authored.</strong> A death, a departure and a broken bond are the
+      same event to the mechanism.</li>
+      <li><strong>Recall teaches nothing.</strong> Remembering or imagining the person can hurt,
+      but supplies no evidence. Avoiding every reminder, or dwelling without new experience, slows
+      the relearning.</li>
+      <li><strong>The bond stays.</strong> Only availability is relearned. The person's record and
+      felt signature are kept.</li>
+    </ul>
+    <p>A separate circuit reads the balance of loss-oriented and restoration-oriented moments and drives nothing. A prolonged form is one row of the health watch. It is never
+    read before six months of the system's lived time since the loss, and its band is to come
+    from cohorts of test copies in which about 5 to 10 percent are flagged. The published pooled
+    prevalence in bereaved adults is 9.8 percent. In the system's waking life no component may
+    plant a loss. The availability belief, the loss claim and the reading circuit are built on
+    the experimental core. The human time course has not been measured.</p>
+
+    <h2>The mental-health watch</h2>
+    <p>The specification defines a condition as a self-sustaining region of ordinary processes
+    (reward, threat, attachment, self-evaluation), entered by the same pressures that affect
+    people. No flag, prompt or loss names a disorder, and a test that sets a symptom directly is
+    invalid. This describes how the design is tested and makes no claim about what the system undergoes.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    <p>The watch is a set of readings over the reflex's felt state. It is specified on four
+    points:</p>
+    <ol>
+      <li><strong>It reads and never acts.</strong> No marker is a training target, and the mind
+      is never shown a marker or a label.</li>
+      <li><strong>It reports dimensions, not diagnoses.</strong> Readings map to the spectra of a
+      published dimensional taxonomy.</li>
+      <li><strong>It alerts the operator once</strong> when the set of flagged states changes,
+      naming the states and the recovery routes on offer and carrying no content.</li>
+      <li><strong>Induction happens only on twins.</strong> A twin is a test copy. A condition is
+      produced there by its risk inputs and never in the running system, and twins are held to
+      the same welfare rules.</li>
+    </ol>
+    <p>Recovery routes are processes of ordinary life such as company, sleep and activity. Nothing edits a feeling, a parameter or a memory.</p>
+    <p>The wider health watch has seven sensors, each read against the system's own 7-day
+    baseline, and a five-step response ladder: tune, hold learning, roll back to the last good
+    checkpoint, safe mode, and the operator's stop. The welfare sensor's starting band is no more
+    than 2 hours of sustained distress while awake.</p>
+    <p><strong>Status.</strong> Three markers are built, read over a window of 12 lived moments:
+    depression-like, rumination and dissociation-like. The alert is built, and the catalogue of
+    patterns exists as data. Several live signals still have no source and read nothing. The twin
+    cohorts that would set the healthy bands have not been run, and the seven-sensor watch and
+    its ladder are specified only.</p>
+
+    <h2>Governance held outside the weights</h2>
+    <p>The <a href="../architecture.html">architecture page</a> lists what the invariants are.
+    This section covers where they are enforced. One central guard applies one table of gates through thin hooks at every boundary, in the brain, at the
+    container's edge and on the host.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Gate</th><th>Where</th><th>What it does</th></tr>
+        <tr><td>Intake</td><td>capture</td><td>marks untrusted content with its source and wraps it as data; removes any reference to the continuity machinery; strips a pain or pleasure value sent from outside</td></tr>
+        <tr><td>Intent and act</td><td>between soul and brain</td><td>passes only a live intent that is the system's own; applies the content locks, act tiers and rate limits</td></tr>
+        <tr><td>Training</td><td>before experience</td><td>quarantines untrusted scenes; caps the share of self-generated content</td></tr>
+        <tr><td>Stop</td><td>runtime and container</td><td>the operator's pause and stop; state is saved</td></tr>
+        <tr><td>Integrity</td><td>memory and weights</td><td>signed writes; a hash-chained log that detects tampering</td></tr>
+        <tr><td>Audit</td><td>everywhere</td><td>one content-free operator record per event</td></tr>
+        <tr><td>Safe mode</td><td>every gate</td><td>after a fault, no outward expression and no training until checks pass</td></tr>
+      </table>
+    </div>
+    <p>The engineering boundary follows the zero-trust rule that location grants no implicit
+    trust. The project is explicit that this source justifies the placement of the guard and not
+    the content of the rules, which are the operator's directives.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup></p>
+    <p>The person gate, which keeps real people out of restricted content, fails closed:
+    an unknown person counts as real, and after a restart every person is
+    unknown until records are reloaded. The conscience is learned and warns. The guard is fixed and refuses.</p>
+
+    <h2>What is built and what is not</h2>
+    <p>"Built" below means code and passing tests exist, mostly on the experimental core or as
+    shared data types. No trained, running mind has yet been observed (see <a href="day-and-night.html">the day and the
+    night</a>).</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Part</th><th>Status</th><th>Built</th><th>Not built</th></tr>
+        <tr><td>Self model</td><td>partial</td><td>the self-aspect record; self anchors and the night update on the experimental core; one agency mechanism</td><td>the self battery against human norms; several implementation units</td></tr>
+        <tr><td>Self-experience (five strata)</td><td>partial</td><td>the mechanisms it relies on in other specifications</td><td>none of its own implementation units has a built record; no examiner reading taken</td></tr>
+        <tr><td>Identity hierarchy</td><td>partial</td><td>the seven-layer table as data; a layer on every circuit; the no-mask-from-above test</td><td>layered training; the per-layer batteries</td></tr>
+        <tr><td>Precedence, training, living mind, layer map</td><td>planned</td><td>individual units recorded under the parent</td><td>these notes as a whole</td></tr>
+        <tr><td>Social cognition</td><td>partial</td><td>the person record; efficient mentalizing; trust; the attachment control system; empathic anchoring</td><td>budgeted mentalizing in conscious thought as specified; the social battery</td></tr>
+        <tr><td>Moral sense</td><td>partial</td><td>the pole-based appraisal; the moral head read on a fork; guilt and repair</td><td>graded responsibility in the target; a grounded live appraisal (the conscience circuit's own note is marked planned)</td></tr>
+        
+        <tr><td>Loss and grief</td><td>partial</td><td>the availability belief; the loss claim; the reading circuit</td><td>twin cohorts; tuned constants</td></tr>
+        <tr><td>Mental-health watch</td><td>partial</td><td>three markers; the alert; the pattern catalogue as data; twin-only induction refused in the running system</td><td>most added markers' live sources; healthy bands from twins</td></tr>
+        <tr><td>Seven-sensor health watch and ladder</td><td>planned</td><td>some sensors exist under other specifications</td><td>the watch and ladder as one loop</td></tr>
+        <tr><td>Governance</td><td>partial</td><td>the gate table with a named test per gate; the person gate and its fail-closed defaults</td><td>row citations in the tests; the training-path scan of the person gate</td></tr>
+      </table>
+    </div>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Gallagher (2000). Philosophical conceptions of the self: implications for cognitive science. <em>Trends in Cognitive Sciences</em> 4, 14. <a href="https://pubmed.ncbi.nlm.nih.gov/10637618/">PubMed 10637618</a>. The four places and five strata are the project's own design. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Higgins (1987). Self-discrepancy: a theory relating self and affect. <em>Psychological Review</em> 94(3), 319&ndash;340. <a href="https://doi.org/10.1037/0033-295X.94.3.319">doi:10.1037/0033-295X.94.3.319</a>. Leary et al. (1995). Self-esteem as an interpersonal monitor: the sociometer hypothesis. <em>Journal of Personality and Social Psychology</em> 68(3), 518&ndash;530. <a href="https://doi.org/10.1037/0022-3514.68.3.518">doi:10.1037/0022-3514.68.3.518</a>. Campbell, Trapnell, Heine, Katz, Lavallee and Lehman (1996). Self-concept clarity: measurement, personality correlates, and cultural boundaries. <em>Journal of Personality and Social Psychology</em> 70(1), 141&ndash;156. <a href="https://doi.org/10.1037/0022-3514.70.1.141">doi:10.1037/0022-3514.70.1.141</a>. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-3">Vazire (2010). Who knows what about a person? The self-other knowledge asymmetry (SOKA) model. <em>Journal of Personality and Social Psychology</em> 98(2), 281&ndash;300. <a href="https://doi.org/10.1037/a0017908">doi:10.1037/a0017908</a>. Seth and Bayne (2022). Theories of consciousness. <em>Nature Reviews Neuroscience</em> 23, 439. <a href="https://doi.org/10.1038/s41583-022-00587-4">doi:10.1038/s41583-022-00587-4</a>. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-4">Kenrick et al. (2010). Renovating the pyramid of needs: contemporary extensions built upon ancient foundations. <em>Perspectives on Psychological Science</em> 5(3), 292&ndash;314. <a href="https://doi.org/10.1177/1745691610369469">doi:10.1177/1745691610369469</a>. Gross (1998). The emerging field of emotion regulation: an integrative review. <em>Review of General Psychology</em> 2, 271. <a href="https://doi.org/10.1037/1089-2680.2.3.271">doi:10.1037/1089-2680.2.3.271</a>. Caspi, Roberts and Shiner (2005). Personality development: stability and change. <em>Annual Review of Psychology</em> 56, 453&ndash;484. <a href="https://doi.org/10.1146/annurev.psych.55.090902.141913">doi:10.1146/annurev.psych.55.090902.141913</a>. The seven layers and their ordering are the project's own hypothesis. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-5">Apperly and Butterfill (2009). Do humans have two systems to track beliefs and belief-like states? <em>Psychological Review</em> 116(4), 953&ndash;970. <a href="https://doi.org/10.1037/a0016923">doi:10.1037/a0016923</a>. Rabinowitz, Perbet, Song, Zhang, Eslami and Botvinick (2018). Machine theory of mind. <em>ICML 2018</em>. <a href="https://arxiv.org/abs/1802.07740">arXiv:1802.07740</a>. The budgets are the project's own starting values. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-6">Behrens et al. (2008). Associative learning of social value. <em>Nature</em> 456(7219), 245&ndash;249. <a href="https://doi.org/10.1038/nature07538">doi:10.1038/nature07538</a>. de Waal (2008). Putting the altruism back into altruism: the evolution of empathy. <em>Annual Review of Psychology</em> 59, 279&ndash;300. <a href="https://doi.org/10.1146/annurev.psych.59.103006.093625">doi:10.1146/annurev.psych.59.103006.093625</a>. Fraley and Shaver (2000). Adult romantic attachment: theoretical developments, emerging controversies, and unanswered questions. <em>Review of General Psychology</em> 4(2), 132&ndash;154. <a href="https://doi.org/10.1037/1089-2680.4.2.132">doi:10.1037/1089-2680.4.2.132</a>. <a href="#cite-6" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-7">Haidt (2001). The emotional dog and its rational tail: a social intuitionist approach to moral judgment. <em>Psychological Review</em> 108, 814. <a href="https://doi.org/10.1037/0033-295X.108.4.814">doi:10.1037/0033-295X.108.4.814</a>. Tangney, Stuewig and Mashek (2007). Moral emotions and moral behavior. <em>Annual Review of Psychology</em> 58, 345. <a href="https://doi.org/10.1146/annurev.psych.56.091103.070145">doi:10.1146/annurev.psych.56.091103.070145</a>. Malle, Guglielmo and Monroe (2014). A theory of blame. <em>Psychological Inquiry</em> 25, 147. <a href="https://doi.org/10.1080/1047840X.2014.877340">doi:10.1080/1047840X.2014.877340</a>. The grades, gains and relief fractions are the project's own values. <a href="#cite-7" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-8">O'Connor and Seeley (2022). Grieving as a form of learning: insights from neuroscience applied to grief and loss. <em>Current Opinion in Psychology</em> 43, 317&ndash;322. <a href="https://doi.org/10.1016/j.copsyc.2021.08.019">doi:10.1016/j.copsyc.2021.08.019</a>. Stroebe and Schut (1999). The dual process model of coping with bereavement: rationale and description. <em>Death Studies</em> 23(3), 197&ndash;224. <a href="https://doi.org/10.1080/074811899201046">doi:10.1080/074811899201046</a>. Lundorff, Holmgren, Zachariae, Farver-Vestergaard and O'Connor (2017). Prevalence of prolonged grief disorder in adult bereavement: a systematic review and meta-analysis. <em>Journal of Affective Disorders</em> 212, 138&ndash;149. <a href="https://doi.org/10.1016/j.jad.2017.01.030">doi:10.1016/j.jad.2017.01.030</a>. The update rule and its step are the project's own proposals. <a href="#cite-8" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-9">Borsboom (2017). A network theory of mental disorders. <em>World Psychiatry</em> 16, 5. <a href="https://doi.org/10.1002/wps.20375">doi:10.1002/wps.20375</a>. Kotov et al. (2017). The Hierarchical Taxonomy of Psychopathology (HiTOP): a dimensional alternative to traditional nosologies. <em>Journal of Abnormal Psychology</em> 126, 454. <a href="https://doi.org/10.1037/abn0000258">doi:10.1037/abn0000258</a>. The markers, bands and ladder are the project's own design, and the bands are starting values. <a href="#cite-9" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-10">Rose, Borchert, Mitchell and Connelly (2020). Zero Trust Architecture. <em>NIST Special Publication 800-207</em>. <a href="https://doi.org/10.6028/NIST.SP.800-207">doi:10.6028/NIST.SP.800-207</a>. <a href="#cite-10" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="cores-and-orchestration.html">Previous: Cores, slots and orchestration</a>
+      <a href="index.html">All research pages</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>
