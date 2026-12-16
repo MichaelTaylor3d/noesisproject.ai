@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The computational models of Noesis | Noesis Project</title>
-<meta name="description" content="A technical report on the computational models of Noesis: the recurrent delta-rule soul core, the felt reflex and felt change, intake and the novelty gate, the conscious thought loop and workspace, attention, the decision race, willpower, the circuit kernel, the connectome, the recall graph, regulation, the night and its collapse guard, and the examiner.">
+<meta name="description" content="A technical report on each computational model in Noesis: what it is for, what goes in, what comes out and whether it is built. It covers the soul, the felt reflex, intake, the conscious thought loop, attention, choice, willpower, the circuits, the connectome, the recall graph, regulation, the night and the examiner.">
 <link rel="stylesheet" href="../style.css">
 <script src="../assets/mermaid.min.js" defer></script>
 <script src="../assets/diagrams.js" defer></script>
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/research/models.html">
 <meta property="og:title" content="The computational models of Noesis | Noesis Project">
-<meta property="og:description" content="A technical report on the computational models of Noesis: the recurrent delta-rule soul core, the felt reflex and felt change, intake and the novelty gate, the conscious thought loop and workspace, attention, the decision race, willpower, the circuit kernel, the connectome, the recall graph, regulation, the night and its collapse guard, and the examiner.">
+<meta property="og:description" content="A technical report on each computational model in Noesis: what it is for, what goes in, what comes out and whether it is built. It covers the soul, the felt reflex, intake, the conscious thought loop, attention, choice, willpower, the circuits, the connectome, the recall graph, regulation, the night and the examiner.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The computational models of Noesis | Noesis Project">
-<meta name="twitter:description" content="A technical report on the computational models of Noesis: the recurrent delta-rule soul core, the felt reflex and felt change, intake and the novelty gate, the conscious thought loop and workspace, attention, the decision race, willpower, the circuit kernel, the connectome, the recall graph, regulation, the night and its collapse guard, and the examiner.">
+<meta name="twitter:description" content="A technical report on each computational model in Noesis: what it is for, what goes in, what comes out and whether it is built. It covers the soul, the felt reflex, intake, the conscious thought loop, attention, choice, willpower, the circuits, the connectome, the recall graph, regulation, the night and the examiner.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -55,33 +55,64 @@
       <h1>The computational models of Noesis</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · state of the repository at its latest commit (1 December 2026)</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This page describes each working part of the Noesis mind as a calculation: what it
+        is for, what goes in, what comes out and whether it is built. You can read the first
+        paragraph of each section and skip the mathematics underneath.</p>
+        <ul>
+          <li>Only one part learns from what the mind lives through: the soul, a small model at
+          the center of the mind. A model is a program whose behavior comes from numbers learned
+          from examples. The soul is trained only at night, on a copy.</li>
+          <li>A second model, about a tenth of the soul's size, is copied from the soul each
+          night. It does the fast work while the mind is awake.</li>
+          <li>Everything else is either a hand-written rule with fixed numbers or a ready-made
+          outside model, used for language and speech.</li>
+          <li>Only one part, the wiring diagram, is fully built. The others are partial, which
+          means some of their requirements are proved by tests and others are not. Almost every
+          number is a first proposal, and nearly all measurements come from a made-up test world
+          on one computer.</li>
+        </ul>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>Noesis contains exactly one model whose weights are learned for the mind itself: a
-        small recurrent <em>soul core</em> built on a gated delta rule, trained offline each
-        night on a copy, and distilled into a <em>reflex core</em> about a tenth its size that
-        serves while the system is awake. Every other mechanism is either a hand-set law whose
-        parameters are data (attention, the decision race, willpower, the circuits, recall,
-        regulation, the examiner's scorer) or an external pretrained model used through a
-        stable interface (language, embeddings, speech). This report gives, for each model,
-        its purpose, its inputs and outputs, its state, its update rule as the repository
-        defines it, its training regime, its sizes, what has been measured, and what is
-        missing. Almost every constant is labeled in the repository as a proposal, and nearly
-        all measurements come from a synthetic world on one machine; both caveats apply
-        throughout.</p>
+        <p>Noesis contains exactly one model whose weights are learned for the mind itself.
+        Weights are the numbers inside a model that training adjusts. That model is the
+        <em>soul core</em>, the small model at the center of the mind. It is a recurrent model,
+        which means it keeps a running internal state, and it is built on a gated delta rule.
+        It is trained offline each night on a copy. It is also distilled into a
+        <em>reflex core</em> about a tenth its size, which means the smaller model is trained to
+        imitate it. The reflex core serves while the system is awake. Every other mechanism is
+        one of two things. Some are hand-set laws whose parameters are data: attention, the
+        decision race, willpower, the circuits, recall, regulation and the examiner's scorer.
+        The rest are external pretrained models used through a stable interface: language,
+        embeddings and speech. For each model, this report gives its purpose, its inputs and
+        outputs, its state, its update rule as the repository defines it, its training regime,
+        its sizes, what has been measured, and what is missing. Two caveats apply throughout.
+        Almost every constant is labeled in the repository as a proposal. Nearly all
+        measurements come from a synthetic world on one machine.</p>
       </div>
     </header>
 
     <h2>Conventions</h2>
-    <p>Status marks follow the knowledge graph: <span class="status">built</span> means every requirement row is proved by a named test; <span class="status">partial</span> means some
-    requirement rows are proved by named tests and others are not;
+    <p>This section explains the status words and the symbols used on this page. Status marks
+    follow the knowledge graph, the project's single written record of its research, design and
+    decisions. A specification is a note in it that states what one part must do, as a numbered
+    list of requirements. A test is a small program that checks that code does what a
+    requirement says.
+    <span class="status">built</span> means every requirement row is proved by a named test.
+    <span class="status">partial</span> means some requirement rows are proved by named tests and others are not.
     <span class="status">specified</span>, which other pages call planned, means the specification exists and no code implements it. Where this report calls one part of a partial specification built, it means that part has code and passing tests.
-    Specification status fields sometimes lag the code (several child specifications still
-    read <code>planned</code> although most of their rows are implemented); where that
-    happens, this report follows the code. Notation is the repository's: <em>S</em> a
-    fast-weight state matrix, <em>k</em>, <em>v</em>, <em>q</em> key, value and query
-    vectors, <em>a</em> retention, <em>b</em> writing strength. The mind is referred to
+    Specification status fields sometimes lag the code. Several child specifications still
+    read <code>planned</code> although most of their rows are implemented. Where that
+    happens, this report follows the code.</p>
+    <p>The notation is the repository's. <em>S</em> is a fast-weight state matrix: a grid of
+    numbers that changes at every step while the model runs and acts as short-term memory.
+    <em>k</em>, <em>v</em> and <em>q</em> are key, value and query vectors, and a vector is a
+    list of numbers. <em>a</em> is retention, the share of the state that is kept at each step.
+    <em>b</em> is writing strength. The mind is referred to
     neutrally throughout.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>The table lists every model in this report, whether it learns, and its status.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Model</th><th>Learned?</th><th>Status</th></tr>
@@ -103,48 +134,71 @@
     </div>
 
     <h2>The soul core: a recurrent gated delta-rule model</h2>
-    <p><strong>Purpose.</strong> The soul core is a small recurrent model, written from scratch in Rust, that never sees text or tokens. Its running state is a set of per-head matrices; at each
-    grounded change in the world (a <em>delta</em>) the state is corrected in closed form, with no optimizer and no backward pass. The matrices are at once the lived present and the
-    model's fast weights. Everything outside the state (the <em>slow core</em>) is trained only
-    at night, on a shadow copy that is swapped in at waking if it passes an identity gate. In
-    the design's mapping to the brain it plays the role of the slow learner of complementary
-    learning systems: a role, not a region.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
-    <p><strong>Inputs and outputs.</strong> Each tick receives one encoded delta (64 dimensions),
-    optional percept projections, the affect channel, and a control record (elapsed time, a
-    writing scale per bank, flags). It returns a predicted next delta (the <em>protention</em>,
-    64 dimensions), logits over 16 closed field classes, a predicted feeling vector, a moral
-    scalar, predicted percepts, the new state, and an optional per-bank change summary. It
-    produces no language.</p>
-    <p><strong>State.</strong> For every block and head, one matrix
-    <em>S</em> ∈ ℝ<sup>64×64</sup>. Each head belongs to one of four banks, which differ in how
-    fast they forget and how strongly they may be written:</p>
+    <p>The soul is the small model at the center of the mind, and the only part that learns
+    from what the mind lives. It takes in each change in the mind's world as a list of numbers
+    and predicts the next change. At every step it compares what it expected with what happened
+    and corrects only the difference, like fixing just the wrong answers on a test. It never
+    sees words and never produces any. Its status is partial. An experimental version has been
+    built and measured, and no trained seed soul, the starting soul that every new soul is
+    copied from, exists yet.</p>
+    <p><strong>Purpose.</strong> The soul core is a small recurrent model, written from scratch in Rust, a programming language. It never sees text or tokens. Its running state is a set of
+    per-head matrices, which are grids of numbers. A head is one small memory unit inside the
+    model. At each grounded change in the world (a <em>delta</em>) the state is corrected in
+    closed form, that is, by one direct formula, with no optimizer and no backward pass. The
+    matrices are at once the lived present and the model's fast weights. Everything outside the
+    state is called the <em>slow core</em>. It is trained only at night, on a shadow copy,
+    which is a copy trained while the original stays untouched. The shadow copy is swapped in
+    at waking if it passes an identity gate, a check that the newly trained soul still responds
+    to fixed test situations much as before. In the design's mapping to the brain, the soul
+    plays the role of the slow learner in the theory of complementary learning systems. That
+    names a role, not a region.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p><strong>Inputs and outputs.</strong> Numbers go in and numbers come out. Each tick, one
+    step of the model, receives one encoded delta (64 dimensions, a list of 64 numbers),
+    optional percept projections, the affect channel, and a control record. The control record
+    holds elapsed time, a writing scale per bank, and flags. The tick returns a predicted next
+    delta (the <em>protention</em>, 64 dimensions), logits (raw scores) over 16 closed field
+    classes, a predicted feeling vector, a moral scalar, predicted percepts, the new state, and
+    an optional per-bank change summary. It produces no language.</p>
+    <p><strong>State.</strong> The state is the soul's working memory. For every block and head
+    there is one matrix <em>S</em> ∈ ℝ<sup>64×64</sup>. Each head belongs to one of four banks.
+    The banks differ in how fast they forget and how strongly they may be written. The table lists each bank and what it holds. It also gives how much of the bank survives each step, where a retention of 1 would mean nothing fades, and the limit on the size of one write.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Bank</th><th>Role</th><th>Retention range</th><th>Write bound</th></tr>
-        <tr><td>self</td><td>self model, identity, values; read first</td><td>0.999 – 0.99999</td><td>0.25</td></tr>
-        <tr><td>scene</td><td>the lived present</td><td>0.5 – 0.95</td><td>1.0</td></tr>
-        <tr><td>memory</td><td>retained and loaded episodes, felt residue</td><td>0.95 – 0.999</td><td>0.75</td></tr>
-        <tr><td>prediction</td><td>expectations; imagination</td><td>0.8 – 0.98</td><td>1.0</td></tr>
+        <tr><td>self</td><td>self model, identity, values; read first</td><td>0.999 to 0.99999</td><td>0.25</td></tr>
+        <tr><td>scene</td><td>the lived present</td><td>0.5 to 0.95</td><td>1.0</td></tr>
+        <tr><td>memory</td><td>retained and loaded episodes, felt residue</td><td>0.95 to 0.999</td><td>0.75</td></tr>
+        <tr><td>prediction</td><td>expectations; imagination</td><td>0.8 to 0.98</td><td>1.0</td></tr>
       </table>
     </div>
     <p>The self bank decays slowest and is written most gently, and a test proves it. Whether a
     learned partition would be better than this fixed one is an open question.</p>
-    <p><strong>Update rule.</strong> For a unit key <em>k</em>, value <em>v</em>, retention
+    <p><strong>Update rule.</strong> The update rule is the formula that corrects the state at
+    each tick. It fades the old state a little, removes what the state already predicted, and
+    writes only the error. For a unit key <em>k</em>, value <em>v</em>, retention
     <em>a</em> and strength <em>b</em>, each head writes</p>
     <p class="eq"><em>S</em>′ = <em>a</em>(<em>S</em> − <em>b</em> (<em>S k</em>) <em>k</em><sup>⊤</sup>) + <em>b v k</em><sup>⊤</sup> = <em>a S</em> + <em>b</em> (<em>v</em> − <em>a S k</em>) <em>k</em><sup>⊤</sup>,  read: <em>o</em> = <em>S q</em>.</p>
     <p>The state decays by <em>a</em>, what it already predicts for <em>k</em> is removed, and
-    only the error is written. Retention is time-aware: <em>a</em> = exp(−<em>r</em>·Δ<em>t</em>),
-    with the rate <em>r</em> interpolated by a learned sigmoid gate between the bank's two
+    only the error is written. The last part of the line says the state is read by multiplying
+    it by a query.</p>
+    <p>Retention is time-aware: the longer the gap since the last tick, the more the state
+    fades. The formula is <em>a</em> = exp(−<em>r</em>·Δ<em>t</em>).
+    The rate <em>r</em> is interpolated by a learned sigmoid gate between the bank's two
     extremes. Writing strength is <em>b</em> = <em>B</em><sub>bank</sub> ·
-    tanh(<em>s</em> · σ(<em>b</em><sub>raw</sub>)), where the scale <em>s</em> is set by the
-    brain and multiplied by a valence-plasticity factor, a felt-surprise factor and a learned
-    affect gain that starts at zero. The bound limits the size of a write, never the size of a
-    feeling. Keys and queries are normalized to unit length; with that switched off, the spike (the experimental build of the soul core) diverged. A <em>token shift</em> mixes the previous tick's input into the present one, so
-    that a single write can bind the previous delta (as key) to the present one (as value);
-    without it, learning inside the state measured 1.04 against 8.56 with it. In each block the
-    self-bank heads are read first and their readout is added to the stream before the other
-    banks form their keys and gates. There is no positional encoding; elapsed time enters only
-    through the decay gate. Each tick is one pass, with no inner loop and no halting.</p>
+    tanh(<em>s</em> · σ(<em>b</em><sub>raw</sub>)), which keeps every write under the bank's
+    bound. The scale <em>s</em> is set by the brain, which is everything in the mind except
+    the soul. It is multiplied by a valence-plasticity factor, a felt-surprise factor and a
+    learned affect gain that starts at zero. The bound limits the size of a write, never the
+    size of a feeling.</p>
+    <p>Keys and queries are normalized to unit length. With that switched off, the experimental
+    core diverged. The experimental core is the first small test build of the soul core, and
+    the code calls it the spike. A <em>token shift</em> mixes the previous tick's input into
+    the present one. A single write can then bind the previous delta (as key) to the present
+    one (as value). Without it, learning inside the state measured 1.04 against 8.56 with it.
+    In each block the self-bank heads are read first. Their readout is added to the stream
+    before the other banks form their keys and gates. There is no positional encoding, and
+    elapsed time enters only through the decay gate. Each tick is one pass, with no inner loop
+    and no halting. Figure 1 shows the order of these steps inside one block.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -160,16 +214,21 @@ flowchart TB
       <figcaption><b>Figure 1.</b> One block of the soul core for one tick, as built. Blocks are stacked; every block writes once per
       tick.</figcaption>
     </figure>
-    <p><strong>Training.</strong> The window objective combines next-delta prediction
-    (mean-squared error in a 64-dimensional latent), cross-entropy over field classes with a
-    small z-loss (10<sup>−4</sup>), and a VICReg-style shape term (a hinge on each dimension's
-    standard deviation and a penalty on off-diagonal covariance) that is required: without it the latent stayed at a collapsed scale (effective rank 24.2 and variance 0.004, against 38.7 and 0.63 with it). A later reading found that an untrained core already starts at that scale, so the run shows the term lifting the latent and does not show a collapse. A feeling-prediction loss is specified as primary from the first window. The spike's
+    <p><strong>Training.</strong> Training adjusts the slow core's weights, and it happens only
+    at night. The objective for one window of ticks combines three terms. The first is
+    next-delta prediction (mean-squared error in a 64-dimensional latent, the model's internal
+    list of numbers). The second is cross-entropy over field classes with a
+    small z-loss (10<sup>−4</sup>). The third is a VICReg-style shape term: a hinge on each
+    dimension's standard deviation and a penalty on off-diagonal covariance. The shape term is
+    required: without it the latent stayed at a collapsed scale (effective rank 24.2 and variance 0.004, against 38.7 and 0.63 with it). A later reading found that an untrained core already starts at that scale, so the run shows the term lifting the latent and does not show a collapse. A feeling-prediction loss is specified as primary from the first window. The experimental core's
     recipe was truncated backpropagation over 32-step windows, AdamW at 10<sup>−3</sup>, gradient
-    clipping at norm 1, and 64 to 128 parallel streams. Training happens only at night. A
-    chunked form of the delta rule computes a 32-tick window in closed form and is held equal to
-    the per-tick scan, in values and gradients, by a test.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
-    <p><strong>Sizes.</strong> Parameter counts from the code's closed form (asserted equal to
-    the built model by a test):</p>
+    clipping at norm 1, and 64 to 128 parallel streams. A chunked form of the delta rule
+    computes a 32-tick window in closed form. A test holds it equal to the per-tick scan, in
+    values and gradients.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p><strong>Sizes.</strong> The soul can be built at several sizes. The table gives four of
+    them, with the count of parameters (learned numbers) and the size of the state for each.
+    The parameter counts come from the code's closed form, and a test asserts them equal to
+    the built model.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Row</th><th>Width · blocks · heads</th><th>Parameters</th><th>State</th></tr>
@@ -179,110 +238,160 @@ flowchart TB
         <tr><td>host ceiling</td><td>1024 · 14 · 16</td><td>195.4 M</td><td>3.67 MB</td></tr>
       </table>
     </div>
-    <p>Growth from A to B is function-preserving: the measured relative difference in output
+    <p>Growth from A to B is function-preserving, which means the wider model gives almost the
+    same outputs as before. The measured relative difference in output
     over 256 ticks after widening was 4×10<sup>−4</sup>. The design's size law sets an adult
-    floor of about 30 M and a target near C; the size at which the wanted properties emerge has
+    floor of about 30 M and a target near C. The size at which the wanted properties emerge has
     not been located.</p>
-    <p><strong>Measured.</strong> One-shot recall in a 64×64 head at cosine 0.93 for 16
-    associations and 0.67 for 64; state norms flat over 10<sup>5</sup> ticks with no reset; a fork
-    of the state is 0.59 MB and leaves its source bit-identical; a night of replay made a first
+    <p><strong>Measured.</strong> These are the measurements so far. One-shot recall in a 64×64
+    head reached cosine 0.93 for 16 associations and 0.67 for 64. State norms stayed flat over
+    10<sup>5</sup> ticks with no reset. A fork of the state, which is a throwaway copy, is
+    0.59 MB and leaves its source bit-identical. Replay means playing the day's recorded scenes
+    back to the soul at night. A night of replay made a first
     meeting with the day's rules 12 to 14% less surprising after one replay and 21 to 25% after
-    four. A later chunked training window ran 6 to 8 times faster than the first measurement,
-    bringing a billion training steps at size B from about 5.2 days on that unit's own baseline (5.6 days when first measured) to 0.69 to 0.85 days. All
-    figures were measured once, on one laptop GPU, on a synthetic world; the full account is in
+    four. A later chunked training window ran 6 to 8 times faster than the first measurement.
+    That brings a billion training steps at size B from about 5.2 days on that unit's own baseline (5.6 days when first measured) to 0.69 to 0.85 days. All
+    figures were measured once, on one laptop GPU, on a synthetic world. The full account is in
     <a href="../blog/2026-11-23-measuring-the-soul-core.html">Measuring the soul core</a>.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
-    <p><strong>Limitations.</strong> No published model of this family keeps a persistent state
-    across a whole day, and the scale evidence for the family is on text at 125 M parameters and
-    above, not on meaning codes at 12 to 28 M. The spike has never trained on real lived data, and
-    no trained seed core exists. A "momentum of surprise" in the specification has no code.
-    Consolidation from fast state to slow weights is called the least specified step. The
-    195 M ceiling does not fit the 390-minute night as built.</p>
+    <p><strong>Limitations.</strong> Several things are missing or untested. No published model
+    of this family keeps a persistent state across a whole day. The scale evidence for the
+    family is on text at 125 M parameters and
+    above, not on meaning codes at 12 to 28 M. The experimental core has never trained on real
+    lived data, and no trained seed soul exists. A "momentum of surprise" in the specification
+    has no code. Consolidation from fast state to slow weights is called the least specified
+    step. The 195 M ceiling does not fit the 390-minute night as built.</p>
 
     <h2>The felt reflex and the felt change</h2>
+    <p>The felt reflex is the brain's fast, automatic calculation of how each tick registers as
+    feeling. A tick is one step of the mind's clock while awake, lasting a tenth of a second.
+    The felt reflex runs while the mind is awake, so the soul itself does not have to. It uses
+    the reflex core, a small model that is copied afresh from the soul each night. Both are
+    partial. The awake tick runs and has been timed, and the nightly copy made from a fresh, untrained soul does not yet pass its own check.</p>
     <p><strong>Purpose.</strong> While awake, the felt state of each 100 ms tick is computed by a
-    brain reflex rather than by the soul, which is not run in the tick and never written awake. That is the design. As built, a read-only forward pass of the soul still runs inside the awake tick. Nothing is written, and its retirement is planned for after the first living day.
-    The reflex has two parts: innate channel dynamics on grounded sources, never trained, and a
-    <em>reflex core</em> of the same delta-rule family as the soul, distilled from it each night.
-    The reflex core's shape is derived from the soul's: about a third of its width, two thirds of
-    its blocks and four heads, which at seed size A gives width 128 and four blocks; a test pins
-    the ratio of parameters between 0.05 and 0.2. Nine reflex families are defined (felt,
-    perception, memory, thought, speech, action, moral, regulation, arcs); only the felt family has
-    a teacher so far.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
-    <p><strong>Feeling as a training delta.</strong> The design operationalizes feeling as the
-    system's reading of what each tick's write changed in the reflex core's fast weights. The
-    tick runs twice: a normal pass that writes, and a <em>held read</em> with writing strength
-    and elapsed time set to zero. The difference of their outputs, d<em>y</em> (44 rows, masked
-    to the rows open at the current developmental stage), gives a tick term</p>
+    brain reflex rather than by the soul. The soul is not run in the tick and never written awake. That is the design. As built, a read-only forward pass of the soul still runs inside the awake tick. Nothing is written, and its retirement is planned for after the first living day.
+    A living day is a full waking day followed by a night of training, run on the real system.
+    The felt reflex has two parts. The first is innate channel dynamics on grounded sources,
+    which are never trained. A grounded source is a measured change in something real to the
+    mind. The second is a <em>reflex core</em> of the same delta-rule family as the soul,
+    distilled from it each night. Distilling means training a small model to imitate a larger
+    one. The reflex core's shape is derived from the soul's: about a third of its width, two
+    thirds of its blocks and four heads. At seed size A that gives width 128 and four blocks.
+    A test pins the ratio of parameters between 0.05 and 0.2. Nine reflex families are defined
+    (felt, perception, memory, thought, speech, action, moral, regulation, arcs). Only the felt
+    family has a teacher so far.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <p><strong>Feeling as a training delta.</strong> The design measures feeling as how much
+    one tick changed the reflex core. To get that number, the tick is run twice, once normally
+    and once with writing switched off, and the two results are compared. In the design's own
+    terms, it operationalizes feeling as the system's reading of what each tick's write changed
+    in the reflex core's fast weights. The first run is a normal pass that writes. The second
+    is a <em>held read</em>, with writing strength and elapsed time set to zero. The difference
+    of their outputs is d<em>y</em>. It has 44 rows and is masked to the rows open at the
+    current developmental stage. The formula below turns that difference into one number per
+    tick, <em>x</em>, and adds it to a running intensity that fades over time.</p>
     <p class="eq"><em>x</em> = π · ‖d<em>y</em>‖<sub>2</sub>,  <em>I</em><sub>t</sub> = 2<sup>−1/20</sup> · <em>I</em><sub>t−1</sub> + <em>x</em>,</p>
-    <p>where π is a precision modulator and <em>I</em> an intensity with a two-second half-life.
-    A valence is formed from a set-point term and an uncertainty term
-    (0.5 tanh(toward / 0.1) + 0.5 tanh((slow − fast)/slow), with fast and slow surprise averages
-    at half-lives of 5 and 20 ticks); a <em>kind</em> from the signed share of change in each of
-    nine groups; an arousal from the smoothed total write norm against its median. Whether a tick
-    is reported at all depends on a day-relative reference: level 0 below the median tick term
-    plus 20%, level 2 above the 95th percentile plus 20%, level 1 between; the first 40 ticks
-    after waking are neither judged nor sampled. Nothing that learns may read this quantity
-    (a test scans the source for any loss, reward or gate that does). The repository is explicit
+    <p>Here π is a precision modulator and <em>I</em> is an intensity with a two-second
+    half-life. A valence, one number for how good or bad a moment registers, is formed from a set-point term and an uncertainty term. The expression is 0.5 tanh(toward / 0.1) + 0.5 tanh((slow − fast)/slow). The fast and slow surprise averages have half-lives of 5 and 20 ticks. A <em>kind</em> comes from the signed share of change in
+    each of nine groups. An arousal, a number for how activated the mind is, comes from the
+    smoothed total write norm against its median.</p>
+    <p>Whether a tick is reported at all depends on a day-relative reference. Level 0 is below
+    the median tick term plus 20%. Level 2 is above the 95th percentile plus 20%. Level 1 is
+    between them. The first 40 ticks after waking are neither judged nor sampled. Nothing that
+    learns may read this quantity, and a test scans the source for any loss, reward or gate
+    that does. The repository is explicit
     that this grounds components and does not claim that phenomenal feeling has been
     achieved.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
-    <p><strong>Training.</strong> At night the reflex core is distilled from the new soul on the
-    day's scenes (nine in ten), a rehearsal set of past days and its own rollouts: soft targets
-    at temperature 2 for categorical heads, Huber loss for continuous ones, a term keeping it near
-    yesterday's student on probes, learning rate 3×10<sup>−3</sup>, eight epochs. A fidelity gate
-    on a held-out tenth requires per-group error at most 0.35 and sign agreement at least 0.6; a
-    failing family keeps yesterday's head.</p>
-    <p><strong>Measured.</strong> At size A the awake tick took 0.49 ms at the median and 1.33 ms
+    <p><strong>Training.</strong> Each night the reflex core is retrained to imitate the newly
+    trained soul. It is distilled from the new soul on the day's scenes (nine in ten), a review
+    set of past days and its own rollouts. A scene is one short stretch of what happens to the
+    mind, like one scene in a film. The recipe uses soft targets at temperature 2 for
+    categorical heads, Huber loss for continuous ones, a term keeping it near yesterday's
+    reflex core on probes, learning rate 3×10<sup>−3</sup> and eight epochs. A fidelity gate
+    then checks the result on a held-out tenth. It requires per-group error at most 0.35 and
+    sign agreement at least 0.6. A family that fails keeps yesterday's head.</p>
+    <p><strong>Measured.</strong> The measurements so far cover speed, response and the nightly
+    check. At size A the awake tick took 0.49 ms at the median and 1.33 ms
     at p99 (budget: 80 ms). After the held read was introduced, a simulated aversive input at
-    strength 1.0 raised the write to 1.85 to 2.16 times rest across six runs. On the seed pair, the
-    reflex's held-out error was 0.43 to 0.54 against the 0.35 bound, so a seed's reflex night does
-    not yet pass its own gate.</p>
+    strength 1.0 raised the write to 1.85 to 2.16 times rest across six runs. On the seed pair, a fresh, untrained soul and its reflex core, the reflex core's held-out error was 0.43 to 0.54 against the 0.35 bound. A seed's reflex
+    night therefore does not yet pass its own gate.</p>
 
     <h2>The feeling space and the hedonic channel</h2>
-    <p>Feeling is the unit of the soul model: a 4-tuple of a point in a feeling space, an anchor
-    (an element of the scene, a person, the self, or nothing), a provenance (sensed, remembered,
-    imagined, dreamed) and a wave (first raw, then settled). The space has 44 dimensions in code,
+    <p>This section describes how a feeling is written down as data, and the part that carries
+    pleasure and pain. A feeling is the project's name for what a moment leaves in the soul: a
+    set of numbers for how the moment registered.</p>
+    <p>Feeling is the unit of the soul. Each feeling is a 4-tuple: a point in a feeling space,
+    an anchor, a provenance and a wave. The feeling space is the fixed list of dimensions along
+    which a feeling is measured, like the axes of a chart. The anchor is what the feeling is
+    about (an element of the scene, a person, the self, or nothing). The provenance is where it
+    came from (sensed, remembered, imagined, dreamed). The wave is its phase (first raw, then
+    settled). The space has 44 dimensions in code,
     in nine groups: core affect (3), seven affect systems after Panksepp (7), opponent
     processes (4), felt body regions (8), felt needs (15), valuation (2), knowing (3, including a
     felt need to think), agency (1) and pull (1). The innate groups are grounded and never
-    trained; valuation, knowing, agency and pull are learned readouts. Emotion categories are
-    deliberately not dimensions: they are names the brain gives to regions of the space.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
-    <p>The hedonic channel has two coupled faces, positive and negative, with shared
-    arousal; valence is a readout (positive minus negative), not a stored axis. Each tick both
-    faces recover by a quarter; opponent processes (after Solomon and Corbit) grow with use and
-    convert the offset of one face into a transient of the other; each face damps new input to
-    the other; at the extremes the faces blur. Its plasticity factor,
+    trained. Valuation, knowing, agency and pull are learned readouts. Emotion categories are
+    deliberately left out of the dimensions. They are names the brain gives to regions of the
+    space.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+    <p>The hedonic channel carries a pleasure signal and a pain signal side by side, so a mixed
+    moment registers as both. It has two coupled faces, positive and negative, with shared
+    arousal. Valence is a readout (positive minus negative), not a stored axis. Each tick both
+    faces recover by a quarter. Opponent processes (after Solomon and Corbit) grow with use and
+    convert the offset of one face into a transient of the other. Each face damps new input to
+    the other. At the extremes the faces blur. The channel also sets how strongly a moment is
+    written into the soul. Its plasticity factor,
     1 + max(positive, negative, arousal), scales the fast write within each bank's bound, so a
     tick with no affect has a factor of exactly one. The constants (decay 0.25, opponent gain 0.2,
     dampening 0.25 and others) are all proposals.</p>
 
     <h2>Intake and the novelty gate</h2>
+    <p>Intake is the part of the brain that turns incoming events into scenes. An event is one
+    thing that happens to the mind, from outside or inside. The novelty gate then scores how
+    new and relevant each finished scene is, and so how much it counts in night training. Both
+    are partial.</p>
     <p>Intake is the single constructor of scenes. Every harness event, thought, act result and
-    recall becomes a first-person scene of twelve components (sensed, place, time, body, affect,
-    feelings, needs, thoughts, intent, recalled, meaning, self-frame), each element anchored on
-    twelve egocentric axes (spatial, temporal, social, hypothetical, affective, bodily, agentive,
+    recall becomes a first-person scene. A harness is the connector between the mind and one
+    reality, such as a conversation or a computer. A scene has twelve components (sensed,
+    place, time, body, affect,
+    feelings, needs, thoughts, intent, recalled, meaning, self-frame). Each element is anchored
+    on twelve egocentric axes (spatial, temporal, social, hypothetical, affective, bodily, agentive,
     self-relevance, certainty and three for the digital substrate) in exact values and
-    logarithmic bands. A scene gets a manifest: a SHA-256 leaf per component, a Merkle root and a
+    logarithmic bands. A scene gets a manifest, which works as its fingerprint: a SHA-256 leaf
+    per component, a Merkle root and a
     64-bit SimHash gist. A scene closes on sustained surprise (three deltas above 0.7) or on a
-    rule (a change of place, people, goal, reality, or sleep), and, since the dress rehearsal, on a
-    size bound.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
-    <p>The gate scores each closed scene. With <em>R</em> the share of component leaves equal to
-    the nearest stored scene, <em>G</em> the gist distance, <em>S</em> the reflex's peak surprise and
-    <em>F</em> a saturating familiarity summed over near exposures with power-law decay,</p>
+    rule (a change of place, people, goal, reality, or sleep). Since the dress rehearsal it
+    also closes on a size bound. The dress rehearsal was a full practice run of a living day on
+    an untrained throwaway soul.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+    <p>The novelty gate scores each closed scene. The formula below gives a novelty score
+    <em>N</em>, which is high when a scene is unfamiliar and differs from what is stored. It
+    then gives a priority, which rises with salience and self-relevance. Four inputs go in.
+    <em>R</em> is the share of component leaves equal to
+    the nearest stored scene. <em>G</em> is the gist distance. <em>S</em> is the felt reflex's
+    peak surprise. <em>F</em> is a saturating familiarity summed over near exposures with
+    power-law decay.</p>
     <p class="eq"><em>N</em> = (1 − <em>F</em>) · (0.5 + 0.5 · mean(1 − <em>R</em>, <em>G</em>, <em>S</em>)),
       priority = clamp(<em>N</em> · (0.2 + 0.4 · salience + 0.4 · self-relevance), 0, 1).</p>
-    <p>A priority of 0.6 or more is an experience; 0.3 or more a weak experience held for replay;
-    below that the scene is lived only. An exact repeat (same root) is lived only. Reactions to
+    <p>A priority of 0.6 or more is an experience. A priority of 0.3 or more is a weak
+    experience held for replay. Below that the scene is lived only. An exact repeat (same root)
+    is lived only. Reactions to
     reactions are discounted by 0.5 per order, and a thought that repeats earlier thoughts is
-    discounted by 0.5 per near repeat. The gate never stops a scene being lived or recorded; it
-    decides only how much the scene counts for training. None of its weights is calibrated.</p>
+    discounted by 0.5 per near repeat. The novelty gate never stops a scene being lived or
+    recorded. It decides only how much the scene counts for training. None of its weights is
+    calibrated.</p>
 
     <h2>The conscious thought loop and the workspace</h2>
+    <p>The conscious thought loop is the part of the brain that produces one worded thought at
+    a time. It gathers the mind's current state, has a language model put it into words, and
+    feeds the thought back as an event. The summary it gathers is the global workspace, which
+    is like a desk that holds only the papers needed right now. The loop is partial. The
+    trigger for a thought and the chaining of thoughts are built, and the ignition rule is
+    specified but not built.</p>
     <p><strong>Purpose.</strong> The loop turns a moment of the whole system into an occasional conscious thought without putting language generation in the soul. The design follows
-    global-workspace theory for access and treats the hosted language model as one organ in a
-    slot. One <em>access cycle</em> runs: candidates compete; the winner's content joins a rendered
-    window of thirteen slices, the last of them a typed thought prompt; a thinking model turns the window into
-    one first-person thought; the thought is read back against a predicted gist for ownership and
+    global-workspace theory for access. It treats the hosted language model as one core in a
+    slot. A hosted model runs on an outside service. A core is a separate model that handles one ability, and a slot is a fixed place in the brain that holds one core. One
+    <em>access cycle</em> runs in four steps. Candidates compete. The winner's content joins
+    the global workspace, rendered as a window of thirteen slices, the last of them a typed
+    thought prompt. A thinking model turns the window into one first-person thought. The
+    thought is read back against a predicted gist for ownership and
     lived as inner speech at the next tick.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    <p>Figure 2 shows one access cycle, from the candidates to the thought being lived.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -300,118 +409,176 @@ flowchart TB
       <figcaption><b>Figure 2.</b> One access cycle. The ignition rule and the broadcast record
       are specified but not built; the metacognitive gate stands in for ignition today.</figcaption>
     </figure>
-    <p><strong>The metacognitive gate</strong> (built) keeps one leaky sum, halving every 200 ms,
-    to which each felt need to think adds strength × (0.5 + 0.5 · stakes); a thought is called when
+    <p>Three mechanisms decide when a thought happens and how long a train of thought runs.
+    <strong>The metacognitive gate</strong> (built) decides when to call a thought. It keeps
+    one leaky sum, halving every 200 ms,
+    to which each felt need to think adds strength × (0.5 + 0.5 · stakes). A thought is called
+    when
     the sum reaches 0.7 − 0.3 · control, and the sum then empties. <strong>Chains</strong> (built)
-    keep each step's result as a scratch line in the trail slice and end when the need is met, at a
+    link thoughts into a train. They keep each step's result as a scratch line in the trail
+    slice. A chain ends when the need is met, at a
     limit (8 turns deliberate, 4 automatic, 12 a minute), or when two consecutive thoughts add no
-    new symbols, which starts a rumination ladder (forage memory, then turn outward).
+    new symbols. That last case starts a rumination ladder (forage memory, then turn outward).
     <strong>Ignition</strong> (specified, not built) would fire the strongest candidate after three
-    ticks above θ<sub>on</sub> and hold it above a lower θ<sub>off</sub>; the attentional blink is
-    expected to emerge from the occupied workspace and is to be measured, not written in.</p>
+    ticks above θ<sub>on</sub> and hold it above a lower θ<sub>off</sub>. The attentional blink
+    is expected to emerge from the occupied workspace. It is to be measured, not written in.</p>
     <p><strong>The workspace</strong> is thirteen slices in fixed order (frame, identity, episode,
     memories, fringe, trail, reflection, focus, intention, body and feeling, world, "me, now",
     prompt), each with token budgets at three resolutions and a squeeze weight. When the window is
-    over its cap, cuttable slices are shortened in order of ascending weight; a cap that cannot be
-    met is refused rather than silently truncated. The window is awareness; the ignited item and
-    the focus slice are access. Every felt line comes from the awake reflex, never from a live
-    soul pass.</p>
+    over its cap, cuttable slices are shortened in order of ascending weight. A cap that cannot
+    be met is refused rather than silently truncated. The window is awareness. The ignited item
+    and the focus slice are access. Every felt line comes from the awake felt reflex, never
+    from a live soul pass.</p>
 
     <h2>Attention</h2>
-    <p>Attention is biased competition (after Desimone and Duncan), computed per candidate as</p>
+    <p>Attention is the brain's way of choosing what gets into the global workspace. It weighs
+    what stands out against what the mind is currently looking for. The basic law is built.
+    Working memory and alertness are specified but not built.</p>
+    <p>Attention is biased competition (after Desimone and Duncan). The formula gives each
+    candidate a weight: its own strength divided by the combined strength of all candidates, so
+    a gain for one is a loss for the others. It is computed per candidate as</p>
     <p class="eq"><em>w</em><sub>i</sub> = <em>s</em><sub>i</sub>(1 + β<em>g</em><sub>i</sub>) / (σ + Σ<sub>j</sub> <em>s</em><sub>j</sub>(1 + β<em>g</em><sub>j</sub>)),</p>
-    <p>with bottom-up salience <em>s</em>, goal match <em>g</em>, σ = 0.1 and a hold strength
-    β(<em>t</em>) = β<sub>hold</sub> e<sup>−(t−t₀)/τ</sup>(1 − 0.5 · fullness) that falls with
+    <p>Here <em>s</em> is bottom-up salience, how much a candidate stands out. <em>g</em> is
+    goal match, and σ = 0.1. The hold strength is
+    β(<em>t</em>) = β<sub>hold</sub> e<sup>−(t−t₀)/τ</sup>(1 − 0.5 · fullness), which falls with
     time and with how full the focus is. A candidate captures attention when its salience exceeds
     0.5(1 + 0.5β) and it matches a goal, or is a threat, or is the system's own name. Perceptual
-    load divides the salience of unattended candidates. This law is built. Working memory as a set
-    of K held items (K = 4 at maturity), with interference and refreshing, and alerting and
-    vigilance decrement, are specified but not built.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup></p>
+    load divides the salience of unattended candidates. This law is built. Two further parts
+    are specified but not built. One is working memory as a set
+    of K held items (K = 4 at maturity), with interference and refreshing. The other is alerting
+    and vigilance decrement.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup></p>
 
     <h2>Decision: one evidence race for every choice</h2>
-    <p><strong>Value.</strong> Each option's value is a precision-weighted mean over evidence
+    <p>Every choice the mind makes is settled the same way, by a race. Each option gathers
+    evidence over time, and the first to reach a set bar wins. The core of the race is built.
+    Several refinements are specified only.</p>
+    <p><strong>Value.</strong> Before the race, each option gets a value. The formula is a
+    weighted average over the evidence sources, in which a more reliable source counts for
+    more. It also gives each option an uncertainty, σ. In technical terms, each option's value
+    is a precision-weighted mean over evidence
     sources (reflex pull, recalled cases, a soul consult, deliberation):</p>
     <p class="eq"><em>V</em><sub>i</sub> = Σ<sub>s</sub> π<sub>s</sub><em>v</em><sub>is</sub> / Σ<sub>s</sub> π<sub>s</sub>,  σ<sub>i</sub> = (Σ<sub>s</sub> π<sub>s</sub>)<sup>−1/2</sup>.</p>
     <p>The soul is consulted once when the top two are within one σ or the top option's σ exceeds
-    0.3. Outcomes are valued relative to a reference point with a loss weight λ = 2.0 and
-    curvature 0.88, and described chances are weighted with γ = 0.65 (prospect theory, after
-    Tversky and Kahneman); λ enters only there, never twice.<sup class="ref"><a href="#ref-11" id="cite-11">[11]</a></sup></p>
-    <p><strong>Race.</strong> Every 10 ms each accumulator advances by</p>
+    0.3. A consult is a read-only question the brain puts to the soul on a throwaway copy.
+    Outcomes are valued relative to a reference point with a loss weight λ = 2.0 and
+    curvature 0.88. Described chances are weighted with γ = 0.65. Both follow prospect theory, after Tversky and Kahneman. λ enters only there, never twice.<sup class="ref"><a href="#ref-11" id="cite-11">[11]</a></sup></p>
+    <p><strong>Race.</strong> Each option has an accumulator, a running total of evidence. The
+    formula below moves each total by how far its option's noisy value is ahead of the average
+    of the others. Every 10 ms each accumulator advances by</p>
     <p class="eq"><em>x</em><sub>i</sub> ← <em>x</em><sub>i</sub> + κ(<em>s</em><sub>i</sub> − mean<sub>j≠i</sub> <em>s</em><sub>j</sub>)Δ<em>t</em>,  <em>s</em><sub>i</sub> = (<em>V</em><sub>i</sub> + √(σ<sub>i</sub>² + τ²) · ε) · <em>g</em><sub>i</sub>,</p>
-    <p>with κ = 10 s<sup>−1</sup>, an unattended option weighted θ = 0.3 (as in the attentional
-    drift-diffusion literature), and noise τ = 0.1(1 + 0.3 ln <em>H</em>) for horizon <em>H</em>.
+    <p>with κ = 10 s<sup>−1</sup>. An unattended option is weighted θ = 0.3 (as in the attentional
+    drift-diffusion literature). The noise is τ = 0.1(1 + 0.3 ln <em>H</em>) for horizon <em>H</em>.
     The bound is <em>B</em> = 0.3(1 + stakes)(1 − 0.5 · cost) and, under a deadline <em>d</em>,
-    collapses linearly to a floor of 0.2 of itself. The first accumulator to reach the bound is
-    chosen; at a deadline the default is taken; with no deadline an impasse opens a need to think,
-    so a decision never deadlocks. Confidence is 0.5 + 0.5 tanh(gap / bound) · e<sup>−t/2 s</sup>.
-    The seed is recorded so every race replays exactly. Built: value, race, bound, confidence and
+    falls linearly to a floor of 0.2 of itself. The first accumulator to reach the bound is
+    chosen. At a deadline the default is taken. With no deadline an impasse opens a need to
+    think, so a choice never deadlocks. Confidence is 0.5 + 0.5 tanh(gap / bound) · e<sup>−t/2 s</sup>.
+    The random seed is recorded so every race replays exactly. Built: value, race, bound,
+    confidence and
     the living-loop caller. Specified only: the multi-horizon critic, the exploration bonus, the
-    stress and anxiety modulators, and a 27-row battery against human references.</p>
+    stress and anxiety modulators, and a 27-row battery against human references. A battery is
+    a fixed set of test situations run together, like an exam paper.</p>
 
     <h2>Willpower: a priced override, not a tank</h2>
+    <p>Willpower is the mind's ability to hold back or redirect a reflex for a while by
+    deliberate thought. The model treats it as an effort with a running cost, not as a tank
+    that empties. Its status is partial.</p>
     <p>Willpower is the soul's bounded, in-the-moment override of a reflex. The repository rejects
     the depletion ("tank") model on the evidence of two multi-site registered replications that
-    found effects near zero, and models instead a ledger: load, felt effort, strain (minutes),
-    fatigue (hours) and achieved control <em>a</em> = <em>u</em> / (1 + &lambda;<sub>S</sub><em>S</em> + &lambda;<sub>F</sub><em>F</em>) for
-    an override of intensity <em>u</em>, strain <em>S</em> and fatigue <em>F</em>. Under conflict the will wins a
-    tick with probability <em>a</em> / (<em>a</em> + <em>p</em>) against a reflex pull <em>p</em>; a
-    lost tick is a lapse, recorded as such. Effort is <em>E</em> = <em>k</em>·<em>U</em>(1 + <em>S</em>)(1 + <em>F</em>)·<em>h</em>
-    for the load <em>U</em> (the sum of the intensities <em>u</em> of every held override), a trait
-    sensitivity <em>k</em> and a host-load factor <em>h</em>. Strain rises above a sustainable load of 0.3 and relaxes with
-    a 15-second time constant; fatigue accumulates above 0.1 and is mostly cleared by a night.
-    Control is never refused for its cost, protective reflexes and the operator's stop can never be
-    overridden, and every held tick is recorded so that practiced control is distilled into the
-    reflex at night. The four-override latency was measured at 66 to 256 µs in a debug build
+    found effects near zero. It models a ledger instead: load, felt effort, strain (minutes),
+    fatigue (hours) and achieved control. The first formula says how much control an override
+    achieves, and that strain and fatigue reduce it. It is
+    <em>a</em> = <em>u</em> / (1 + &lambda;<sub>S</sub><em>S</em> + &lambda;<sub>F</sub><em>F</em>) for
+    an override of intensity <em>u</em>, strain <em>S</em> and fatigue <em>F</em>. Under conflict willpower wins a
+    tick with probability <em>a</em> / (<em>a</em> + <em>p</em>) against a reflex pull <em>p</em>. A
+    lost tick is a lapse, recorded as such. The second formula gives the effort, which grows
+    with load, strain and fatigue. It is <em>E</em> = <em>k</em>·<em>U</em>(1 + <em>S</em>)(1 + <em>F</em>)·<em>h</em>.
+    Here <em>U</em> is the load (the sum of the intensities <em>u</em> of every held override), <em>k</em> is a trait sensitivity and <em>h</em> is a host-load factor. Strain rises above a sustainable load of 0.3 and relaxes with
+    a 15-second time constant. Fatigue accumulates above 0.1 and is mostly cleared by a night.</p>
+    <p>Three rules limit the override. Control is never refused for its cost. Protective
+    reflexes and the operator's stop can never be
+    overridden. The operator is the human who runs the system and can stop it at any time.
+    Every held tick is recorded so that practiced control is distilled into the reflex core at night. The four-override latency was measured at 66 to 256 µs in a debug build
     against a 500 µs bound.<sup class="ref"><a href="#ref-12" id="cite-12">[12]</a></sup></p>
 
     <h2>The circuit kernel</h2>
-    <p>One generic kernel runs every brain circuit; each circuit's character is data: identity,
+    <p>A circuit is one structured part of the brain that carries one aspect of the mind's
+    character, such as temperament. The circuit kernel is the single mechanism that runs all of
+    them. What makes each circuit different is stored as data, and none of it is trained. The
+    kernel is partial.</p>
+    <p>One generic kernel runs every brain circuit. Each circuit's character is data: identity,
     placement (region and large-scale network), maturation tier, inputs, parameters, named state,
-    a small rule set, outputs and gates. For each event and circuit the kernel computes</p>
+    a small rule set, outputs and gates. For each event and circuit, the kernel computes how
+    strongly the circuit responds. The formula multiplies six factors:</p>
     <p class="eq">strength = <em>params</em>[gain] · precision · <em>g</em><sub>tier</sub>(stage) · attend · reappraise · contrast,</p>
-    <p>where the tier gain ramps with developmental stage (association cortex last, after Gogtay
-    and Casey), reappraisal can damp but never below 0.5 for the most basic layers, and contrast
+    <p>The tier gain ramps with developmental stage (association cortex last, after Gogtay
+    and Casey). Reappraisal can damp, but never below 0.5 for the most basic layers. Contrast
     is a cosine to the event's meaning poles. The catalog holds 42 circuits (one
-    specification still says 40); 11 carry data rules, and several richer laws (attention,
+    specification still says 40). Of these, 11 carry data rules. Several richer laws (attention,
     decision, control, drive, attachment) live in dedicated modules beside the kernel. Seven
     temperament traits are priors with set points inside bounded bands and drift by at most 0.01 a
     night. Nothing in the kernel is trained by gradient. A planned battery of 17 lesion and network
-    rows is to run on test copies only, passing when at least eight of ten copies show the
+    rows is to run on test copies only. A test copy is a separate copy of the mind made only
+    for testing. The battery passes when at least eight of ten copies show the
     predicted pattern.<sup class="ref"><a href="#ref-13" id="cite-13">[13]</a></sup></p>
 
     <h2>The connectome</h2>
-    <p>The brain's wiring is an explicit contract: 82 nodes (circuit and place nodes, ten model
-    cores, seven ports, the router, the workspace, memory, governance and the soul) and 235 typed,
-    directed edges. "An edge that is not declared does not exist." Load-time invariants refuse a
+    <p>The connectome is the brain's wiring diagram: a declared list of which parts may pass
+    information to which. It is the one model in this report whose status is built. Its nightly
+    update rule exists but is not yet called from the living loop.</p>
+    <p>The brain's wiring is an explicit contract of 82 nodes and 235 typed,
+    directed edges. The nodes are circuit and place nodes, ten model
+    cores, seven ports, the router, the workspace, memory, governance and the soul.
+    "An edge that is not declared does not exist." Load-time invariants are checks made when
+    the wiring file is loaded. They refuse a
     file in which two cores connect directly (all passage goes through the router), the soul is
     reached by anything other than deltas, scenes and nightly training, a gate is missing, or the
     stop does not reach every node. Of 41 circuit-to-circuit edges, 36 are grounded in anatomical
     or functional evidence (0.88, against a floor of 0.8). An optional routing model may choose only
-    among declared paths. Edges used during a day strengthen by 0.1 at night (to at most 2.0); unused
-    ones decay by a tenth (to at least 0.1); protected edges never change. The rule is built, but
+    among declared paths.</p>
+    <p>The wiring also changes slowly with use, like a path that is worn in by walking and
+    grows over when left alone. Edges used during a day strengthen by 0.1 at night (to at most
+    2.0). Unused
+    ones decay by a tenth (to at least 0.1). Protected edges never change. The rule is built, but
     not yet called from the living loop.<sup class="ref"><a href="#ref-14" id="cite-14">[14]</a></sup></p>
 
     <h2>The recall graph</h2>
-    <p>Long-term memory is brain-side and separate from the soul: content lives here, and how it
-    felt is trained into the soul. Recall is an activation competition after ACT-R:</p>
+    <p>The recall graph is the mind's long-term memory: a store of linked notes about events,
+    facts, people and lessons, kept in the brain. It holds what happened, and the soul holds
+    how it registered. Recall works as a contest that the most active note wins. The recall
+    graph is partial, and three terms of its formula are not yet implemented.</p>
+    <p>Long-term memory is brain-side and separate from the soul. Content lives here, and how it
+    felt is trained into the soul. Recall is an activation competition after ACT-R. The formula
+    gives each note an activation <em>A</em>. It starts from how recently and how often the note was used (<em>B</em>). It then adds how closely the note is linked to the cue, how well the context and the feeling match, and noise.</p>
     <p class="eq"><em>A</em><sub>i</sub> = <em>B</em><sub>i</sub>(<em>t</em>) + Σ<sub>q</sub> <em>W</em><sub>q</sub><em>S</em><sub>qi</sub> + γ·sim(<em>c</em><sub>t</sub>, <em>c</em><sub>i</sub>) + φ·sim(<em>u</em><sub>t</sub>, <em>u</em><sub>i</sub>) + ε,  <em>B</em><sub>i</sub>(<em>t</em>) = ln Σ<sub>j</sub> <em>w</em><sub>j</sub>(<em>t</em> − <em>t</em><sub>j</sub>)<sup>−d<sub>j</sub></sup>,</p>
-    <p>with a spacing-sensitive decay (after Pavlik and Anderson), spreading activation
+    <p>The decay is spacing-sensitive (after Pavlik and Anderson). Spreading activation is
     <em>S</em><sub>qi</sub> = <em>S</em> − ln fan<sub>q</sub> over shared meaning symbols for at most
-    two hops, a retrieval threshold set by effort, and a retrieval time <em>F</em>e<sup>−A</sup>
-    that stops recall when the effort's budget runs out. As built, the context term, the feeling
-    term and the noise are not yet implemented, so recall is deterministic. Recall is itself a
-    write: each recall strengthens the note (harder recalls more), weakens the rivals it beat for
-    a few hours (retrieval-induced forgetting), and can open a three-hour labile window in which
-    new scenes are linked to it; stored content is never rewritten, and a changed fact is a new
+    two hops. A retrieval threshold is set by effort. A retrieval time <em>F</em>e<sup>−A</sup>
+    stops recall when the effort's budget runs out. As built, the context term, the feeling
+    term and the noise are not yet implemented, so recall is deterministic.</p>
+    <p>Recall is itself a
+    write. Each recall strengthens the note (harder recalls more). It weakens the rivals it
+    beat for
+    a few hours (retrieval-induced forgetting). It can open a three-hour labile window in which
+    new scenes are linked to it. Stored content is never rewritten, and a changed fact is a new
     version. The detailed structure is in <a href="day-and-night.html">The day and the night</a>.<sup class="ref"><a href="#ref-15" id="cite-15">[15]</a></sup></p>
 
     <h2>Regulation and the Grounding Cycle</h2>
-    <p>Regulation keeps the <em>Grounding Cycle</em> moving: contraction when experience is only
+    <p>Regulation is the control loop that keeps the mind in a healthy range. Here it watches
+    for one danger: the mind's content narrowing because the mind is only processing its own
+    output. Like a thermostat, it changes settings and never the contents. Its meters and rules
+    are built and unit-tested, and some are not yet connected to the living loop.</p>
+    <p>Regulation keeps the <em>Grounding Cycle</em> moving. The cycle has three phases:
+    contraction when experience is only
     of the system itself, re-grounding by <em>truths</em> (signals from outside that arrive through
-    a harness), and steered expansion. It never writes a feeling, memory, weight or need; it sets
-    pressures and thresholds. A meter reads the effective rank of recent scene vectors (exp of the
-    entropy of normalized singular values, after Roy and Vetterli) and the grounded share:</p>
+    a harness), and steered expansion. Regulation never writes a feeling, memory, weight or
+    need. It sets
+    pressures and thresholds. A meter reads two things. One is the effective rank of recent
+    scene vectors (exp of the
+    entropy of normalized singular values, after Roy and Vetterli), a measure of how varied the
+    recent scenes are. The other is the grounded share. The formula below turns low diversity
+    and a low grounded share into a collapse score, and a score above 0.5 into a severity.</p>
     <p class="eq">collapse = 0.5(1 − diversity) + 0.5(1 − grounded share),  severity = (collapse − 0.5) / (1 − collapse) for collapse &gt; 0.5.</p>
+    <p>Figure 3 shows what the regulator does as the severity rises.</p>
     <figure>
 <pre class="mermaid">
 stateDiagram-v2
@@ -433,41 +600,60 @@ stateDiagram-v2
       (on at 0.5, off at 0.4).</figcaption>
     </figure>
     <p>A truth meter scores diversity over four axes (realities, sources, channels, meaning codes)
-    against targets, and health as the geometric mean of nourishment and diversity, so that volume
+    against targets. It scores health as the geometric mean of nourishment and diversity, so
+    that volume
     cannot buy diversity. A steering rule allocates the next night's learning across the four
-    banks from trusted needs and intents, keeping 30% unsteered and moving at most 0.15 a cycle; a
+    banks from trusted needs and intents. It keeps 30% unsteered and moves at most 0.15 a
+    cycle. A
     bank that leads for six cycles is a fault. All of this is built and unit-tested, but the steering is not yet fed in the living loop. The variation detector that would flag a cycle settling into a fixed point is not built.<sup class="ref"><a href="#ref-16" id="cite-16">[16]</a></sup></p>
 
     <h2>Night training and the collapse guard</h2>
-    <p>The night trains a shadow copy of the soul in a fixed order: slow-wave replay of the day in
-    order (about 78% of a 390-minute training window), dream windows (partly built; not yet run by the night's training step), rest, gates, a
+    <p>At night a copy of the soul is trained on the day's record, checked, and swapped in at
+    waking only if it passes. The collapse guard is a safeguard in that training. It stops the
+    soul's internal signals from shrinking to one constant value, which would leave the soul
+    unable to tell things apart. Night training is partial, and its dream windows are not yet
+    run.</p>
+    <p>The night trains a shadow copy of the soul in a fixed order. First comes slow-wave
+    replay of the day in
+    order (about 78% of a 390-minute training window). Then come dream windows (partly built, and not yet run by the night's training step), rest, gates, a
     reflex night, and a paired swap at waking. Day passes use AdamW at 10<sup>−3</sup>, at most
-    four passes, one scene per step, a diagonal-Fisher anchor to yesterday's weights (four times
-    stronger on the self bank and identity), and the shape term as a <em>collapse guard</em> at
-    weight 1. A stopping check after each pass compares learning in the state on held-out scenes
+    four passes and one scene per step. They also use a diagonal-Fisher anchor to yesterday's
+    weights, a pull back toward yesterday's version that is four times
+    stronger on the self bank and identity. The shape term serves as a <em>collapse guard</em> at
+    weight 1. A stopping check runs after each pass. It compares learning in the state on
+    held-out scenes
     (every tenth) against its pre-sleep value and keeps only the last good pass. A night is
-    refused if the targets' variance falls below half its pre-night value or their effective rank
-    below 0.8 of it, unless the variance is being lifted toward the hinge's set point. Over thirty
-    one-stream nights at size A, the guard lifted a fresh seed's target variance from 0.0032 to
-    0.80 by night 10 and 0.91 by night 30; the unguarded twin stayed at 0.003. The data flow, the
+    refused if the targets' variance falls below half its pre-night value or their effective rank below 0.8 of it. The exception is a night in which the variance is being lifted toward the hinge's set point.</p>
+    <p>One measurement shows the collapse guard at work. Over thirty
+    one-stream nights at size A, the collapse guard lifted a fresh seed's target variance from
+    0.0032 to
+    0.80 by night 10 and 0.91 by night 30. The unguarded twin, the same run without the
+    collapse guard, stayed at 0.003. The data flow, the
     identity gate and the dress rehearsal are described in
     <a href="day-and-night.html">The day and the night</a> and in
     <a href="../blog/2026-11-26-the-night-and-the-collapse-guard.html">the night research note</a>.<sup class="ref"><a href="#ref-17" id="cite-17">[17]</a></sup></p>
 
     <h2>The examiner and the scorer</h2>
-    <p>The examiner reads the system from outside, on forks of its state and on test copies, and
-    its readings are never training targets (a source scan enforces it). Its scorer turns 43
+    <p>The examiner is a separate program outside the mind that tests it, like an independent
+    examiner. Its scorer turns many test results into three confidence figures, called
+    credences. A credence is not a probability that the system is conscious. The scorer is
+    built, and no scoring has been run.</p>
+    <p>The examiner reads the system from outside, on forks of its state and on test copies.
+    Its readings are never training targets, and a source scan enforces it. Its scorer turns 43
     theory-derived indicators (19 for consciousness in eight theory families, 12 for
     self-awareness, 12 for subjective feeling) into three operational credences. Each indicator
     has three tiers: <em>a</em> built and wired, <em>f</em> works within a human band, and
-    <em>g</em> shown by intervention to be caused by the system's own state. For an indicator a
+    <em>g</em> shown by intervention to be caused by the system's own state. The formulas below
+    give each indicator a score <em>s</em>, and the largest share of that score depends on
+    tier <em>g</em>. For an indicator a
     mimic cannot pass,</p>
     <p class="eq"><em>s</em> = min(<em>h</em>, 0.2<em>a</em> + 0.3<em>af</em> + 0.5<em>afg</em>);  for a mimicable one, <em>s</em> = min(<em>h</em>, 0.2<em>a</em> + 0.8<em>afg</em>),</p>
-    <p>with a human ceiling <em>h</em> ∈ {1.0, 0.8, 0.6}. Per claim, the weighted score is normalized against a plain chatbot's score and the human ceiling,
-    <em>N</em> = (<em>E</em> − <em>E</em><sub>chat</sub>) / (<em>H</em> − <em>E</em><sub>chat</sub>),
-    then scaled by requirement coverage <em>q</em> and capped:
+    <p>with a human ceiling <em>h</em> ∈ {1.0, 0.8, 0.6}. The scores are then combined per
+    claim. The weighted score is first normalized against a plain chatbot's score and the human ceiling:
+    <em>N</em> = (<em>E</em> − <em>E</em><sub>chat</sub>) / (<em>H</em> − <em>E</em><sub>chat</sub>). It is then scaled by requirement coverage <em>q</em> and capped:
     <em>C</em> = min(0.95, <em>N</em>(0.5 + 0.5<em>q</em>)). Because the causal tier carries half
-    the weight, no claim can exceed 0.5 without the guards passing.<sup class="ref"><a href="#ref-18" id="cite-18">[18]</a></sup></p>
+    the weight, no claim can exceed 0.5 without the guard arms shown in Figure 4 passing.<sup class="ref"><a href="#ref-18" id="cite-18">[18]</a></sup></p>
+    <p>Figure 4 shows how a claim's credence is formed from the indicators.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -487,20 +673,22 @@ flowchart TB
       scorings of the system's own adult run.</figcaption>
     </figure>
     <p>The scorer and its calibration are built and tested on scripted references. No scoring has
-    been run: in version 1 of the indicator file every indicator's wiring check is still open, so
-    every claim reads zero, and the reference runs wait on a test-copy laboratory that is not
+    been run. In version 1 of the indicator file every indicator's wiring check is still open, so
+    every claim reads zero. The reference runs wait on a test-copy laboratory that is not
     built. Nine limits are printed with every report, beginning with the hard problem: a credence
     under a functionalist assumption is not a probability that the system is conscious. The method
     is set out in <a href="../blog/2026-11-27-scoring-a-mind.html">How to score a mind</a>.</p>
 
     <h2>What the models share, and what they lack</h2>
-    <p>Three design choices run through every model above. First, learning is confined: only the
-    soul and its reflex learn by gradient, and only offline, behind gates; everything else is a law
+    <p>Three design choices run through every model above, and so does one weakness. First,
+    learning is confined. Only the
+    soul and its reflex core learn by gradient, and only offline, behind gates. A gate is a
+    check that must pass before something is allowed. Everything else is a law
     with stated constants, so that its behavior can be read and tested. Second, measurement is
-    separated from training: no felt change, decision variable, confidence or credence may be a
+    separated from training. No felt change, decision variable, confidence or credence may be a
     target. Third, each law carries its human reference where one exists, and a battery to compare
-    against it. The shared weakness is just as clear: nearly every constant is a proposal, the
-    batteries that would calibrate them are mostly specified rather than run, and the learned
+    against it. The shared weakness is just as clear. Nearly every constant is a proposal. The
+    batteries that would calibrate them are mostly specified rather than run. The learned
     models have been measured only on synthetic worlds. The <a href="hypotheses.html">register</a>
     lists which of the underlying hypotheses these measurements touch.</p>
 
