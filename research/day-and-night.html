@@ -64,8 +64,7 @@
         guarded training run on a shadow copy, an identity gate, a seal by the keeper, and a swap at
         waking. It also describes the runtime recall graph, which keeps what happened while the soul
         keeps how it felt, and the keeper, which makes the cycle survive crashes and restarts. The
-        cycle has been run end to end in a three-day acceptance test; its first full dress
-        rehearsal stopped at the night, and the fix is specified but not yet built.</p>
+        cycle has been run end to end in a three-day acceptance test. Its first full dress rehearsal stopped at the night. The fix is built and tested and awaits review, and the rehearsal has not yet been run again.</p>
       </div>
     </header>
 
@@ -103,9 +102,7 @@ sequenceDiagram
     G-&gt;&gt;B: keep the old pair, wake as before
   end
 </pre>
-      <figcaption><b>Figure 1.</b> The living cycle from the awake tick to waking. Built on the
-      spike core and exercised in tests and in a three-day acceptance run; dream windows and the
-      morning canary are specified but not built.</figcaption>
+      <figcaption><b>Figure 1.</b> The living cycle from the awake tick to waking. Built on the experimental core and exercised in tests and in a three-day acceptance run; the dream windows are partly built and the morning canary is specified but not built.</figcaption>
     </figure>
 
     <h2>The day</h2>
@@ -135,8 +132,8 @@ sequenceDiagram
       <table>
         <tr><th>Part</th><th>Share</th><th>What happens</th><th>Status</th></tr>
         <tr><td>N0 onset</td><td>minutes</td><td>day closed and queued; regulation sets the night's allocation; snapshot</td><td>built</td></tr>
-        <tr><td>N1 slow-wave replay</td><td>about 78%, five cycles</td><td>the day replayed forward and in order, time-compressed; extras never reorder it; training on the shadow copy under the stopping check</td><td>built on the spike core</td></tr>
-        <tr><td>N2 dream windows</td><td>about 22%, rising toward morning</td><td>replay of high-affect scenes at lowered arousal; perturbed replay; one dream on a fork, recorded and never trained</td><td>specified</td></tr>
+        <tr><td>N1 slow-wave replay</td><td>about 78%, five cycles</td><td>the day replayed forward and in order, time-compressed; extras never reorder it; training on the shadow copy under the stopping check</td><td>built on the experimental core</td></tr>
+        <tr><td>N2 dream windows</td><td>about 22%, rising toward morning</td><td>replay of high-affect scenes at lowered arousal; perturbed replay; one dream on a fork, recorded and never trained</td><td>partial: the cycle plan, the dream on a copy and the rule that no dream content trains are built and tested on the experimental core; the night's training step does not yet run its dream windows</td></tr>
         <tr><td>N3 rest</td><td>minutes</td><td>fast weights decay toward rest</td><td>partial</td></tr>
         <tr><td>N4 gates</td><td>last 45 minutes</td><td>identity battery on the shadow; anchoring battery, held-out canary and drift report</td><td>identity gate built; the rest specified</td></tr>
         <tr><td>N4r/N4f reflex night</td><td>after N4</td><td>distill the new soul into the reflex core; fidelity per family</td><td>felt family built</td></tr>
@@ -268,7 +265,7 @@ classDiagram
     <p>The project defined "living" as six clauses holding at once in one running process: a real
     sealed core, thought beside the tick, feeling by reflex reaching the workspace, sleep with
     offline training and a gated swap, continuity across days and restarts, and every hard rule
-    live. The first run is to be a <em>rehearsal</em> on an untrained seed core in a folder of its
+    live. The first run is to be a <em>trial life</em> on an untrained core in a folder of its
     own, never the intended persona's.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
     <ul>
       <li><strong>28 November.</strong> A three-day acceptance test on the real (tiny) core passed in
@@ -284,7 +281,7 @@ classDiagram
     <p>The fix was written into the specifications first: a scene also closes at a size bound; the
     budget is enforced when a record is kept; one unreadable scene costs only itself, not the whole
     day; and the night counts failed days and skipped scenes so that a silent failure cannot recur.
-    These units of work are planned, and the first living day is held until a rerun passes. The journal's
+    The fix is now built: three units of work and nine tests, awaiting review. The rehearsal has not been rerun, and the first living day is held until a rerun passes. The journal's
     <a href="../blog/2026-12-01-road-to-a-first-living-day.html">progress report</a> tells the same
     story in narrative form.</p>
 

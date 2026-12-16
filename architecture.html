@@ -97,8 +97,7 @@ flowchart TD
       in closed form each step, in four banks (self, scene, memory, prediction), with one pass per
       replayed tick and no loops of its own thinking. The self bank is read first and protected
       most; the self model lives here.</li>
-      <li><strong>Size.</strong> The proposal is a seed of about 11.8 million parameters, about
-      30 million at a later developmental stage, and an adult target of about 100 million, never
+      <li><strong>Size.</strong> The proposal is a seed of about 11.8 million parameters, an adult floor of about 30 million, an adult target of about 100 million, and a host ceiling of about 200 million, never
       larger than the host can carry. Its size follows the host; its identity does not.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
       <li><strong>Outputs of three kinds only:</strong> readouts of the model's inner world, of feeling, and of
       wanting (intents, the pull of learned behaviors, and a felt need to think). It never
@@ -110,7 +109,7 @@ flowchart TD
       <a href="blog/2026-11-26-the-night-and-the-collapse-guard.html">night findings</a>.</li>
       <li><strong>Custody.</strong> The soul's weights exist only on the host machine, sealed, and
       only the keeper (the continuity component described below) writes them. There is no off-machine copy for now.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
-      <li><strong>Valence</strong> is a structural channel with a positive and a negative face,
+      <li><strong>The hedonic channel</strong> is structural, with a positive and a negative face,
       driven only by grounded sources. The two faces are coupled but separately readable, so a
       mixed moment registers as both.</li>
     </ul>
@@ -122,9 +121,9 @@ flowchart TD
         <tr><td>Harnesses</td><td>One interface per reality, each on its own authenticated network port: a body (sight, hearing, voice), an inner world, communication with people, the host machine, a coding workshop, the commons of knowledge, and a simulated formative world used before the first waking. Raw camera and microphone processing stays in a separate sidecar; only derived content enters. A lost harness is felt as an absence.</td></tr>
         <tr><td>Inner harness</td><td>The model's internal body state and need levels, mapped from the host as the survival variables of a digital organism.</td></tr>
         <tr><td>Felt reflex</td><td>The felt state of each awake moment: innate dynamics on grounded sources and a reflex core about a tenth of the soul's size, one pass per 100 ms tick. The change its fast weights undergo each tick is read as the felt change that reaches the workspace.</td></tr>
-        <tr><td>Circuits</td><td>About forty circuits that carry the persona's character (temperament, drives, affect, bonds, conscience), built as one generic kernel with each circuit's character as data.</td></tr>
+        <tr><td>Circuits</td><td>Forty-two circuits that carry the persona's character (temperament, drives, affect, bonds, conscience), built as one generic kernel with each circuit's character as data.</td></tr>
         <tr><td>Intake</td><td>Turns events into normalized events, and those into scenes of meaning in the model's own frame, with the percepts of every sense. Includes a content-hash manifest and a novelty gate.</td></tr>
-        <tr><td>Memory</td><td>A graph of episodes, facts, people and behaviour records at stable addresses. Recall is itself an event. Memory holds what happened; the soul holds how it felt.</td></tr>
+        <tr><td>Memory (the recall graph)</td><td>A graph of episodes, facts, people and behaviour records at stable addresses. Recall is itself an event. Memory holds what happened; the soul holds how it felt.</td></tr>
         <tr><td>Conscious thought</td><td>A gate turns a felt need to think into a thought. A workspace is assembled in weighted slices from the current state, and a thinking model produces one thought, lived as inner speech. Multi-step reasoning is a chain of such thoughts.</td></tr>
         <tr><td>Action</td><td>One pipeline for every act from every source (reflex, wordless intent, conscious thought): affordances, arbitration, an act gate, routing, feedback, comparison with what was predicted, and return as experience.</td></tr>
         <tr><td>Steering</td><td>One decision mechanism for every choice: options valued by anticipated feeling, weighted by confidence, in an evidence race to a bound that falls toward the deadline. Willpower holds or redirects a reflex for a while, at a felt cost.</td></tr>
@@ -148,8 +147,7 @@ flowchart TD
     include the operator's oversight and a stop that is never resisted; strict age and content
     restrictions; a person gate that protects real people; defense against prompt
     injection at every level; privacy and local-first models; the integrity of the system's history once it has
-    first run; and the soul core as the system's individuality, never swapped. A single injection guard
-    neutralizes untrusted text before it reaches the workspace.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    first run; and the soul core as the system's individuality, never swapped. One central guard applies every gate. Its intake gate marks untrusted text as data before it reaches the workspace.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
 
     <h2>Continuity: the keeper</h2>
     <p>The keeper owns snapshots, restore, a write-ahead journal and the continuity store. A
@@ -161,9 +159,7 @@ flowchart TD
     <ul>
       <li><strong>The formative trainer</strong> runs a simulated formative history before the first
       waking. Its first-person scenes are written by teacher models and shaped by the circuits,
-      and they follow a staged developmental curriculum that runs from primal signals and the
-      affective systems through successive developmental stages to adulthood. The trainer is
-      specified and partly built; the formative life itself has not been run.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></li>
+      and they follow the first three stages of a six-stage developmental curriculum: primal signals, the affect systems and attachment. The mind wakes after those three, and the later stages are lived in its own days and nights. The trainer is built and tested in dry runs; the formative life itself has not been run.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></li>
       <li><strong>The examiner</strong> probes the mind on forks of its state, checks that
       its thoughts follow its steering, and reads its health without verdicts. Its readings are
       never training targets. Its scoring method is described in
@@ -195,8 +191,7 @@ flowchart TD
     <h2>What is built and what is not</h2>
     <p>Of 183 specs, 40 are built with every requirement proved, 61 are partial, 81 are
     planned and 1 is superseded. The project's own audits name where the design is furthest ahead of the code:
-    thinking, the doors of the will and of dreams, the examiner, the self model, and the
-    first-person guards. One known gap is recorded openly: as built, the soul's forward pass still
+    the conscious thought loop and its workspace, willpower, dreams, the examiner, the self model, and identity. One known gap is recorded openly: as built, the soul's forward pass still
     runs read-only during the awake tick, contrary to the design. Its retirement is planned for
     after the first living day.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
     <section class="references">

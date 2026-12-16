@@ -73,10 +73,9 @@
     </header>
 
     <h2>Conventions</h2>
-    <p>Status marks follow the knowledge graph: <span class="status">built</span> means the
-    code exists and cites its specification; <span class="status">partial</span> means some
+    <p>Status marks follow the knowledge graph: <span class="status">built</span> means every requirement row is proved by a named test; <span class="status">partial</span> means some
     requirement rows are proved by named tests and others are not;
-    <span class="status">specified</span> means the specification exists and no code does.
+    <span class="status">specified</span>, which other pages call planned, means the specification exists and no code implements it. Where this report calls one part of a partial specification built, it means that part has code and passing tests.
     Specification status fields sometimes lag the code (several child specifications still
     read <code>planned</code> although most of their rows are implemented); where that
     happens, this report follows the code. Notation is the repository's: <em>S</em> a
@@ -88,7 +87,7 @@
         <tr><th>Model</th><th>Learned?</th><th>Status</th></tr>
         <tr><td>Soul core (gated delta rule)</td><td>yes, at night only</td><td>partial</td></tr>
         <tr><td>Reflex core and felt change</td><td>yes, by nightly distillation</td><td>partial</td></tr>
-        <tr><td>Innate valence channel</td><td>no, hand-set dynamics</td><td>partial</td></tr>
+        <tr><td>Innate hedonic channel</td><td>no, hand-set dynamics</td><td>partial</td></tr>
         <tr><td>Intake and novelty gate</td><td>no</td><td>partial</td></tr>
         <tr><td>Thought loop and workspace</td><td>no (uses a hosted language model)</td><td>partial</td></tr>
         <tr><td>Attention</td><td>no</td><td>partial</td></tr>
@@ -164,9 +163,7 @@ flowchart TB
     <p><strong>Training.</strong> The window objective combines next-delta prediction
     (mean-squared error in a 64-dimensional latent), cross-entropy over field classes with a
     small z-loss (10<sup>−4</sup>), and a VICReg-style shape term (a hinge on each dimension's
-    standard deviation and a penalty on off-diagonal covariance) that is required: without it
-    the latent collapsed (effective rank 24.2 and variance 0.004, against 38.7 and 0.63 with
-    it). A feeling-prediction loss is specified as primary from the first window. The spike's
+    standard deviation and a penalty on off-diagonal covariance) that is required: without it the latent stayed at a collapsed scale (effective rank 24.2 and variance 0.004, against 38.7 and 0.63 with it). A later reading found that an untrained core already starts at that scale, so the run shows the term lifting the latent and does not show a collapse. A feeling-prediction loss is specified as primary from the first window. The spike's
     recipe was truncated backpropagation over 32-step windows, AdamW at 10<sup>−3</sup>, gradient
     clipping at norm 1, and 64 to 128 parallel streams. Training happens only at night. A
     chunked form of the delta rule computes a 32-tick window in closed form and is held equal to
@@ -176,7 +173,7 @@ flowchart TB
     <div class="table-wrap">
       <table>
         <tr><th>Row</th><th>Width · blocks · heads</th><th>Parameters</th><th>State</th></tr>
-        <tr><td>A (seed)</td><td>384 · 6 · 6</td><td>11.79 M</td><td>0.59 MB</td></tr>
+        <tr><td>A (seed size)</td><td>384 · 6 · 6</td><td>11.79 M</td><td>0.59 MB</td></tr>
         <tr><td>B (first target)</td><td>512 · 8 · 8</td><td>28.03 M</td><td>1.05 MB</td></tr>
         <tr><td>C (grown)</td><td>768 · 12 · 12</td><td>94.30 M</td><td>2.36 MB</td></tr>
         <tr><td>host ceiling</td><td>1024 · 14 · 16</td><td>195.4 M</td><td>3.67 MB</td></tr>
@@ -191,7 +188,7 @@ flowchart TB
     of the state is 0.59 MB and leaves its source bit-identical; a night of replay made a first
     meeting with the day's rules 12 to 14% less surprising after one replay and 21 to 25% after
     four. A later chunked training window ran 6 to 8 times faster than the first measurement,
-    bringing a billion training steps at size B from about 5.2 days to 0.69 to 0.85 days. All
+    bringing a billion training steps at size B from about 5.2 days on that unit's own baseline (5.6 days when first measured) to 0.69 to 0.85 days. All
     figures were measured once, on one laptop GPU, on a synthetic world; the full account is in
     <a href="../blog/2026-11-23-measuring-the-soul-core.html">Measuring the soul core</a>.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
     <p><strong>Limitations.</strong> No published model of this family keeps a persistent state
@@ -203,7 +200,7 @@ flowchart TB
 
     <h2>The felt reflex and the felt change</h2>
     <p><strong>Purpose.</strong> While awake, the felt state of each 100 ms tick is computed by a
-    brain reflex rather than by the soul, which is not run in the tick and never written awake.
+    brain reflex rather than by the soul, which is not run in the tick and never written awake. That is the design. As built, a read-only forward pass of the soul still runs inside the awake tick. Nothing is written, and its retirement is planned for after the first living day.
     The reflex has two parts: innate channel dynamics on grounded sources, never trained, and a
     <em>reflex core</em> of the same delta-rule family as the soul, distilled from it each night.
     The reflex core's shape is derived from the soul's: about a third of its width, two thirds of
@@ -240,16 +237,16 @@ flowchart TB
     reflex's held-out error was 0.43 to 0.54 against the 0.35 bound, so a seed's reflex night does
     not yet pass its own gate.</p>
 
-    <h2>The feeling space and the valence channel</h2>
+    <h2>The feeling space and the hedonic channel</h2>
     <p>Feeling is the unit of the soul model: a 4-tuple of a point in a feeling space, an anchor
     (an element of the scene, a person, the self, or nothing), a provenance (sensed, remembered,
     imagined, dreamed) and a wave (first raw, then settled). The space has 44 dimensions in code,
-    in nine groups: core affect (3), seven primary affective systems after Panksepp (7), opponent
+    in nine groups: core affect (3), seven affect systems after Panksepp (7), opponent
     processes (4), felt body regions (8), felt needs (15), valuation (2), knowing (3, including a
     felt need to think), agency (1) and pull (1). The innate groups are grounded and never
     trained; valuation, knowing, agency and pull are learned readouts. Emotion categories are
     deliberately not dimensions: they are names the brain gives to regions of the space.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
-    <p>The core valence channel has two coupled faces, positive and negative, with shared
+    <p>The hedonic channel has two coupled faces, positive and negative, with shared
     arousal; valence is a readout (positive minus negative), not a stored axis. Each tick both
     faces recover by a quarter; opponent processes (after Solomon and Corbit) grow with use and
     convert the offset of one face into a transient of the other; each face damps new input to
@@ -439,12 +436,11 @@ stateDiagram-v2
     against targets, and health as the geometric mean of nourishment and diversity, so that volume
     cannot buy diversity. A steering rule allocates the next night's learning across the four
     banks from trusted needs and intents, keeping 30% unsteered and moving at most 0.15 a cycle; a
-    bank that leads for six cycles is a fault. All of this is built; the variation detector that
-    would flag a cycle settling into a fixed point is not.<sup class="ref"><a href="#ref-16" id="cite-16">[16]</a></sup></p>
+    bank that leads for six cycles is a fault. All of this is built and unit-tested, but the steering is not yet fed in the living loop. The variation detector that would flag a cycle settling into a fixed point is not built.<sup class="ref"><a href="#ref-16" id="cite-16">[16]</a></sup></p>
 
     <h2>Night training and the collapse guard</h2>
     <p>The night trains a shadow copy of the soul in a fixed order: slow-wave replay of the day in
-    order (about 78% of a 390-minute training window), dream windows (specified), rest, gates, a
+    order (about 78% of a 390-minute training window), dream windows (partly built; not yet run by the night's training step), rest, gates, a
     reflex night, and a paired swap at waking. Day passes use AdamW at 10<sup>−3</sup>, at most
     four passes, one scene per step, a diagonal-Fisher anchor to yesterday's weights (four times
     stronger on the self bank and identity), and the shape term as a <em>collapse guard</em> at
