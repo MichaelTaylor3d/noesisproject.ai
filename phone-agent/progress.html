@@ -52,57 +52,102 @@
       <h1>From a phone server to a paired daemon</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · covers 29 November to 13 December</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This page is a dated account of Phone Agent's first fifteen days. Phone Agent is a
+        private personal assistant for one person, and a side project of Noesis. It began as a
+        small server on a phone. On 5 December its center moved to a daemon, a background
+        program on the owner's home computer. Today the phone app is built and the move to the
+        daemon is under way. The planned search over the owner's data, called recall, is
+        specified but not yet built.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>Phone Agent's repository holds about 8,300 commits in its first fifteen days,
-    produced by the same agent-driven loop as Noesis. This entry picks out the milestones from that history.</p>
+        <p>Phone Agent's repository, the store of its code and notes, holds about 8,300 commits
+    in its first fifteen days. A commit is one saved change. The commits were produced by the
+    same agent-driven loop as Noesis, a repeating cycle of work carried out by AI coding
+    agents. This entry picks out the milestones from that history.</p>
       </div>
     </header>
 
     <h2>29 November: plumbing, then a graph</h2>
-    <p>The first commit built the essentials: an MCP (Model Context Protocol) server on Android<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> with TLS, bearer-token
-    authentication and a background service. The same day the Noesis development loop was ported,
-    the knowledge graph was bootstrapped, and a Python port of Noesis's graph checker landed. The first build phase produced working code before tests. A later directive required every unit to be built test-first, and the early code to be backfilled with tests that name the requirements they prove.</p>
+    <p>The first day laid the base and then set up the project's written record. The first
+    commit built the essentials: an MCP server on Android<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> with TLS, bearer-token
+    authentication and a background service. MCP, the Model Context Protocol, is a standard way
+    for AI programs to use outside tools. TLS is the encryption that protects web traffic. A
+    bearer token is a secret string that a client must present with each request.</p>
+    <p>The same day the Noesis development loop was ported, meaning adapted for this project.
+    The knowledge graph was bootstrapped. A knowledge graph is the project's single written
+    record of its research, design and decisions, kept as short linked notes. A Python port of
+    Noesis's checker also landed. The checker is a program that verifies, on every change,
+    that the knowledge graph and the code agree.</p>
+    <p>The first build phase produced working code before tests. A test is a small program
+    that checks one piece of code does what a requirement says. A later directive, an
+    instruction from the owner, required every unit to be built test-first. It also required
+    the early code to be backfilled with tests that name the requirements they prove.</p>
 
     <h2>30 November to 1 December: a launcher and day guide</h2>
-    <p>The app became the phone's launcher and day guide, with an assistant chat and a
-    growing set of modules over the owner's own data. Release builds were separated from debug
-    builds and signed only from material kept outside the repository.</p>
+    <p>In these two days the server grew into an app for daily use. The app became the phone's
+    launcher, the home screen that starts other apps, and a day guide. It had an assistant
+    chat and a growing set of modules over the owner's own data. Release builds, the versions
+    meant for real use, were separated from debug builds, the versions used during
+    development. Release builds are signed only from material kept outside the repository.</p>
 
     <h2>2 December: an experiment in going faster</h2>
-    <p>The owner tried a "fast mode": features first, with no tests, reviews or merges, first in
-    one lane and then with four agents sharing one working copy. It was reverted within the hour
-    ("go back to build as normal"), and the normal loop has stood since. The episode is recorded as decisions in the graph, and it is a small data point about the method: the review and test loop was judged worth its cost even under time pressure.</p>
+    <p>This day tested whether the usual checks could be skipped to go faster. The owner tried
+    a "fast mode": features first, with no tests, reviews or merges. It ran first in one lane,
+    and then with four agents sharing one working copy. It was reverted within the hour
+    ("go back to build as normal"), and the normal loop has stood since. The episode is
+    recorded as decisions in the knowledge graph. It is a small data point about the method:
+    the review and test loop was judged worth its cost even under time pressure.</p>
 
     <h2>3 to 4 December: guardrails and browser tasks</h2>
-    <p>A sealed vault and a purchase path that agents can only <em>propose</em> through were
-    added, under the invariant that money moves only after the user confirms the exact payment
-    on the phone. A browser service that can run a task in a signed-in browser was specified and
-    built, first inside the phone's Linux environment.</p>
+    <p>Two things were added: protection around money, and a way to run tasks in a browser.
+    The first was a sealed vault and a purchase path that agents can only <em>propose</em>
+    through. Both sit under a hard rule, which the project calls an invariant: money moves
+    only after the user confirms the exact payment on the phone. The second was a browser
+    service that can run a task in a signed-in browser. It was specified and built, first
+    inside the phone's Linux environment.</p>
 
     <h2>5 December: the redesign</h2>
-    <p>The owner moved the center of the system to a daemon, a background service on a home computer. The daemon becomes the system of record and the host of the AI sessions, and the phone becomes a paired interface,
-    enrolled by QR code into mutual TLS with both sides pinned. The phone's Linux environment was
-    retired, and a migration plan of about forty batches was written to move each module across
-    while the phone keeps running what is already built.</p>
+    <p>This is the day the design was turned around. The owner moved the center of the system
+    to a daemon, a background service on a home computer. The daemon becomes the system of
+    record, the one place where the authoritative copy of the data is kept. It also becomes
+    the host of the AI sessions. The phone becomes a paired interface, enrolled by QR code
+    into mutual TLS with both sides pinned. In mutual TLS each side proves its identity to the
+    other. Pinned means each side accepts only the one identity it recorded at pairing.</p>
+    <p>The phone's Linux environment was retired. A migration plan of about forty batches was
+    written to move each module across while the phone keeps running what is already built.</p>
 
     <h2>6 to 13 December: the daemon takes shape</h2>
+    <p>In this period the daemon gained its main parts.</p>
     <ul>
-      <li>The daemon's runtime knowledge graph (the connectome) took its structure: a root graph
-      of identities, sources and claims, a document graph, a single write ingress, and rules for
-      how corroboration is counted.</li>
+      <li>The daemon's runtime knowledge graph (the connectome) took its structure. This graph
+      is the knowledge the running system keeps about its owner's world. It has a root graph
+      of identities, sources and claims, a document graph, a single write ingress, and rules
+      for how corroboration is counted. The ingress is the one entry gate for everything
+      written to the graph. Corroboration means separate sources supporting the same
+      claim.</li>
       <li>Session routes let the phone's chat continue any of the daemon's AI sessions.</li>
-      <li>A batched, acknowledged push channel carries what only the phone senses to the
-      daemon.</li>
-      <li>On 12 December a live test suite for the AI reasoning paths was added, run against an
-      invented corpus with a hard cap on calls and time, so that no personal data is needed to
-      test them.</li>
-      <li>On 13 December images began to be read into the document graph by OCR.</li>
+      <li>A push channel carries what only the phone senses to the daemon. It sends in
+      batches, and each batch is acknowledged.</li>
+      <li>On 12 December a live test suite for the AI reasoning paths was added. It runs
+      against an invented corpus, a made-up set of documents, with a hard cap on calls and
+      time. No personal data is needed to test those paths.</li>
+      <li>On 13 December images began to be read into the document graph by OCR, software
+      that turns a picture of text into text.</li>
     </ul>
 
     <h2>Where it stands</h2>
-    <p>The phone app and its MCP door are built, and the daemon migration is under way. The connectome is partly built, with its root graph complete. The unified recall entry point is specified but not yet built. As with Noesis, the README is generated from the graph and
-    reports, spec by spec, how many requirements a test proves.</p>
+    <p>On 13 December some parts are built, one is partial and one is written down only. The
+    phone app and its MCP door are built, and the daemon migration is under way. The door is
+    the entrance through which AI tools reach the phone. The connectome is partial, with its
+    root graph complete. The unified recall entry point, the single way to search what the
+    system holds, is specified but not yet built.</p>
+    <p>As with Noesis, the README, the project's front-page summary, is generated from the
+    knowledge graph. It reports, specification by specification, how many requirements a test
+    proves. A specification is a note that states exactly what one part of the system must
+    do, as a numbered list of requirements.</p>
 
     <section class="references">
       <h2>Notes and references</h2>

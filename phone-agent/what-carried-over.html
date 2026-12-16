@@ -52,63 +52,112 @@
       <h1>What carried over from Noesis, and what was changed on purpose</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-11-29">29 November 2026</time> · with the recall research of early December</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>Phone Agent is a private personal assistant for one person. It is a side project of
+        Noesis and is not a mind. This page says what it took from Noesis.</p>
+        <ul>
+          <li>It took the whole working method: a written record that the code must match,
+          tests written before the code, and fixed roles for AI coding agents.</li>
+          <li>It studied Noesis's research on recall, which is how stored things are found
+          again, and reversed one part on purpose. A person's memory hides and loses things.
+          An assistant must never hide a correct fact.</li>
+          <li>The method is in use today. Phone Agent's own recall is specified and not yet
+          built.</li>
+        </ul>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Phone Agent began as a small engineering task. Within hours its owner asked
-    for it to be built the way Noesis is built. Later, when it needed a memory, it turned to Noesis's research on human recall and found that the most human part of that design was the part an assistant must not have.</p>
+    for it to be built the way Noesis is built. Later it needed a memory, and it turned to
+    Noesis's research on human recall. It found that the most human part of that design was
+    the part an assistant must not have.</p>
       </div>
     </header>
 
     <h2>The method transferred whole</h2>
-    <p>On its first day the owner asked for the project to receive "a new knowledge graph with
-    the same form and structure" as Noesis, the relevant agents and skills, and Noesis's
+    <p>Phone Agent took over Noesis's way of working as a whole. On its first day the owner
+    asked for the project to receive three things. The first was "a new knowledge graph with
+    the same form and structure" as Noesis. A knowledge graph is a project's single written
+    record of its research, design and decisions, kept as short linked notes. The second was
+    the relevant agents and skills. The third was Noesis's
     "highly engineered development loop." In practice that meant:</p>
     <ul>
-      <li>the same note types (specs with numbered requirement rows, decisions in the owner's
-      words, research, questions, invariants) and the same rule that the graph is normative;</li>
-      <li>a Python port of Noesis's graph checker, so that notes and code cite each other and a
-      README is regenerated from the graph;</li>
-      <li>the same red-then-green unit discipline and a gate before every merge;</li>
-      <li>the same division of agent roles: planning, implementing, reviewing, testing, merging,
-      and scheduled reconcile audits.</li>
+      <li>The same note types, and the same rule that the knowledge graph is normative, which
+      means the code must match it. The note types are specifications with numbered
+      requirements, decisions in the owner's words, research, questions and invariants. A
+      specification states exactly what one part of the system must do. A requirement is one
+      testable statement in it, and an invariant is a hard rule that must always hold.</li>
+      <li>A Python port of Noesis's checker, the program that verifies on every change that
+      the knowledge graph and the code agree. Notes and code cite each other. A README, the
+      project's front-page summary, is regenerated from the knowledge graph.</li>
+      <li>The same red-then-green discipline for each unit of work. The test is written first
+      and seen to fail (red), then the code is written that makes it pass (green). A gate, a
+      check that must pass, stands before every merge.</li>
+      <li>The same division of agent roles: planning, implementing, reviewing, testing,
+      merging, and scheduled reconcile audits.</li>
     </ul>
-    <p>The transfer was a small test of the method's generality: a process designed to keep a theory of mind consistent with its code turned out to be equally usable for an ordinary, security-sensitive application.</p>
+    <p>The transfer was a small test of the method's generality. The process was designed to
+    keep a theory of mind consistent with its code. It turned out to be equally usable for an
+    ordinary, security-sensitive application.</p>
 
     <h2>Studying Noesis's memory</h2>
-    <p>When Phone Agent needed recall over its owner's data, its research phase read Noesis's
-    three retrieval systems directly in code and recorded what was built, what was only planned,
-    and what was measured:</p>
+    <p>Before designing its own recall, Phone Agent studied how Noesis finds stored
+    information. When Phone Agent needed recall over its owner's data, its research phase read
+    Noesis's three retrieval systems directly in code. It recorded what was built, what was
+    only planned, and what was measured:</p>
     <ul>
-      <li>the design graph's <strong>context packs</strong>, built and measured against gold and
-      held-out sets;</li>
-      <li>the live mind's <strong>activation-based memory</strong>, partly built: a single
-      write path, versioned notes, a use history ranked by the base-level equation of the ACT-R cognitive architecture (which scores a memory by how recently and how often it was used)<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>, and
-      a spread of activation that discounts links shared by many notes (the "fan" effect);<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
-      <li>a <strong>recall router</strong> from Noesis's first version, designed but never built.</li>
+      <li>The knowledge graph's <strong>context packs</strong>. A context pack is a bounded
+      bundle of the most relevant notes for one task. They are built, and they were measured
+      against gold and held-out sets. Those are test questions with known right answers, some
+      of them kept aside from tuning.</li>
+      <li>The <strong>activation-based memory</strong> of the running Noesis mind, which is
+      partial. Activation is a score for how readily a note comes to mind. This memory has a
+      single write path, versioned notes and a use history. The history is ranked by the
+      base-level equation of the ACT-R cognitive architecture, which scores a memory by how
+      recently and how often it was used.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> It also has a spread of activation that discounts
+      links shared by many notes (the "fan" effect).<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
+      <li>A <strong>recall router</strong> from Noesis's first version, designed but never built.</li>
     </ul>
-    <p>The survey also recorded the gaps: Noesis's live memory records no measured recall number,
-    and most of its planned index stores do not yet exist. Phone Agent took the parts that were
-    built and sound (one write path, indexes that can be rebuilt from the graph, the use prior,
-    the fan discount). Its first recall study rejected a model call inside recall as too slow
-    and as an unnecessary flow of data off the device; the later recall specification allows one
-    only when a cheaper plan's evidence is judged insufficient and the caller permits it.</p>
+    <p>The survey also recorded the gaps. Noesis's live memory records no measured recall
+    number, and most of its planned index stores do not yet exist. An index store is a lookup
+    table that makes searching fast.</p>
+    <p>Phone Agent took the parts that were built and sound. They are one write path, indexes
+    that can be rebuilt from the graph, the use prior and the fan discount. The use prior is
+    the head start given to items used recently and often.</p>
+    <p>Its first recall study rejected a model call, a request to an AI model, inside recall.
+    It judged such a call too slow, and an unnecessary flow of data off the device. The later
+    recall specification allows one only when a cheaper plan's evidence is judged insufficient
+    and the caller permits it.</p>
 
     <h2>The deliberate inversion</h2>
-    <p>Noesis makes recall <em>human</em> on purpose. Competing memories are penalized,
-    suppression is possible, dreams are faint, and effort sets the threshold for what comes to
-    mind.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup> In a model of a person those are features, because forgetting and interference are part of how a mind works.</p>
-    <p>For an assistant, the same behaviour is a defect. Phone Agent's research stated the conflict plainly ("a hidden correct fact is a defect") and resolved it with three rules:</p>
+    <p>Noesis's memory is designed to forget the way a person does, and Phone Agent turns that
+    around on purpose. Noesis makes recall <em>human</em> on purpose. Competing memories are
+    penalized. Suppression is possible. Dreams are faint. Effort sets the threshold for what
+    comes to mind.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup> In a model of a person those are features, because forgetting
+    and interference are part of how a mind works. Interference is one memory getting in the
+    way of another.</p>
+    <p>For an assistant, the same behavior is a defect. Phone Agent's research stated the conflict plainly ("a hidden correct fact is a defect") and resolved it with three rules:</p>
     <ol>
-      <li>use the human-style use prior only to <em>rank</em> results;</li>
-      <li>never let recall lower a fact's reachability;</li>
-      <li>forget nothing that the graph's history rule keeps.</li>
+      <li>Use the human-style use prior only to <em>rank</em> results.</li>
+      <li>Never let recall lower a fact's reachability.</li>
+      <li>Forget nothing that the graph's history rule keeps.</li>
     </ol>
-    <p>The point generalizes: a model of human cognition is not automatically a good model for a tool. Borrowing from cognitive science works best when each mechanism is examined for
-    whether its human purpose matches the new system's purpose, and inverted when it does not.</p>
+    <p>The point generalizes. A model of human cognition is not automatically a good model
+    for a tool. Borrowing from cognitive science works best when each mechanism is examined
+    for whether its human purpose matches the new system's purpose. Where the two purposes do
+    not match, the mechanism is inverted.</p>
 
     <h2>A shared vocabulary</h2>
-    <p>Phone Agent also borrowed a name. Its runtime knowledge graph is called the
-    <em>connectome</em>, as the wiring of Noesis's brain is. The structures differ (a graph of claims about documents rather than a gated wiring of cores and circuits), but the idea is shared: one structure with typed, sourced links should hold everything the system can reach.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <p>Phone Agent also borrowed one name from Noesis, for a different structure. Its runtime
+    knowledge graph, the knowledge the running system keeps, is called the
+    <em>connectome</em>. Noesis uses the same word for the wiring of its brain, the declared
+    list of which parts may pass information to which.</p>
+    <p>The structures differ. Phone Agent's is a graph of claims about documents. Noesis's is
+    a gated wiring of cores and circuits. There a core is a separate model that handles one
+    ability, and a circuit is a part that carries one aspect of the mind's character. The
+    idea is shared: one structure with typed, sourced links should hold everything the system
+    can reach.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
 
     <section class="references">
       <h2>Notes and references</h2>
