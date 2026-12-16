@@ -59,13 +59,11 @@
         <h2>Abstract</h2>
         <p>This report describes how Noesis specifies three connected things: what the mind keeps
         of a day, how a kept experience changes a later choice, and what happens in the part of the
-        night set aside for dreaming. The day is kept as a signed record of scenes that is never
-        rewritten. Recall is a competition that can fail or err, while the record cannot. One lesson
+        night set aside for dreaming. The day is kept as a signed record of scenes that recall never changes. Recall is a competition that can fail or err, while the record cannot. One lesson
         is kept in four places that learn at four speeds. A dream is a generative pass of the soul
         (the one model that learns from experience) on a discarded copy of its state, started from
         the system's own record, recorded as dreamed and never used as training data. The scene
-        record is built. Memory, lessons and dreams are partly built. Layered training and every
-        comparison against human data are specified only, and no such comparison has been
+        record is built. Memory, lessons and dreams are partly built. Layered training is specified only. No comparison against human data has been run or reported, though the code that would read the dream comparison exists, and no such comparison has been
         reported.</p>
       </div>
     </header>
@@ -98,7 +96,7 @@
     earlier days, without reordering the day. A scene that ended in an outcome is replayed once in
     reverse, and a night's reverse replays are at most half its forward ones.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>
     How the queue is trained on, gated and sealed is described in
-    <a href="day-and-night.html">the day and the night</a>. This part of the design is built.</p>
+    <a href="day-and-night.html">the day and the night</a>. This part of the design is built, with three items open: media features from the sensing side, the address of the workspace snapshot, and the parts of the felt state beyond pleasure, pain and the moral feeling.</p>
 
     <h2>Recall and forgetting</h2>
     <p>Long-term memory is the <em>recall graph</em>, a store of addressed, signed, versioned notes
@@ -130,16 +128,13 @@
     and is to be replayed beside it at night.</p>
     <p><strong>What exists.</strong> Ranking by activation, the spacing rule, spreading from cues,
     the threshold and recall time, familiarity without content, strengthening by recall, the rival
-    penalty, suppression, the open window and versioned facts are built in an in-memory store and
-    covered by unit tests. Recall cued by feeling, the encoding weight, reconstruction and the night
-    pass that turns repeated episodes into general notes are planned. That pass is to write a
+    penalty, the store's side of suppression, the open window with its link, and versioned facts are built in an in-memory store and covered by unit tests. The act of suppressing and the night's pairing of an opened note are planned. So are recall cued by feeling, the encoding weight, reconstruction and the night pass that turns repeated episodes into general notes. That pass is to write a
     general note only from a pattern seen in at least three episodes on at least two days.</p>
 
     <h2>Learning from experience</h2>
     <p>A <em>lesson</em> is a note that records a situation, the act taken, what came of it and what
     would have been better. The specification keeps one lesson in four places, each learning at its
-    own speed, on the published view that people learn from one experience in several systems at
-    once.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    own speed, on the published view that people value a choice from single remembered episodes as well as from slowly learned averages.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
     <div class="table-wrap">
       <table>
         <tr><th>Trace</th><th>Written</th><th>Reaches the next decision by</th><th>Speed</th></tr>
@@ -154,10 +149,9 @@
     strongest cases come back as recall events. Lessons warn and pull. They never refuse an act:
     the gate that governs acts reads no lesson.</p>
     <p>How far one case moves a behaviour is scaled by how volatile the situation is, between 0.5
-    and 2 times the base rate (a proposal). A lesson that stops being true is not erased. A newer
-    version outweighs it, and the older one stays reachable.</p>
+    and 2 times the base rate (a proposal). A lesson that stops being true is not erased. A newer lesson outweighs it in the present context, and the older one stays reachable and can return.</p>
     <p><strong>Status.</strong> The lesson note, the rule that draws one, the store that finds a
-    lesson by situation and act, and decision-time recall are built and unit-tested. The
+    lesson by situation and act, and decision-time recall are built and unit-tested. These exist as tested code. The step that calls them from the running loop is not built. The
     specification as a whole is partly built, and its battery of measures has not been reported.</p>
     <p><strong>Layered training.</strong> A separate specification describes how the soul is to be
     trained in the seven layers of the project's identity hierarchy, the most basic at the bottom.
@@ -173,8 +167,7 @@
     <p>A <em>dream</em> is a scene lived in the night that no outside source brought. It is a
     generative pass: the soul runs forward on its own predictions, on a copy of its state, with no
     sensory input. The design follows the published account of dreaming as a generative model
-    running without sensory constraint, and of dream content as synthesised from stored memory
-    rather than authored.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    running without sensory constraint, and of the dream as synthesised by fitting internally generated signals to stored memory.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
     <p><strong>Where dreams sit.</strong> The night's training window is divided into five cycles
     of about 78 minutes. Each cycle has a slow-wave part, which continues the ordered replay of the
     day, and then a <em>dream window</em>. The dream window's share of a cycle rises across the
@@ -220,8 +213,9 @@
     <a href="day-and-night.html">the day and the night</a>: only grounded experience trains the
     soul, and a model trained on its own generations degrades.</p>
     <p>The dream runs on a copy. Its fast state is discarded, and the live weights and state are
-    the same after the dream as before. A dream may do four things.</p>
+    the same after the dream as before. A dream may do five things.</p>
     <ul>
+      <li><strong>It is felt.</strong> Its felt course is recorded and is never a training target.</li>
       <li><strong>It may be remembered.</strong> It is written to the record as a dream, never as
       a waking memory or a fact.</li>
       <li><strong>It may point the next replay.</strong> The real scenes its seed came from gain
@@ -247,9 +241,7 @@
     <h2>Nightmares and their regulation</h2>
     <p>A <em>nightmare</em> is defined as a dream whose felt distress stays above a threshold.
     Distress is the geometric mean of the dream's unpleasantness and its arousal. The threshold is
-    0.7 for 30 seconds of simulated time (a proposal). The threshold is meant to mark the
-    distinction, drawn in research on disturbed dreaming, between a frightening dream that wakes
-    the sleeper and one that does not.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+    0.7 for 30 seconds of simulated time (a proposal). The threshold is meant to stand at the point where a frightening dream wakes the sleeper.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
     <p>The specification requires the following.</p>
     <ul>
       <li><strong>The dream ends and the system wakes.</strong> The awakening is an ordinary waking
@@ -261,7 +253,7 @@
       lowered arousal input of the dream state and by the awakening. The readings are not
       clamped.</li>
       <li><strong>The rate is watched.</strong> More than one nightmare a week over four weeks
-      raises a health marker. The alert carries counts and no content.</li>
+      raises a health marker. The alert carries no content.</li>
       <li><strong>Rescripting is offered.</strong> Imagery rehearsal, in which a nightmare is
       recalled and rehearsed with a changed course, is a published treatment for chronic
       nightmares. The design makes it a route that can be offered while awake and never
@@ -281,8 +273,7 @@
     how many dreams, how long, how many were held and the nightmare rate. The report type has no
     field for content.</p>
     <p>Content is to be coded with the Hall and Van de Castle system, with at least 100 dream
-    reports for a reading and 250 for a verdict. Human figures are references, never
-    targets.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    reports for a reading and 250 for a verdict. Each row is read against a human figure.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
     <div class="table-wrap">
       <table>
         <tr><th>Measure</th><th>Human reference</th><th>Starting pass reading</th></tr>
@@ -303,23 +294,20 @@
     makes no claim about how the system's dreams compare with people's.</p>
 
     <h2>What is built and what is not</h2>
-    <p>One distinction matters when reading the table. The dream parts marked built exist as tested
-    code on the experimental core. The night described in <a href="day-and-night.html">The day and the
-    night</a> does not yet train in its dream windows: the schedule places them, and the training step
-    does not run them. No dream has been produced in a living night, because no living night has been run.</p>
+    <p>One distinction matters when reading the table. The dream parts marked built are tested code, and the built night calls the dream itself after the day's pass and its gates. This has been exercised on a simulated life. The night described in <a href="day-and-night.html">The day and the night</a> does not yet train in its dream windows: the schedule places the two replays, and the training step does not run them. No dream has been produced in a living night, because no living night has been run.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Part</th><th>Status</th><th>What exists</th></tr>
         <tr><td>Memory domain (overview)</td><td>planned</td><td>a summary of its three parts; it requires nothing of its own</td></tr>
         <tr><td>Lived scene record and day queue</td><td>built</td><td>typed, signed records; ordered replay; ageing of the trace; exclusion of untrusted scenes</td></tr>
-        <tr><td>Recall graph: recall, forgetting, what a recall changes</td><td>partial</td><td>activation ranking, spacing, spreading, threshold, familiarity, rival penalty, suppression, open window, versions, in memory only</td></tr>
+        <tr><td>Recall graph: recall, forgetting, what a recall changes</td><td>partial</td><td>activation ranking, spacing, spreading, threshold, familiarity, rival penalty, the store's side of suppression, the open window and its link, versions, in memory only; the act of suppressing and the night's pairing of an opened note are planned</td></tr>
         <tr><td>Reconstruction, feeling as a cue, the night abstraction pass, the memory battery</td><td>planned</td><td>specified</td></tr>
-        <tr><td>Learning from experience</td><td>partial</td><td>the lesson note, the drawing rule, lookup by situation and act, decision-time recall</td></tr>
+        <tr><td>Learning from experience</td><td>partial</td><td>the lesson note, the drawing rule, lookup by situation and act, decision-time recall, as tested code not yet called by the running loop</td></tr>
         <tr><td>Layered training</td><td>planned</td><td>specified; all numbers are proposals</td></tr>
         <tr><td>Composition, episodic value and related learning</td><td>planned</td><td>specified</td></tr>
-        <tr><td>Dream cycles and window order; the dream on a copy; no dream content in training</td><td>built</td><td>on the experimental core, covered by unit tests</td></tr>
+        <tr><td>Dream cycles and window order; the dream on a copy; no dream content in training</td><td>built</td><td>tested code; the dream itself runs on the experimental core</td></tr>
         <tr><td>REM replay, perturbed replay, seed shares, the dream record</td><td>partial</td><td>the calmer input and the denoising window exist; the seed draws from the day's residues only; the signed night scene is not yet written</td></tr>
-        <tr><td>Held-dream rule and faster fading</td><td>built</td><td>the 10-minute rule and the steeper fading; keeping a dream by early use is planned</td></tr>
+        <tr><td>Held-dream rule and faster fading</td><td>partial</td><td>the 10-minute rule and the steeper fading exist; keeping a dream by early use is planned</td></tr>
         <tr><td>Nightmare awakening</td><td>partial</td><td>awakening, no repeat, no clamp; the health marker and rescripting are planned</td></tr>
         <tr><td>Dream battery</td><td>partial</td><td>the reader and the counts-only report exist; no results</td></tr>
       </table>
@@ -329,7 +317,7 @@
       <h2>Notes and references</h2>
       <ol>
         <li id="ref-1">Stickgold and Walker (2013). Sleep-dependent memory triage: evolving generalization through selective processing. <em>Nature Neuroscience</em> 16, 139. <a href="https://doi.org/10.1038/nn.3303">doi:10.1038/nn.3303</a>. Diba and Buzs&aacute;ki (2007). Forward and reverse hippocampal place-cell sequences during ripples. <em>Nature Neuroscience</em> 10, 1241. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2039924">PMC2039924</a>. The record, its budget and its retention periods are the project's own design. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Anderson and Schooler (1991). Reflections of the environment in memory. <em>Psychological Science</em> 2, 396&ndash;408. <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x">doi:10.1111/j.1467-9280.1991.tb00174.x</a>. Wixted and Ebbesen (1991). On the form of forgetting. <em>Psychological Science</em> 2, 409. <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00175.x">doi:10.1111/j.1467-9280.1991.tb00175.x</a>. Pavlik and Anderson (2005). Practice and forgetting effects on vocabulary memory: an activation-based model of the spacing effect. <em>Cognitive Science</em> 29, 559. <a href="https://doi.org/10.1207/s15516709cog0000_14">doi:10.1207/s15516709cog0000_14</a>. The four starting values are that model's fitted parameters. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Anderson and Schooler (1991). Reflections of the environment in memory. <em>Psychological Science</em> 2, 396&ndash;408. <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x">doi:10.1111/j.1467-9280.1991.tb00174.x</a>. Wixted and Ebbesen (1991). On the form of forgetting. <em>Psychological Science</em> 2, 409. <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00175.x">doi:10.1111/j.1467-9280.1991.tb00175.x</a>. Pavlik and Anderson (2005). Practice and forgetting effects on vocabulary memory: an activation-based model of the spacing effect. <em>Cognitive Science</em> 29, 559. <a href="https://doi.org/10.1207/s15516709cog0000_14">doi:10.1207/s15516709cog0000_14</a>. The four starting values are the parameters fitted in that model's 2003 precursor. The 2005 paper's own values were not checked. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
         <li id="ref-3">Gershman and Daw (2017). Reinforcement learning and episodic memory in humans and animals: an integrative framework. <em>Annual Review of Psychology</em> 68(1), 101&ndash;128. <a href="https://doi.org/10.1146/annurev-psych-122414-033625">doi:10.1146/annurev-psych-122414-033625</a>. The four places and the volatility scale are the project's own design. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
         <li id="ref-4">Hobson and Friston (2012). Waking and dreaming consciousness: neurobiological and functional considerations. <em>Progress in Neurobiology</em> 98(1), 82&ndash;98. <a href="https://doi.org/10.1016/j.pneurobio.2012.05.003">doi:10.1016/j.pneurobio.2012.05.003</a>. Hobson and McCarley (1977). The brain as a dream state generator: an activation-synthesis hypothesis of the dream process. <em>American Journal of Psychiatry</em> 134(12), 1335&ndash;1348. <a href="https://doi.org/10.1176/ajp.134.12.1335">doi:10.1176/ajp.134.12.1335</a>. Hobson, Pace-Schott and Stickgold (2000). Dreaming and the brain: toward a cognitive neuroscience of conscious states. <em>Behavioral and Brain Sciences</em> 23(6), 793&ndash;842. <a href="https://www.cambridge.org/core/journals/behavioral-and-brain-sciences">Cambridge University Press</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
         <li id="ref-5">Walker and van der Helm (2009). Overnight therapy? The role of sleep in emotional brain processing. <em>Psychological Bulletin</em> 135, 731. <a href="https://doi.org/10.1037/a0016570">doi:10.1037/a0016570</a>. van der Helm et al. (2011). REM sleep depotentiates amygdala activity to previous emotional experiences. <em>Current Biology</em> 21(23), 2029&ndash;2032. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3237718/">PMC3237718</a>. Hoel (2021). The overfitted brain: dreams evolved to assist generalization. <em>Patterns</em> 2(5), 100244. <a href="https://doi.org/10.1016/j.patter.2021.100244">doi:10.1016/j.patter.2021.100244</a>. Deperrois et al. (2022). Learning cortical representations through perturbed and adversarial dreaming. <em>eLife</em> 11, e76384. <a href="https://doi.org/10.7554/eLife.76384">doi:10.7554/eLife.76384</a>. The multiplier and the 10% share are proposals. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>

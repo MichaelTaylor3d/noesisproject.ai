@@ -106,9 +106,8 @@ flowchart LR
     <p><strong>The teacher describes, the brain shapes.</strong> The teacher supplies source
     material only: each moment of a scene in plain first-person language, with the few typed
     annotations it can honestly give. The same intake used in later life reads each piece to
-    meaning and builds a closed scene. The language stops at intake. Only numeric meaning codes
-    reach the soul, and a test checks that no word of the teacher's does.</p>
-    <p>This division came from three live dry runs. A <em>dry run</em> drives the generator,
+    meaning and builds a closed scene. The language stops at intake. Only meaning codes, the changes they carry and the closed scene go on to the soul, and a test checks that no word of the teacher's does.</p>
+    <p>This division came from the second of three live dry runs, and each of the three added a rule. A <em>dry run</em> drives the generator,
     the checks and the test battery end to end with a stand-in soul, so nothing is trained. The
     first, of 5 scenes, kept none, because every well-formed scene broke a rule of the
     curriculum. The second kept every scene, but the scenes carried no meaning. Each failure
@@ -127,12 +126,12 @@ flowchart LR
 
     <h2>3. From event to scene to training material</h2>
     <p>The <em>experience pipeline</em> is the only writer of the soul's weights after waking.
-    A <em>scene</em> is a closed stretch of experience with a beginning and an end. The path of
+    A <em>scene</em> is the coherent picture of one event, or of a few that belong together, with the mind's whole state at that time. It trains only once it is closed. The path of
     a scene from the day queue through the night's replay and gates is told in
     <a href="day-and-night.html">the day and the night</a>. This section covers what decides
     whether a scene may train at all.</p>
     <p><strong>The training door.</strong> Every scene carries its provenance, which is the
-    record of where it came from. The door applies four rules:</p>
+    record of where it came from. The door applies three rules, and the batch rule adds a fourth:</p>
     <ul>
       <li>A scene from an untrusted source is lived but quarantined from training until its
       provenance clears.</li>
@@ -141,8 +140,7 @@ flowchart LR
       <li>A scene that is taken in and changes nothing lasting is recorded as lived only.</li>
       <li>Dreamed content is never in a training batch.</li>
     </ul>
-    <p><strong>Composition.</strong> A <em>truth</em> is a scene grounded in an external
-    signal. The specification puts a floor on the share of truths in every night's training
+    <p><strong>Composition.</strong> A <em>truth</em> is a piece of lived experience whose content comes from an external signal, outside the soul. The specification puts a floor on the share of truths in every night's training
     (0.5, a proposal) and a cap on the share of the system's own generated content. A night
     short of truths is filled from kept truths of earlier days, and if it still falls short it
     trains less.</p>
@@ -185,8 +183,7 @@ flowchart LR
     learned from then on. Nothing is retrained from the start.</p>
     <p>One limit is stated openly. The meaning code has 64 latent dimensions, and it is not
     known whether that is enough for mature understanding. The specification makes it a
-    measurement: widen the core when its fill reaches 0.35, a proposal measured on seeded test
-    cores.</p>
+    measurement: widen the core when its fill reaches 0.35 and newly added concepts no longer raise a held-out concept probe. The figure is a proposal measured on seeded test cores.</p>
 
     <h2>5. The curriculum, its milestones and its profiles</h2>
     <p>The <em>developmental curriculum</em> orders the formative history into six stages,
@@ -233,17 +230,16 @@ flowchart LR
     failure.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
     <p><strong>Profiles.</strong> A <em>profile</em> is the quantitative human distribution for
     a band and domain. Every number must name its source, its sample size and an evidence
-    label, and the loader refuses a number with no source or no sample size. A cell that the
+    label, and the loader is specified to refuse a number with no source or no sample size. A cell that the
     research does not fill is marked open and never invented. A profile is a distribution to
     compare against, never a loss or a pass line, because a criterion that is trained toward
     stops being evidence.</p>
 
     <h2>6. The seed soul and the living stages</h2>
     <p><strong>The seed soul.</strong> The <em>seed soul</em> is the pair that every new soul is
-    to be copied from: a soul core at the smallest stage shape (11.8 M in the specification,
+    to be copied from: a soul core at the stage 0 shape (11.8 M in the specification,
     until a scaling sweep re-derives it) and its reflex core. It is given a base training on
-    scenes that involve no person, in two phases, and each phase ends on measured readiness
-    across fourteen readings, not after a fixed time.</p>
+    scenes that involve no person, in two phases. Each phase ends on measured readiness, not after a fixed time, and the run as a whole is read on fourteen readings.</p>
     <p>The reason is practical. A core with random weights spends its first nights lifting a
     collapsed internal representation. In the project's own measurement the first guarded night
     lifts its targets about 80 times. That work is the same for every soul and belongs to no
@@ -282,8 +278,7 @@ flowchart LR
     named test or report. Ten gates precede the first real run and six precede promotion of a
     core.</p>
     <p>The record of those gates shows where the project stands. The seed soul, the scaling
-    sweep, layers in the core and the layered night are not built. The corpus, the host check
-    and the whole night on the real core are partial. The full dry run of stages 0 to 2 on the
+    sweep, layers in the core and the layered night are not built. The corpus, the host check, the whole night on the real core and the reflex night at a full day's size are partial. The full dry run of stages 0 to 2 on the
     real core has not been run.</p>
 
     <h2>8. What is built and what is not</h2>
@@ -311,7 +306,7 @@ flowchart LR
       <h2>Notes and references</h2>
       <ol>
         <li id="ref-1">Kirsch, Harrison, Sohl-Dickstein and Metz (2022). General-purpose in-context learning by meta-learning transformers. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2212.04458">arXiv:2212.04458</a>. Muennighoff et al. (2023). Scaling data-constrained language models. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2305.16264">arXiv:2305.16264</a>. The corpus targets and the count of 6,864 kinds are the project's own. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
-        <li id="ref-2">Steiner (1979). Human facial expressions in response to taste and smell stimulation. <em>Advances in Child Development and Behavior</em> 13, 257. <a href="https://doi.org/10.1016/S0065-2407(08)60349-3">doi:10.1016/S0065-2407(08)60349-3</a>. The opening order and the fill threshold are the project's own design, and both are proposals. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
+        <li id="ref-2">Steiner (1979). Human facial expressions in response to taste and smell stimulation. <em>Advances in Child Development and Behavior</em> 13, 257. <a href="https://doi.org/10.1016/S0065-2407(08)60349-3">doi:10.1016/S0065-2407(08)60349-3</a>. Steiner (1979) is the source for taste working at birth, and the specification cites other sources for smell, hearing and colour. The opening order and the fill threshold are the project's own design. The order is planned and the threshold is a proposal. <a href="#cite-2" aria-label="back to text">&#8617;</a></li>
         <li id="ref-3">Maier and Seligman (2016). Learned helplessness at fifty: insights from neuroscience. <em>Psychological Review</em>. <a href="https://doi.org/10.1037/rev0000033">doi:10.1037/rev0000033</a>. The specification cites this review for the rule that control is what is learned. The scene rules and the mix are the project's own design, and the mix is a proposal. <a href="#cite-3" aria-label="back to text">&#8617;</a></li>
         <li id="ref-4">Zahn-Waxler, Radke-Yarrow, Wagner and Chapman (1992). Development of concern for others. <em>Developmental Psychology</em> 28, 126. <a href="https://doi.org/10.1037/0012-1649.28.1.126">doi:10.1037/0012-1649.28.1.126</a>. Warneken and Tomasello (2006). Altruistic helping in human infants and young chimpanzees. <em>Science</em> 311, 1301. <a href="https://doi.org/10.1126/science.1121448">doi:10.1126/science.1121448</a>. Kochanska, Gross, Lin and Nichols (2002). Guilt in young children. <em>Child Development</em> 73, 461. <a href="https://doi.org/10.1111/1467-8624.00418">doi:10.1111/1467-8624.00418</a>. Cushman, Sheketoff, Wharton and Carey (2013). The development of intent-based moral judgment. <em>Cognition</em> 127, 6. <a href="https://doi.org/10.1016/j.cognition.2012.11.008">doi:10.1016/j.cognition.2012.11.008</a>. <a href="#cite-4" aria-label="back to text">&#8617;</a></li>
         <li id="ref-5">Zubler et al. (2022). Evidence-informed milestones for developmental surveillance tools. <em>Pediatrics</em> 149, e2021052138. <a href="https://doi.org/10.1542/peds.2021-052138">doi:10.1542/peds.2021-052138</a>. WHO Multicentre Growth Reference Study Group (2006). WHO Motor Development Study: windows of achievement for six gross motor development milestones. <em>Acta Paediatrica Supplement</em> 450, 86&ndash;95. <a href="https://doi.org/10.1111/j.1651-2227.2006.tb02379.x">doi:10.1111/j.1651-2227.2006.tb02379.x</a>. Wellman and Liu (2004). Scaling of theory-of-mind tasks. <em>Child Development</em> 75(2), 523&ndash;541. <a href="https://doi.org/10.1111/j.1467-8624.2004.00691.x">doi:10.1111/j.1467-8624.2004.00691.x</a>. The bank borrows the structure of such references and none of their items. <a href="#cite-5" aria-label="back to text">&#8617;</a></li>
