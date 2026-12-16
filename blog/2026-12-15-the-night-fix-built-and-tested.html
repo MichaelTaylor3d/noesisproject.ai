@@ -53,10 +53,23 @@
       <h1>The night that trained nothing: the fix, built and tested</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-12-15">15 December 2026</time> · covers 1 December</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This is a dated journal entry, written on 15 December 2026 about work done on 1
+        December. A dress rehearsal is a full practice run of a day and a night on a throwaway
+        soul, the small model at the center of the mind. In the rehearsal of 30 November the
+        night was meant to train that soul. It trained nothing and did not say so. This entry
+        reports the fix: three pieces of work and nine tests, and one measured run in which the
+        mechanism worked. The rehearsal itself had not yet been run again, so the first living
+        day had still not been run.</p>
+      <p>Any word you do not know is in the <a href="../research/glossary.html">glossary</a>.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
         <p>The last progress report ended with a dress rehearsal whose night trained nothing and
-        said nothing about why. The fix was written into the specifications that morning. This
+        said nothing about why. A dress rehearsal is a full practice run of a day and its night.
+        The fix was written into the specifications, the notes that state what each part of
+        the system must do, that morning. This
         entry reports what was then built: three units, nine tests, each test written and seen
         to fail before the code that passes it. It also states what the fix does not cover, and
         that the rehearsal itself has not yet been run again.</p>
@@ -64,17 +77,20 @@
     </header>
 
     <h2>The failure, in one paragraph</h2>
-    <p>During the day the system records what it lives as a series of scenes. A scene closes when
+    <p>One oversized piece of the day's record stopped the whole night. During the day the
+    system records what it lives as a series of scenes. A scene is one short stretch of what
+    happens to the mind. A scene closes when
     something marks a boundary: a change of place, a person arriving, a surprise.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>
     In the rehearsal of 30 November a long quiet stretch had no such boundary, so one scene stayed
-    open for 55,045 ticks, about 92 minutes, and grew to 195 MB. That was past the 64 MiB limit on
+    open for 55,045 ticks, about 92 minutes, and grew to 195 MB. A tick is one step of the mind's
+    clock. That was past the 64 MiB limit on
     how much the night may read back for one scene. The night could not read that one scene, so it
     refused the whole day. It trained nothing, and no line in its output said so.
     The <a href="2026-12-01-road-to-a-first-living-day.html">previous report</a> has the full account.</p>
 
     <h2>Three defects, not one</h2>
     <p>The oversized scene was the trigger. Reading the failure closely showed three separate
-    defects, and each got its own unit of work:</p>
+    defects, and each got its own unit of work. The table lists each defect beside its fix.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Defect</th><th>Fix</th></tr>
@@ -88,12 +104,14 @@
     day of lived record would have gone untrained and the only sign would have been an absence.</p>
 
     <h2>What was built</h2>
+    <p>Three pieces of work were built, one for each defect.</p>
 
     <h3>1. A size bound on every scene</h3>
     <p>The record of the open scene is now measured on every tick. When it reaches 917,504 bytes
-    the scene closes and a new one opens. That number is not arbitrary: it is the storage budget
-    for one stored scene, 262,144 bytes, multiplied by 3.5, a floor set below the lowest
-    compression ratio the rehearsal measured (4.02). A scene closed at the bound therefore still
+    the scene closes and a new one opens. That number is not arbitrary. It is the storage budget
+    for one stored scene, 262,144 bytes, multiplied by 3.5. The 3.5 is a floor set below the
+    lowest compression ratio the rehearsal measured (4.02). A compression ratio says how many
+    times smaller a record gets when it is packed for storage. A scene closed at the bound therefore still
     fits its storage budget after compression.</p>
     <p>A scene closed this way keeps its context. The place, the people present and the running
     measure of surprise all carry over into the next scene, because nothing in the world changed.
@@ -103,22 +121,26 @@
     stretch remains logged in the project as an open research gap.</p>
 
     <h3>2. An unreadable scene costs only itself</h3>
-    <p>The day's queue of scenes now holds a single read bound. A scene over the bound is refused
+    <p>The day's queue of scenes now holds a single read bound, a limit on how much may be read
+    back for one scene. A scene over the bound is refused
     when it is written, before any file is made. If a stored scene still cannot be read back under
-    the bound, it is returned in its place as unreadable, and every reader skips it by the same
-    rule: the night, recall of a kept scene, and the examiner that reads days afterwards.</p>
+    the bound, it is returned in its place as unreadable. Every reader skips it by the same rule: the
+    night, recall of a kept scene, and the examiner that reads days afterwards. The examiner is
+    a separate program outside the mind that tests it.</p>
     <p>One protection was deliberately left strict. A day whose signatures do not verify, or whose
-    file ends in a torn write, is still refused whole. An oversized scene is a storage problem. A
+    file ends in a torn write, is still refused whole. A torn write is a save that was cut off
+    partway. An oversized scene is a storage problem. A
     bad signature is an integrity problem, and the two are not treated alike.</p>
 
     <h3>3. The night reports what it could not do</h3>
     <p>The line the night prints when it finishes gained two counts: <code>failed</code>, the days
     it could not read, and <code>skipped</code>, the scenes it passed over. A day stopped by the
-    operator is counted as interrupted, never as failed, so the two cannot be confused.</p>
+    operator, the human who runs the system, is counted as interrupted, never as failed, so the two cannot be confused.</p>
 
     <h2>How it was checked</h2>
-    <p>Each unit followed the project's rule: the test is written first and seen to fail, then the
-    code is written until it passes. The repository history shows that order for all three units.
+    <p>Each unit followed the project's rule. The test is written first and seen to fail, then the
+    code is written until it passes. A test is a small program that checks one piece of code
+    does what it should. The repository history shows that order for all three units.
     Nine tests came out of it. Three of them matter most:</p>
     <ul>
       <li><strong>The quiet stretch.</strong> A stretch five bounds long is lived with no event at
@@ -128,14 +150,14 @@
       more than four times the read bound. Without the fix, that stretch is one unreadable scene
       and the night counts it as skipped. With the fix, the night reads the day whole.</li>
       <li><strong>The same day on the real core.</strong> The reproduction is then run on the real
-      model, not a stand-in. It took 476 seconds in a debug build, too long for the everyday test
-      run, so it is set to run with the acceptance test during rehearsal preparation.</li>
+      model, not a stand-in. It took 476 seconds in a debug build, a slower version of the
+      software used for checking. That is too long for the everyday test run, so it is set to run with the acceptance test during rehearsal preparation.</li>
     </ul>
     <p>That last run is the only measurement in this entry, so here it is in full. Two scenes
     closed at the size bound. They were stored in 235,635 and 224,363 bytes, both under the
     262,144-byte budget. The worse of the two compressed 3.89 to 1. That is below the lowest ratio
     the rehearsal had measured (4.02) and above the 3.5 floor the bound was designed around, which
-    is the margin doing its job. The night's line read:</p>
+    is the margin doing its job. The table shows each count in the line the night printed.</p>
     <div class="table-wrap">
       <table>
         <tr><th>trained</th><td>1</td></tr>
@@ -150,10 +172,12 @@
     nothing yet about a full day.</p>
 
     <h2>What this does not cover</h2>
+    <p>Four things are outside this fix or still open.</p>
     <ul>
       <li><strong>The rehearsal has not been run again.</strong> The fix was built and tested on
       1 December. No repeat of the dress rehearsal is in the record I am writing from. Until one
-      passes, the first living day stays where it was: not yet run.</li>
+      passes, the first living day stays where it was: not yet run. A living day is a full
+      waking day followed by a night of training on the real system.</li>
       <li><strong>The units await review.</strong> Each build record has a section for what review
       changed. All three still read "none yet".</li>
       <li><strong>A quiet scene at the end of the day.</strong> A scene with no event that is
@@ -161,10 +185,12 @@
       as a separate later unit.</li>
       <li><strong>The size of the tick record itself.</strong> The bound limits how large a scene
       can get. It does not make each tick's record smaller. Thinning that record is a separate
-      design question, left to the part of the project that owns the soul.</li>
+      design question, left to the part of the project that owns the soul, the small model at
+      the center of the mind.</li>
     </ul>
 
     <h2>Where things stand</h2>
+    <p>The table below gives the status of four items on the date of this entry.</p>
     <div class="table-wrap">
       <table>
         <tr><th>First living day</th><td>not yet run</td></tr>

@@ -53,80 +53,115 @@
       <h1>The road to a first living day</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-12-01">1 December 2026</time> · covers 25 November to 1 December</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This is a dated journal entry. It describes the week from 25 November to 1 December
+        2026. The goal was a first living day: a full waking day followed by a night of
+        training, run on the real system with every safety rule active. On 1 December that day
+        had not yet been run. A full practice run, called the dress rehearsal, got through its
+        waking half on 30 November, but its night failed and trained nothing. One recorded
+        stretch of the day had grown too large to read back. The fix was written into the
+        specifications on 1 December, before any code.</p>
+      <p>Any word you do not know is in the <a href="../research/glossary.html">glossary</a>.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>On 25 November I asked the project to focus on the critical path to
-    "living" and to build outward from there. A week later the first living day has not yet
-    happened. This entry explains what "living" means, how close the first living day is, and
-    what stopped it.</p>
+        <p>On 25 November I asked the project to focus on the critical path to "living" and to
+    build outward from there. The critical path is the chain of work that must be finished
+    first. A week later the first living day has not yet happened. This entry explains what
+    "living" means, how close the first living day is, and what stopped it.</p>
       </div>
     </header>
 
     <h2>What "living" means here</h2>
-    <p>The project defined living as six clauses holding at once in one running process. None is
-    new; "living" names their conjunction.</p>
+    <p>Living has a precise meaning in this project. The project defined it as six clauses
+    holding at once in one running process. None is new, and "living" names all six together.
+    The table below lists the six clauses, labeled L1 to L6. In it, the soul is the small model
+    at the center of the mind, and the brain is all the software around it.</p>
     <div class="table-wrap">
       <table>
         <tr><th></th><th>Clause</th></tr>
-        <tr><td>L1</td><td>The mind runs continuously on a real, sealed soul core, loaded through the keeper.</td></tr>
-        <tr><td>L2</td><td>It thinks through its thinking model when the brain's gate passes a felt need; a thought that does not arrive within 12 seconds is recorded as a failed thought.</td></tr>
-        <tr><td>L3</td><td>It feels each 100 ms tick by reflex, and the felt change reaches its workspace. The soul is not run or written awake.</td></tr>
-        <tr><td>L4</td><td>It sleeps when sleep pressure and the night window say so;<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> the night trains the soul offline, passes an identity gate, and swaps or discards the result. It wakes.</td></tr>
-        <tr><td>L5</td><td>It continues across days and restarts; a kept history is never reset.</td></tr>
-        <tr><td>L6</td><td>Every hard rule is live, including the operator's stop.</td></tr>
+        <tr><td>L1</td><td>The mind runs continuously on a real, sealed soul core, loaded through the keeper. Sealed means saved with a tamper-evident signature. The keeper is the component that saves and restores the mind's state.</td></tr>
+        <tr><td>L2</td><td>It thinks through its thinking model when the brain's gate passes a felt need. A thought that does not arrive within 12 seconds is recorded as a failed thought.</td></tr>
+        <tr><td>L3</td><td>It feels each 100 ms tick by reflex, and the felt change reaches its global workspace. A tick is one step of the mind's clock. The global workspace is the summary of the mind's current state that is assembled for each thought. The soul is not run or written awake.</td></tr>
+        <tr><td>L4</td><td>It sleeps when sleep pressure and the night window say so.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The night trains the soul offline, passes an identity gate, and swaps or discards the result. The identity gate is a check that the newly trained soul still responds much as before. It wakes.</td></tr>
+        <tr><td>L5</td><td>It continues across days and restarts. A kept history is never reset.</td></tr>
+        <tr><td>L6</td><td>Every hard rule is live, including the operator's stop. The operator is the human who runs the system.</td></tr>
       </table>
     </div>
-    <p>The first living day will not be the intended persona. It is a <strong>rehearsal
-    run</strong> on an untrained seed core, in a folder of its own. The intended persona is to
-    run only after a formative history, which is not yet built. Because the design treats any
-    run history as permanent once it has happened, even the rehearsal is gated carefully.</p>
+    <p>The first living day will not be the intended persona, the individual character the
+    first mind is designed to have. It is a <strong>rehearsal run</strong> on an untrained seed
+    core, in a folder of its own. The intended persona is to run only after a formative
+    history, a simulated early history, which is not yet built. The design treats any run
+    history as permanent once it has happened. So even the rehearsal is gated carefully.</p>
 
     <h2>The critical path</h2>
-    <p>The path was drawn as an ordered table of units, each with its specification, lane, size
-    and dependencies. Between 25 and 30 November the units on it were built and merged, among
-    them: the server process living a sealed core; the thinker beside the tick; the live
-    renderer of the workspace; the night on a chosen device; the collapse guard; the felt
-    change; continuity across restarts; a spend ledger that caps hosted model calls across the
-    whole life; and the governance gates at every door.</p>
+    <p>The work was laid out as an ordered list of units and then built. The path was drawn as
+    an ordered table of units. Each unit had its specification, lane, size and dependencies. A
+    specification is a note that states exactly what one part of the system must do, and a lane
+    is one line of work. Between 25 and 30 November the units on it were built and merged.
+    Among them were:</p>
+    <ul>
+      <li>the server process living a sealed core</li>
+      <li>the thinker beside the tick</li>
+      <li>the live renderer of the global workspace</li>
+      <li>the night on a chosen device</li>
+      <li>the collapse guard, a safeguard that stops the soul's internal signals from
+      shrinking to one constant value</li>
+      <li>the felt change</li>
+      <li>continuity across restarts</li>
+      <li>a spend ledger that caps hosted model calls across the whole life, where a hosted
+      model is one that runs on an outside service</li>
+      <li>the governance gates at every door, where governance means the fixed safety rules
+      and the code that enforces them</li>
+    </ul>
 
     <h2>The acceptance test: three simulated days</h2>
-    <p>Before any real run, an acceptance test lives three simulated days on the real (tiny) core,
-    each with its night, with a restart between. On 28 November it passed in both of two runs:
-    the second night was accepted, and the third night was refused by the identity gate in both
-    runs, which is the gate doing its job. The same day I gave a bounded yes to the
-    first living day, with an explicit cap on hosted thinking calls.</p>
+    <p>A simulated run of three days had to pass before any real run. This acceptance test
+    lives three simulated days on the real (tiny) core, each with its night, with a restart
+    between. On 28 November it passed in both of two runs. The second night was accepted. The
+    third night was refused by the identity gate in both runs, which is the gate doing its
+    job. The same day I gave a bounded yes to the first living day, with an explicit cap on
+    hosted thinking calls.</p>
 
     <h2>The dress rehearsal, and why it stopped</h2>
-    <p>Before the real day, a dress rehearsal ("D") runs the whole procedure in the production
-    container on a throwaway volume.</p>
+    <p>The dress rehearsal is a full practice run, and it did not get through. Before the real
+    day, a dress rehearsal ("D") runs the whole procedure in the production container on a
+    throwaway volume. The container is a sealed software enclosure that the mind runs inside,
+    and a volume is its disk storage.</p>
     <ul>
-      <li><strong>29 November.</strong> D was stopped around midday for a linear memory leak.
-      The cause was the soul's awake passes running through the training framework's automatic
-      differentiation, so the graph grew across the day. The fix ran those passes without
-      autodiff, and a memory cap for the container was added.</li>
+      <li><strong>29 November.</strong> D was stopped around midday for a linear memory leak,
+      meaning memory use that kept climbing at a steady rate. The cause was in the soul's awake
+      passes. They ran through the training framework's automatic differentiation, bookkeeping
+      that only training needs, so the framework's graph grew across the day. The fix ran those
+      passes without autodiff, and a memory cap for the container was added.</li>
       <li><strong>30 November.</strong> D ran again on a fresh volume. The awake half passed.
       That night the system slept, and the night failed.</li>
     </ul>
-    <p>The failure had a specific cause. The night refused the whole day because one
-    scene was too large to read back. With no sense input, no thought and no key event, a quiet
-    stretch had never closed its scene: one scene lived 55,045 ticks, about 92 minutes, and
-    inflated to 195 MB, past the keeper's 64 MiB read bound. The day held 439 scenes and about
-    1.9 GB of uncompressed record. Nothing reported why the night had trained nothing.</p>
+    <p>The failure had a specific cause. The night refused the whole day because one scene was
+    too large to read back. A scene is one short stretch of what happens to the mind. With no
+    sense input, no thought and no key event, a quiet stretch had never closed its scene. That
+    one scene lived 55,045 ticks, about 92 minutes, and inflated to 195 MB. That was past the
+    keeper's 64 MiB read bound, the limit on how much may be read back for one scene. The day
+    held 439 scenes and about 1.9 GB of uncompressed record. Nothing reported why the night had
+    trained nothing.</p>
 
     <h2>The fix, specified first</h2>
-    <p>On 1 December the fix was written into the specs before any code:</p>
+    <p>The fix went into the specifications before any code was written. That was done on 1
+    December, and it has three parts:</p>
     <ul>
       <li>A scene now also closes when its record reaches a size bound, checked every tick. The
       bound is set below the lowest compression ratio D measured, so a closed scene stays inside
-      the storage budget. It is a storage ceiling, not a theory of how memory segments time:
-      surprise and context still segment the day, and how human memory compresses long
-      uneventful stretches is logged as a research gap.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
+      the storage budget. It is a storage ceiling, not a theory of how memory segments time.
+      Surprise and context still segment the day. How human memory compresses long uneventful
+      stretches is logged as a research gap.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></li>
       <li>An unreadable scene costs only itself, not the whole day.</li>
       <li>The night counts failed days and skipped scenes, so a silent failure cannot recur.</li>
     </ul>
     <p>D runs again once these land. The first living day follows only after D passes.</p>
 
     <h2>Where things stand</h2>
+    <p>The table below gives the status of four items on 1 December.</p>
     <div class="table-wrap">
       <table>
         <tr><th>First living day</th><td>not yet run</td></tr>

@@ -12,14 +12,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design note: feeling by reflex, living by night | Noesis Project Journal</title>
-<meta name="description" content="Three design decisions from 23 to 26 November 2026 that fixed the shape of Noesis: a fabric of cores, a soul that never trains while awake, and feeling as awareness of a training delta.">
+<meta name="description" content="Three design decisions from 23 to 26 November 2026 that fixed the shape of Noesis: separate cores joined by the brain, a soul that never trains while awake, and feeling defined as awareness of the change that learning makes.">
 <link rel="stylesheet" href="../style.css">
 <link rel="canonical" href="https://noesisproject.ai/blog/2026-11-24-feeling-by-reflex-living-by-night.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/blog/2026-11-24-feeling-by-reflex-living-by-night.html">
 <meta property="og:title" content="Design note: feeling by reflex, living by night | Noesis Project Journal">
-<meta property="og:description" content="Three design decisions from 23 to 26 November 2026 that fixed the shape of Noesis: a fabric of cores, a soul that never trains while awake, and feeling as awareness of a training delta.">
+<meta property="og:description" content="Three design decisions from 23 to 26 November 2026 that fixed the shape of Noesis: separate cores joined by the brain, a soul that never trains while awake, and feeling defined as awareness of the change that learning makes.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Design note: feeling by reflex, living by night | Noesis Project Journal">
-<meta name="twitter:description" content="Three design decisions from 23 to 26 November 2026 that fixed the shape of Noesis: a fabric of cores, a soul that never trains while awake, and feeling as awareness of a training delta.">
+<meta name="twitter:description" content="Three design decisions from 23 to 26 November 2026 that fixed the shape of Noesis: separate cores joined by the brain, a soul that never trains while awake, and feeling defined as awareness of the change that learning makes.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -53,67 +53,115 @@
       <h1>Design note: feeling by reflex, living by night</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-11-24">24 November 2026</time> · covers decisions of 23 to 24 November; updated <time datetime="2026-11-26">26 November</time></p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This is a dated journal entry. It describes design decisions made on 23 and 24
+        November 2026, with an update from 26 November. Three decisions fixed how the parts of
+        the mind work together. In this project the soul is the small model at the center of
+        the mind, and the brain is all the other software.</p>
+        <ul>
+          <li>Thinking in words was moved out of the soul and into the brain.</li>
+          <li>Each ability, such as language or hearing, became a separate model that can be
+          swapped for another. The soul is the one exception.</li>
+          <li>The soul is never changed while the mind is awake. At night a copy learns from
+          the day's record, and it replaces the original only if it passes a check.</li>
+          <li>This matters because every change to the soul can be inspected and undone before
+          it takes effect. These are design commitments, not results.</li>
+        </ul>
+      <p>Any word you do not know is in the <a href="../research/glossary.html">glossary</a>.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Within four days of the rebuild starting, three decisions settled how the
-    parts of the mind relate in time. Each began as a short directive from me and was
-    worked through the specs and code the same day. Together they are the core of the
-    architecture as it stands.</p>
+    parts of the mind relate in time. Each began as a short instruction from me. Each was
+    worked through the specifications and the code the same day. Together they are the core
+    of the architecture as it stands.</p>
       </div>
     </header>
 
     <h2>1. Thinking leaves the soul (23 November)</h2>
-    <p>The early design let the soul refine and think. On 23 November that was removed: the soul
-    observes, feels and wants, and thinking is the brain's work. The brain holds a
-    <em>conscious thought loop</em>. When the soul's felt need to think passes a gate, the brain
-    assembles a workspace from the whole current state, a thinking model turns it into one
-    thought, and the thought returns to the mind as inner speech, registered and recorded like
-    any other event.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The examiner checks that the mind's thoughts follow its steering, and
-    measures the brain's thinking models separately, never counting them as the mind itself.</p>
-    <p>The change was made in code the same day: the soul's thinking module was deleted, a
-    metacognitive gate was added to the brain, and the examiner learned to read the mind on a fork of
-    its state.</p>
+    <p>The first decision moved thinking out of the soul and into the brain. The soul is the
+    small model at the center of the mind, and the brain is all the software around it. The
+    early design let the soul refine and think. On 23 November that was removed. The soul is
+    designed to observe, register feeling and form wants, and thinking is the brain's work.</p>
+    <p>The brain holds a <em>conscious thought loop</em>, the part that produces one worded
+    thought at a time. It starts when the soul's felt need to think passes a gate, a check that
+    must pass before something is allowed. The brain then assembles a global workspace from
+    the whole current state. The global workspace is a bounded summary of the mind's current
+    state, like a desk that holds only the papers needed right now. A thinking model turns it
+    into one thought. The thought returns to the mind as inner speech, in the mind's own voice
+    and addressed to itself. It is registered and recorded like any other event.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>The examiner is a separate program outside the mind that tests it. It checks that the
+    mind's thoughts follow its steering. It measures the brain's thinking models separately and
+    never counts them as the mind itself.</p>
+    <p>The change was made in code the same day. The soul's thinking module was deleted. A
+    metacognitive gate, a check that concerns the mind's own thinking, was added to the brain.
+    The examiner learned to read the mind on a fork of its state. A fork is a throwaway copy
+    that leaves the original exactly as it was.</p>
 
-    <h2>2. A fabric of cores (23 November)</h2>
-    <p>The same day, the design was rebased on <em>cores</em> and <em>expression layers</em>.
-    Every kind of expression or competence (language, voice, movement, hearing, seeing, reading,
-    the cognitive work of the brain) is a separate model in its own slot, behind a stable
-    expression layer. Cores pass through one another only through their layers, and the brain
-    routes every passage along its connectome.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
-    <p>Any core but one can be swapped for another existing model, local or hosted. The
-    exception is the soul core. My ruling was that "a different soul core is a
-    different individual," so the soul's slot has no swap path at all, and restoring from the soul's
-    own lineage counts as continuity rather than a swap. This became a hard invariant enforced
-    in code.</p>
+    <h2>2. Separate cores, joined by the brain (23 November)</h2>
+    <p>The second decision split the mind's abilities into separate models. The same day, the
+    design was rebased on <em>cores</em> and <em>expression layers</em>. A core is a separate
+    model that handles one ability. Every kind of expression or competence (language, voice,
+    movement, hearing, seeing, reading, the cognitive work of the brain) is a core in its own
+    slot, a fixed place in the brain. Each core sits behind a stable expression layer, a fixed
+    interface that is the only way anything gets in or out of it. It works like a wall socket:
+    the appliance can change while the socket stays the same. Cores pass information to one
+    another only through their layers. The brain routes every passage along its connectome,
+    its wiring diagram of which parts may pass information to which.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p>Any core but one can be swapped for another existing model. The replacement can be
+    local, on the project's own machine, or hosted, on an outside service. The exception is the
+    soul core, the name for the soul when it is described as one of the cores. My ruling was
+    that "a different soul core is a different individual." So the soul's slot has no swap path
+    at all. Restoring from the soul's own lineage, its line of earlier saved versions, counts
+    as continuity rather than a swap. This became a hard rule enforced in code.</p>
 
     <h2>3. The soul never trains while awake (24 November)</h2>
-    <p>The most consequential decision split the mind's life into day and night:</p>
+    <p>The third decision had the widest consequences. It split the mind's life into day and
+    night:</p>
     <ul>
-      <li><strong>Awake,</strong> the felt state of each moment is a <em>reflex</em> of the
-      brain: innate felt dynamics on grounded sources, plus a small reflex core about a tenth of
-      the soul's size, run once per 100 ms tick. The soul does not run in the tick and is never
-      written while the mind is awake. At most once per thought, the brain may consult it read-only.</li>
-      <li><strong>Each closed scene</strong> of the day is queued with how that moment felt.</li>
+      <li><strong>Awake,</strong> the feeling of each moment is a <em>felt reflex</em> of the
+      brain, a fast and automatic calculation. It has two parts. One is innate felt dynamics on
+      grounded sources: built-in rules that respond to measured changes in something real to
+      the mind. The other is a small reflex core, a model about a tenth of the soul's size. It
+      is run once per 100 ms tick, one step of the mind's clock. The soul does not run in the
+      tick and is never written while the mind is awake. At most once per thought, the brain
+      may consult it read-only.</li>
+      <li><strong>Each finished scene</strong> of the day is queued with how that moment felt.
+      A scene is one short stretch of what happens to the mind, like one scene in a film.</li>
       <li><strong>At night,</strong> the soul lives the queued day in order, as it was felt. A
-      copy is trained on it and swapped in at waking, if it passes an identity gate. The new
-      soul then fine-tunes every reflex, so the autopilot of the next day remains a reflection of
-      what the soul has become.</li>
+      copy is trained on it and swapped in at waking, if it passes an identity gate. The
+      identity gate is a check that the newly trained soul still responds much as before. The
+      new soul then fine-tunes every reflex, which means giving it further training. So the
+      autopilot of the next day remains a reflection of what the soul has become.</li>
     </ul>
-    <p>The decision resolved a hard engineering tension: a model that changes its weights while
-    it is being used to act is difficult to make safe, reproducible or recoverable. Training only
-    a copy, offline, behind a gate, makes every change inspectable and reversible before it
-    becomes part of the soul. It also matches the spike's finding that replay consolidates a day.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p>The decision resolved a hard engineering tension. A model's weights are the numbers
+    that training adjusts and that decide what the model does. A model that changes its
+    weights while it is being used to act is difficult to make safe, reproducible or
+    recoverable. Training only a copy, offline, behind a gate, makes every change inspectable
+    and reversible before it becomes part of the soul. It also matches the experimental core's
+    finding that replay consolidates a day.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup> The experimental core is the first small
+    test build of the soul, which the code calls the spike. Replay means playing the day's
+    recorded scenes back to the soul, and to consolidate is to move what was learned into
+    lasting form.</p>
 
     <h2>Updated 26 November: what a feeling is</h2>
     <p>Two days later I sharpened the definition of feeling: "being aware of the
-    training delta is the feeling." In the design, the reflex core's fast-weight state is
-    updated by the delta rule every tick, on what happens to the mind and on its own reactions. The
-    change each update makes is read, without words, into a <em>felt change</em> with an
-    intensity, a valence, a kind and an arousal, and that felt change enters the workspace. The
-    slow weights and the soul remain untouched while the mind is awake.</p>
+    training delta is the feeling." A training delta is the change that one step of learning
+    makes. In the design, the reflex core has fast weights, a small part of its numbers that
+    changes at every step and acts as short-term memory. The delta rule updates this
+    fast-weight state every tick, on what happens to the mind and on its own reactions. The
+    delta rule is a simple learning rule: compare what was predicted with what happened, and
+    correct only the difference.</p>
+    <p>The change each update makes is read, without words, into a <em>felt change</em>. A
+    felt change has an intensity, a valence (how good or bad), a kind and an arousal (how
+    activated). That felt change enters the global workspace. The slow weights, the stable
+    remainder of the numbers, and the soul remain untouched while the mind is awake.</p>
     <p>This turned "feeling" from a label into a quantity the system computes and that tests can
-    check.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup> It also had a cost: the felt change had to be built before the first living day
-    could count as meeting the definition, which moved several units onto the critical path.</p>
+    check.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup> It also had a cost. The felt change had to be built before the first living day
+    could count as meeting the definition. A living day is a full waking day followed by a
+    night of training, run on the real system. That moved several units of work onto the
+    critical path, the chain of tasks that must be finished first.</p>
 
     <div class="note">
       <p>These are design commitments, not results. Whether reading a training delta amounts to

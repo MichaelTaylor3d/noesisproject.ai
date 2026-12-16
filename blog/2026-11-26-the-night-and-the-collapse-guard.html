@@ -53,36 +53,63 @@
       <h1>The night, its cost, and the collapse guard</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-11-26">26 November 2026</time> · covers measurements of 25 and 26 November</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This is a dated journal entry. It describes measurements made on 25 and 26 November
+        2026. In Noesis the soul, the small model at the center of the mind, is trained only at
+        night, on a recording of the day. These two days measured how long such a night takes.
+        They also found that a fresh, untrained soul starts with its internal signals squeezed
+        almost to one constant value, and that a safeguard called the collapse guard spreads
+        them out again. Each result comes from one small experiment, so nothing is claimed
+        beyond the numbers shown.</p>
+      <p>Any word you do not know is in the <a href="../research/glossary.html">glossary</a>.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>Once the design committed to training the soul only at night, the night
-    became the most important process to understand. Three findings from these days shaped how
-    the first life will be run. Each is measured on one seed and, for the collapse work, on the
-    spike's synthetic world; I claim nothing past the tables.</p>
+        <p>Once the design committed to training the soul only at night, the night became the
+    most important process to understand. The soul is the small model at the center of the
+    mind, and the night is the mind's sleep period. Three findings from these days shaped how
+    the first life will be run. Each is measured on one seed. The collapse work was also
+    measured only on the synthetic world of the experimental core, the first small test build
+    of the soul. I claim nothing past the tables.</p>
       </div>
     </header>
 
     <h2>How long a night takes</h2>
-    <p>A bounded set of runs measured the night's throughput and memory at several model sizes.
-    On the CPU, one stream trained roughly 18 to 250 deltas per second depending on size. Four
-    replay passes over a day of 100,000 deltas would take about 27 minutes at the smaller working
-    size, and about six hours at the largest size the host could hold, before the night's other
-    work. The largest size's night held about 11 GB of memory.</p>
-    <p>One consequence: the first life's nights run on the CPU. The project decided that no
-    life that counts trains a night on a GPU until both GPU paths pass in a release build on the
-    host, and the small seed's night fits comfortably on the CPU.</p>
+    <p>The first question was how much time and memory a night of training needs. A bounded set
+    of runs measured the night's speed and memory use at several model sizes. On the CPU, the
+    computer's general-purpose processor, one stream trained roughly 18 to 250 deltas per second
+    depending on size.</p>
+    <p>At night the day's recorded scenes are played back to the soul so it can learn from
+    them, and this is called replay. Four replay passes over a day of 100,000 deltas would take
+    about 27 minutes at the smaller working size. At the largest size the host could hold, they
+    would take about six hours, before the night's other work. The host is the physical
+    computer the mind runs on. The largest size's night held about 11 GB of memory.</p>
+    <p>One consequence: the first life's nights run on the CPU. A GPU is a graphics processor,
+    often used to speed up training. The project decided that no life that counts trains a
+    night on a GPU until both GPU paths pass in a release build on the host. A release build is
+    the fully optimized version of the software. The small seed's night fits comfortably on
+    the CPU.</p>
 
     <h2>An untrained core is already collapsed</h2>
-    <p>The worry about self-training models is <em>representational collapse</em>: a model that
-    learns to predict its own latent targets can make the problem trivial by shrinking them
-    toward a constant.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> The experiment ran thirty one-stream nights from a fresh seed, with and
-    without a <em>collapse guard</em> (a penalty on the shape of a batch of targets drawn across
-    the night's replay).</p>
+    <p>A brand-new soul starts with its internal signals already squeezed nearly flat. The
+    worry about models that train themselves is <em>representational collapse</em>. A model
+    that learns to predict its own latent targets, the internal signals it is trained to
+    predict, can make the problem trivial by shrinking them toward a constant.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>
+    It is like a student who sets the exam and makes every answer the same.</p>
+    <p>The experiment ran thirty one-stream nights from a fresh seed, with and without a
+    <em>collapse guard</em>. The collapse guard is a safeguard in night training that stops the
+    soul's internal signals from shrinking to one constant value. It works as a penalty on the
+    shape of a batch of targets drawn across the night's replay.</p>
     <p>The surprising result was that the unguarded latent did not collapse over thirty nights,
-    because it did not need to: a fresh seed's targets already sat at a collapsed scale (mean
-    variance per dimension about 0.003 at the working size), and the night as built left them
-    there. With the guard, the targets' variance rose to 0.80 by the tenth night and about 0.9 by the thirtieth, and the
-    effective rank roughly doubled.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    because it did not need to. A fresh seed's targets already sat at a collapsed scale, and
+    the night as built left them there. Their mean variance per dimension was about 0.003 at
+    the working size. Variance measures how much the values spread out, so a figure near zero
+    means they barely differ. With the guard, the targets' variance rose to 0.80 by the tenth
+    night and about 0.9 by the thirtieth. The effective rank, a measure of how many separate
+    directions the signals actually use, roughly doubled.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p>The table below compares guarded and unguarded nights. Each row is one night, with the
+    variance and the rank of the targets in each case.</p>
 
     <figure>
       <div class="table-wrap">
@@ -99,24 +126,26 @@
       synthetic world.</figcaption>
     </figure>
 
-    <p>The design consequence was immediate. Because a life is permanent and cannot be repaired,
-    the guard belongs at the very start of a life: the first life's nights carry it by order.
-    When the guard was put into the real nightly code, a seed's first guarded night lifted its
+    <p>The design consequence was immediate. A life is permanent and cannot be repaired, so the
+    guard belongs at the very start of a life. The first life's nights carry it by order. When
+    the guard was put into the real nightly code, a seed's first guarded night lifted its
     targets' variance 4 to 14 times at both sizes tested.</p>
 
     <h2>A check that was reading its own homework</h2>
-    <p>The same work exposed a measurement defect. Each night has a <em>stopping check</em>
-    that keeps a training pass only if the soul's ability to learn has not fallen. After the
-    first night, the check kept no pass on most nights, guarded or not. The cause: it was being
-    evaluated on the very scenes the passes had just trained on. The fix, specified and merged
-    over the following days, holds out a fixed share of each day's scenes that the night never
-    trains on, and reads only those.</p>
+    <p>The same work showed that one of the night's own checks was measuring the wrong thing.
+    Each night has a <em>stopping check</em>. It keeps a training pass only if the soul's
+    ability to learn has not fallen. After the first night, the check kept no pass on most
+    nights, guarded or not. The cause was that it was being evaluated on the very scenes the
+    passes had just trained on. A scene is one short stretch of what happens to the mind. The
+    fix was specified and merged over the following days. It holds out a fixed share of each
+    day's scenes that the night never trains on, and the check reads only those.</p>
 
     <h2>A seed for every soul</h2>
-    <p>Also on 26 November, I asked for a base level of soul training before any life:
+    <p>Every new soul is meant to start as a copy of one trained starting point. Also on 26
+    November, I asked for a base level of soul training before any life. The result would be
     one canonical, versioned, signed seed that every new soul is born from as a copy. This is
-    specified but not built. The first rehearsal life still starts from an untrained core, and
-    its night readings are recorded as never being a baseline for a seeded life.</p>
+    specified but not built. The first rehearsal life still starts from an untrained core. Its
+    night readings are recorded as never being a baseline for a seeded life.</p>
 
     <section class="references">
       <h2>Notes and references</h2>

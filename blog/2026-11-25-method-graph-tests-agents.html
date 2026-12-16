@@ -12,14 +12,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Method: a knowledge graph as the specification, tests as proof, agents as the team | Noesis Project Journal</title>
-<meta name="description" content="How Noesis is built and checked: a knowledge graph that is the normative design, requirements proved by named tests, twice-daily reconcile audits, and a team of AI agents under a written process.">
+<meta name="description" content="How Noesis is built and checked: one written design record that the code must match, requirements proved by named tests, audits twice a day, and a team of AI agents under a written process.">
 <link rel="stylesheet" href="../style.css">
 <link rel="canonical" href="https://noesisproject.ai/blog/2026-11-25-method-graph-tests-agents.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/blog/2026-11-25-method-graph-tests-agents.html">
 <meta property="og:title" content="Method: a knowledge graph as the specification, tests as proof, agents as the team | Noesis Project Journal">
-<meta property="og:description" content="How Noesis is built and checked: a knowledge graph that is the normative design, requirements proved by named tests, twice-daily reconcile audits, and a team of AI agents under a written process.">
+<meta property="og:description" content="How Noesis is built and checked: one written design record that the code must match, requirements proved by named tests, audits twice a day, and a team of AI agents under a written process.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Method: a knowledge graph as the specification, tests as proof, agents as the team | Noesis Project Journal">
-<meta name="twitter:description" content="How Noesis is built and checked: a knowledge graph that is the normative design, requirements proved by named tests, twice-daily reconcile audits, and a team of AI agents under a written process.">
+<meta name="twitter:description" content="How Noesis is built and checked: one written design record that the code must match, requirements proved by named tests, audits twice a day, and a team of AI agents under a written process.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -53,87 +53,116 @@
       <h1>Method: the graph is the specification, tests are the proof</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-11-25">25 November 2026</time> · the day the first reconcile audits ran; counts updated to <time datetime="2026-12-01">1 December</time></p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This is a dated journal entry. It describes how the project worked on 25 November
+        2026, with its counts updated to 1 December. Noesis keeps its whole design in one written
+        record, the knowledge graph, made of thousands of short linked notes. The design is
+        written there first, and the code must match it. A requirement counts as proved only
+        when a named test passes, and most of the code is written by AI coding agents that
+        follow a written process. All of this exists so that anyone can trace why the system
+        does what it does, and see what is proved and what is not.</p>
+      <p>Any word you do not know is in the <a href="../research/glossary.html">glossary</a>.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>A project that tries to encode a theory of mind in code has a particular
-    failure mode: the theory, the specification and the code drift apart, and nobody can say
-    which one is true. Most of Noesis's process exists to prevent that drift, or at least to make
-    it visible.</p>
+        <p>A project that tries to write a theory of mind as code can fail in a particular way.
+    The theory, the specification and the code drift apart, and nobody can say which one is
+    true. A specification is a note that states exactly what one part of the system must do.
+    Most of Noesis's process exists to prevent that drift, or at least to make it visible.</p>
       </div>
     </header>
 
-    <h2>One knowledge graph, and it is normative</h2>
-    <p>The design lives in a graph of small Markdown notes, each with a stable id and typed
-    links. The note types are:</p>
+    <h2>One knowledge graph, and the code must follow it</h2>
+    <p>The whole design lives in one place, and that place has the final say. It is the
+    knowledge graph: the project's single written record of its research, design and decisions.
+    It is kept as small Markdown notes, which are plain text files. Each note covers one idea,
+    has a stable id and has typed links to other notes. The table below lists the kinds of
+    note, what each kind holds, and how many there were on 1 December.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Type</th><th>What it holds</th><th>Count (1 Dec)</th></tr>
-        <tr><td>research</td><td>sources and findings, each with a verification mark</td><td>3,602</td></tr>
+        <tr><td>research</td><td>published sources and their findings, each with a verification mark that says how thoroughly it was checked</td><td>3,602</td></tr>
         <tr><td>decisions</td><td>every directive and design decision, with the words behind it</td><td>574</td></tr>
         <tr><td>concepts</td><td>defined terms</td><td>375</td></tr>
         <tr><td>questions</td><td>open and resolved questions</td><td>195</td></tr>
-        <tr><td>specs</td><td>requirements as numbered rows, with status</td><td>183</td></tr>
-        <tr><td>propositions</td><td>the philosophy, each with sources, opposing views and a confidence</td><td>75</td></tr>
-        <tr><td>invariants</td><td>hard rules that live outside any model's weights</td><td>15</td></tr>
+        <tr><td>specifications</td><td>numbered requirements, with status</td><td>183</td></tr>
+        <tr><td>propositions</td><td>the philosophy: core statements about how a mind works, each with sources, opposing views and a confidence</td><td>75</td></tr>
+        <tr><td>invariants</td><td>hard rules that live outside any model's weights, the numbers that training adjusts</td><td>15</td></tr>
       </table>
     </div>
-    <p>The rule is spec first: change the graph, then build the code to it. Code that
-    contradicts a spec is a defect even if it works.</p>
+    <p>The rule is specification first. Change the knowledge graph, then build the code to
+    match it. Code that contradicts a specification is a defect even if it works.</p>
 
     <h2>The circle is checked by a tool</h2>
-    <p>Notes and code cite each other: a spec lists the symbols that implement it, and the code
-    names the requirement rows it serves. A checker, itself a crate in the workspace, verifies
-    that circle, regenerates the status sections of the README from the graph, and answers an
-    impact query in both directions (what a change to this note or this function touches).
-    A requirement counts as <em>proved</em> only when a test that actually runs names it. At the
-    count of 1 December, 985 of 1,689 requirements are proved, and the tool lists every one that is
-    not.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>A program checks that the notes and the code agree. Notes and code point to each other.
+    A specification lists the pieces of code that carry it out, and the code names the
+    requirements it serves. A requirement is one numbered, testable statement of something the
+    system must do.</p>
+    <p>The program is called the checker. It is itself a crate in the codebase, and a crate is a
+    package of code with one job. The checker does three things. It verifies that circle. It
+    rebuilds the status sections of the README, the project's front-page document, from the
+    knowledge graph. It also answers an impact question in both directions: what a change to
+    this note or this function touches.</p>
+    <p>A requirement counts as <em>proved</em> only when a test that actually runs names it. A
+    test is a small program that checks one piece of code does what a requirement says. At the
+    count of 1 December, 985 of 1,689 requirements are proved, and the tool lists every one that
+    is not.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
 
     <h2>Test first, and visible in the history</h2>
-    <p>Every unit is built red, then green. The commit history shows it directly: a commit
-    titled "(red)" adding a failing test, followed by one titled "(green)" making it pass. Before
-    any commit, four gates must pass: formatting, the linter with warnings as errors, the full
-    test suite, and the graph check.</p>
+    <p>Every piece of work starts with a test that fails. The project calls this building red,
+    then green. Red is a failing test, and green is the code that makes it pass. Every unit is
+    built that way, and the commit history, the dated log of every change to the code, shows it
+    directly. A commit titled "(red)" adds a failing test, and one titled "(green)" follows and
+    makes it pass. Before any commit, four checks must pass: formatting, the linter with
+    warnings treated as errors, the full test suite, and the knowledge graph check. A linter is
+    a tool that flags suspect code.</p>
     <p>Measurement work follows the same discipline at a larger scale. Expensive questions are
-    first answered by a spike whose results are written up as findings with stated strength
-    ("measured once on one machine") before the main code depends on them.</p>
+    first answered by a small trial build, which the code calls a spike. Its results are written
+    up as findings with their strength stated, such as "measured once on one machine". Only
+    then may the main code depend on them.</p>
 
     <h2>A team of agents under a written process</h2>
-    <p>Most engineering is carried out by AI coding agents with defined roles, chosen by the
-    lowest-cost model that can do each job reliably:</p>
+    <p>Most of the engineering is done by AI coding agents, each with a defined role. Each job
+    goes to the lowest-cost model that can do it reliably. The roles are:</p>
     <ul>
-      <li>a <strong>steward</strong> that orchestrates, reads reports and decides open
-      questions;</li>
+      <li>a <strong>steward</strong> that coordinates the others, reads reports and decides
+      open questions.</li>
       <li>a <strong>soul architect</strong> and a <strong>system architect</strong> that plan
-      units of work, using the strongest available reasoning model;</li>
-      <li><strong>lane implementers</strong> that build a unit test-first to its plan, with at
-      most two code lanes running at once;</li>
-      <li>an <strong>integration reviewer</strong> that approves a change or sends it back;</li>
+      units of work, using the strongest available reasoning model.</li>
+      <li><strong>lane implementers</strong> that build a unit to its plan, test first. A lane
+      is one line of work, and at most two code lanes run at once.</li>
+      <li>an <strong>integration reviewer</strong> that approves a change or sends it back.</li>
       <li>a <strong>test runner</strong>, a <strong>merge keeper</strong>, and graph encoders
       for research and documentation work.</li>
     </ul>
-    <p>Scheduled jobs keep the process honest: a reconcile audit twice a day compares every spec
-    with the code and every directive with the design, and a fix pass follows each one. The
-    first audits ran on 25 November; there had been thirteen by 1 December.</p>
+    <p>Scheduled jobs keep the process honest. Twice a day a reconcile audit compares every
+    specification with the code and every directive with the design. A fix pass follows each
+    audit. The first audits ran on 25 November, and there had been thirteen by 1 December.</p>
 
     <h2>Decisions without waiting, but never without a record</h2>
-    <p>On 24 November I delegated open decisions to the steward: decide, record the
-    decision, and continue, with every such decision overridable. The result is a large, dated
-    decision log in which each choice states who made it, on what evidence, and that I
-    may override it. Only a short list of actions requires explicit confirmation: anything
+    <p>Open decisions do not wait for me, but every one is written down. On 24 November I
+    delegated open decisions to the steward. Its instructions were to decide, record the
+    decision and continue, with every such decision overridable. The result is a large, dated
+    decision log. Each choice in it states who made it, on what evidence, and that I may
+    override it. Only a short list of actions requires explicit confirmation: anything
     irreversible or outward-facing, spending, secrets, and the hard rules.</p>
 
     <h2>Feeding the agents the right context</h2>
-    <p>A graph of several thousand notes is too large to hand to any agent whole. The checker
-    therefore builds <em>context packs</em>: a selection of notes, rows and code items for a
-    given unit of work, at three levels of detail. Pack quality is measured against hand-labeled
-    gold sets; on 1 December the packs recalled 87 of 114 must-have items. That is a working
-    number, recorded as such, and tuning proceeds one change at a time against a held-out set.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p>An agent can only work well with the right notes in front of it. A knowledge graph of
+    several thousand notes is too large to hand to any agent whole. So the checker builds
+    <em>context packs</em>. A context pack is a selection of notes, requirements and code items
+    for a given unit of work, and it comes at three levels of detail.</p>
+    <p>Pack quality is measured against gold sets, which are lists of must-have items labeled
+    by hand. On 1 December the packs recalled 87 of 114 must-have items. That is a working
+    number, recorded as such. Tuning proceeds one change at a time against a held-out set, a set
+    kept aside from the tuning itself.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
 
     <h2>Why this much process</h2>
-    <p>The point of all this is traceability. At any moment, someone can ask "why does the
-    system do this?" and follow a chain of links from the code to a requirement, to a decision
-    in my words, to the research that grounds it, and see what is proved and what is not. For
+    <p>The point of all this is traceability: being able to follow any behavior back to its
+    reason. At any moment, someone can ask "why does the system do this?" and follow a chain of
+    links. The chain runs from the code to a requirement, then to a decision in my words, then
+    to the research that grounds it. Along the way it shows what is proved and what is not. For
     a project whose central claims are about minds, that is the main defense against fooling
     itself.</p>
 

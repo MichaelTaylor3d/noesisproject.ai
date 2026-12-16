@@ -12,14 +12,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From a Python prototype to a Rust rebuild | Noesis Project Journal</title>
-<meta name="description" content="How Noesis moved from a sprawling Python prototype of numbered cognitive systems to a simplified Rust design built from a single knowledge graph.">
+<meta name="description" content="How Noesis moved from a sprawling first version in Python, made of numbered cognitive systems, to a simpler rebuild in Rust built from a single knowledge graph.">
 <link rel="stylesheet" href="../style.css">
 <link rel="canonical" href="https://noesisproject.ai/blog/2026-11-22-from-prototype-to-rebuild.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/blog/2026-11-22-from-prototype-to-rebuild.html">
 <meta property="og:title" content="From a Python prototype to a Rust rebuild | Noesis Project Journal">
-<meta property="og:description" content="How Noesis moved from a sprawling Python prototype of numbered cognitive systems to a simplified Rust design built from a single knowledge graph.">
+<meta property="og:description" content="How Noesis moved from a sprawling first version in Python, made of numbered cognitive systems, to a simpler rebuild in Rust built from a single knowledge graph.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="From a Python prototype to a Rust rebuild | Noesis Project Journal">
-<meta name="twitter:description" content="How Noesis moved from a sprawling Python prototype of numbered cognitive systems to a simplified Rust design built from a single knowledge graph.">
+<meta name="twitter:description" content="How Noesis moved from a sprawling first version in Python, made of numbered cognitive systems, to a simpler rebuild in Rust built from a single knowledge graph.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -53,69 +53,103 @@
       <h1>From a Python prototype to a Rust rebuild</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-11-22">22 November 2026</time> · covers 5 to 22 November</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This is a dated journal entry. It describes the project as it stood on 22 November
+        2026 and covers 5 to 22 November. It tells how the first version of the project was
+        set aside and a simpler second version was started.</p>
+        <ul>
+          <li>The first version was written in the programming language Python. It described
+          the mind as more than sixty separate numbered parts.</li>
+          <li>Long test runs showed that parts which each worked alone could go wrong
+          together.</li>
+          <li>On 22 November the first version was archived. A rebuild began in Rust, another
+          programming language, around one written record of the design.</li>
+          <li>The research gathered for the first version was kept and carried into the new
+          one.</li>
+        </ul>
+      <p>Any word you do not know is in the <a href="../research/glossary.html">glossary</a>.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>The current repository opens on 5 November 2026 with an import of an
-    existing Python workspace, the project's first version. Seventeen days later that version
-    was archived and a second one begun in Rust. This entry describes what the first version
-    was, what it taught, and why it was replaced.</p>
+        <p>The current repository is the project's store of code and notes. It opens on
+    5 November 2026 with an import of an existing Python workspace, the project's first
+    version. Seventeen days later that version was archived and a second one was begun in
+    Rust. Python and Rust are programming languages. This entry describes what the first
+    version was, what it taught, and why it was replaced.</p>
       </div>
     </header>
 
     <h2>Version 1: a mind as numbered systems</h2>
     <p>The first version modeled the mind as a growing set of numbered cognitive
-    <em>systems</em>, each specified in a "step map": attention, episodic memory, imagination,
-    inquiry, problem solving, volition, anticipation, reflection, affective integration,
-    mortality and survival, development, and many more. By 18 November the numbering had passed
-    sixty. Each system declared its parameters in a shared table, called the genome, and a
-    chain of generators turned specifications into code, tests and a wiki.</p>
+    <em>systems</em>. Each one was specified in a document called a "step map". The systems
+    included attention, episodic memory (memory for events), imagination, inquiry, problem solving,
+    volition (the will), anticipation, reflection, affective integration (the integration of
+    emotion), mortality and survival, development, and many more. By 18 November the numbering
+    had passed sixty. Each system declared its parameters, meaning its settings, in a shared
+    table called the genome. A chain of generators then turned the specifications into code,
+    tests and a wiki. A generator is a program that writes other files.</p>
     <p>Two practices from that period carried forward:</p>
     <ul>
       <li><strong>Phenomena as tests.</strong> On 11 November the project wrote a coverage
-      catalog of conditions drawn from research on consciousness, sentience and awareness, and
-      committed 48 of them as tests: 2 passing and 46 marked as expected failures. Making the
-      gaps visible as red tests became a habit.</li>
-      <li><strong>Citing the literature in the change itself.</strong> Behavioral changes in the
-      commit history name their sources: delay of gratification treated as a population tendency
-      (Mischel)<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>, procedural fairness softening a loss of trust (Tyler)<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup>, loneliness raising a
-      hostile prior (Cacioppo and colleagues)<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup>.</li>
+      catalog. It listed conditions drawn from research on consciousness, sentience and
+      awareness. The project committed 48 of them as tests: 2 passing and 46 marked as
+      expected failures. A test is a small program that checks one thing the code should do,
+      and a failing test shows up in red. Making the gaps visible as red tests became a
+      habit.</li>
+      <li><strong>Citing the literature in the change itself.</strong> The commit history is
+      the dated log of every change to the code. In it, changes to behavior name their
+      sources. One treats delay of gratification, the ability to wait for a later reward, as
+      a tendency across a population (Mischel)<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup>. One has procedural fairness
+      soften a loss of trust (Tyler)<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup>. One has loneliness raise a hostile prior, a
+      starting expectation of hostility from others (Cacioppo and colleagues)<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup>.</li>
     </ul>
 
     <h2>What long runs revealed</h2>
-    <p>Long simulated runs exposed interactions that no single system's tests caught. One
-    example from 16 November: a quiet mind that was lonely or lacked purpose would let its sense
-    of mortality saturate, take survival as its top urge, and live at maximum arousal until its
-    simulated end. The fix was to have the survival system read only the body's deficit (the
-    needs that keep the mind alive), not every unmet need; an ache for company is not a threat to
-    life. The lesson generalized: a mind assembled from many locally sensible parts needs a
-    whole-system model, and runs long enough to see it fail.</p>
+    <p>Long simulated runs exposed problems that appear only when the systems interact. No
+    single system's tests caught them. One example is from 16 November. A quiet mind that was
+    lonely or lacked purpose would let its sense of mortality rise until it could go no higher.
+    It would then take survival as its top urge and live at maximum arousal, fully keyed up,
+    until its simulated end. The fix was to have the survival system read only the body's
+    deficit, meaning the needs that keep the mind alive, and not every unmet need. An ache for
+    company is not a threat to life. The lesson generalized. A mind assembled from many
+    locally sensible parts needs a whole-system model. It also needs runs long enough to see
+    it fail.</p>
 
     <h2>The turn on 22 November</h2>
-    <p>On 22 November I restated the mission in one sentence, gave the purpose behind
-    it, and asked for the next iteration to be written in Rust and "rebased on the most generic
-    simplified solution possible." The same day:</p>
+    <p>On 22 November the project changed direction. I restated the mission in one sentence
+    and gave the purpose behind it. I asked for the next iteration to be written in Rust and
+    "rebased on the most generic simplified solution possible." Rust is a programming language
+    known for speed and strict checking. The same day:</p>
     <ul>
-      <li>the Rust workspace root was created and the first red tests were written for
-      expression, harness security and the soul runtime;</li>
-      <li>version 1 was archived as reference only (it left the working tree on 24 November,
-      kept under a tag);</li>
-      <li>the schema was written for the knowledge graph (the set of small linked notes that
-      holds the design), and the README became a "living
-      whitepaper" whose status sections are generated from the graph;</li>
-      <li>the architecture of the soul model (the small model that observes, feels and wants)
-      was specified, and a measurement spike began
+      <li>The root of the Rust codebase was created. The first red tests were written for
+      expression, harness security and the soul runtime. A red test is one written before the
+      code exists, so it fails at first. A harness is the connector between the mind and one
+      world it is linked to. The soul runtime is the code that runs the soul.</li>
+      <li>Version 1 was archived as reference only. It left the working tree, the set of files
+      in active use, on 24 November. It was kept under a tag, a named marker in the
+      history.</li>
+      <li>The schema was written for the knowledge graph. The knowledge graph is the set of
+      small linked notes that holds the design, and the schema is the set of rules for how
+      those notes are laid out. The README, the project's front-page document, became a
+      "living whitepaper" whose status sections are generated from the knowledge graph.</li>
+      <li>The architecture of the soul was specified. The soul is the small model designed to
+      observe, register feeling and form wants. Measurement also began on an experimental
+      core, a first small test build of the soul that the code calls a spike
       (<a href="2026-11-23-measuring-the-soul-core.html">the next entry</a>).</li>
     </ul>
 
     <h2>What was kept</h2>
     <p>The rebuild did not discard the research. The whole of version 1's research base was
-    carried into the new graph and placed where it belongs. By the project's own count that
-    base includes 2,161 human-likeness conditions in 102 domains, and about 94% of their 6,804
-    distinct sources are now notes in the graph. A source gets its own verified note when a
-    design choice leans on it; until then, carried research is recorded as version 1 wrote it.</p>
-    <p>The commit history also shows the change of pace: under twenty commits a day in the
-    first week of November, then 458 on 22 November and 790 the day after, as the Rust build
-    and its test-first loop got under way.</p>
+    carried into the new knowledge graph and placed where it belongs. By the project's own
+    count that base includes 2,161 human-likeness conditions in 102 domains. About 94% of
+    their 6,804 distinct sources are now notes in the knowledge graph. A source is a published
+    work, such as a paper or a book. A source gets its own verified note when a design choice
+    leans on it. Until then, carried research is recorded as version 1 wrote it.</p>
+    <p>The commit history also shows the change of pace. A commit is one saved change. There
+    were under twenty commits a day in the first week of November. There were then 458 on
+    22 November and 790 the day after, as the Rust build and its test-first loop got under
+    way. Test-first means each test is written before the code it checks.</p>
 
     <section class="references">
       <h2>Notes and references</h2>
