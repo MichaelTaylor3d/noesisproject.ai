@@ -12,14 +12,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Noesis Project</title>
-<meta name="description" content="The Noesis research reference: the register of propositions, assumptions and testable hypotheses; the computational models; and deep dives into the design of each major subsystem.">
+<meta name="description" content="The Noesis research reference: what the project claims and how each claim can be tested, how its models work, and how each main part of the mind is designed.">
 <link rel="stylesheet" href="../style.css">
 <link rel="canonical" href="https://noesisproject.ai/research/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/research/">
 <meta property="og:title" content="Research | Noesis Project">
-<meta property="og:description" content="The Noesis research reference: the register of propositions, assumptions and testable hypotheses; the computational models; and deep dives into the design of each major subsystem.">
+<meta property="og:description" content="The Noesis research reference: what the project claims and how each claim can be tested, how its models work, and how each main part of the mind is designed.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Research | Noesis Project">
-<meta name="twitter:description" content="The Noesis research reference: the register of propositions, assumptions and testable hypotheses; the computational models; and deep dives into the design of each major subsystem.">
+<meta name="twitter:description" content="The Noesis research reference: what the project claims and how each claim can be tested, how its models work, and how each main part of the mind is designed.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -51,92 +51,135 @@
     <div class="kicker">Research</div>
     <h1>The research reference</h1>
     <p class="byline">Michael Taylor</p>
-    <p class="lede">These pages are the standing reference for Noesis: what the project
-    conjectures, the computational models it builds to test those conjectures, and how each
-    major subsystem is designed. The journal, by contrast, records what happened and when. Every page here is
-    written from the project's knowledge graph and code, cites the documents it draws on, and
-    marks what is built, what is specified but not built, and what has not been measured.</p>
+    <p class="lede">These pages are the standing reference for Noesis. They set out what the
+    project claims about minds, the models it builds to test those claims, and how each main
+    part is designed. The journal is different: it records what happened and when. Every page
+    here is written from the code and from the project's knowledge graph, its single written
+    record of research, design and decisions. Each page cites the documents it draws on. Each
+    one marks what is built, what is specified but not built, and what has not been measured.</p>
+
+    <aside class="plain">
+      <h2>In plain words</h2>
+      <p>Noesis is a project to build a mind in software. If you are new, read the
+      <a href="../index.html">home page</a> and the <a href="../architecture.html">architecture</a>
+      page first. Those two give the overview. The pages here go deeper, one subject at a time.</p>
+      <ul>
+        <li><strong>The register</strong> lists what the project claims and how each claim can be tested.</li>
+        <li><strong>Reference</strong> is for looking things up: the written requirements for each part, and the published research behind the design.</li>
+        <li><strong>Models</strong> explains how the parts of the mind do their calculations.</li>
+        <li><strong>System design</strong> takes one area of the mind per page and says what is built and what is only written down.</li>
+      </ul>
+    </aside>
 
     <h2 class="unnumbered">The register</h2>
+    <p>Read this page to see what the project claims and how each claim could be shown false.</p>
     <ul class="post-list">
       <li>
         <span class="type">Register</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="hypotheses.html">Hypotheses, propositions and conjectures</a>
-        <p>Every proposition, base assumption, target emergent property and measured hypothesis
-        the project states, with its source, its test or falsifier, and its current status.</p>
+        <p>Every claim the project makes, in one list. It holds the starting assumptions, the
+        core statements about how a mind works, the properties the project hopes will emerge,
+        and the predictions it measures. Each comes with its source, the test that could show
+        it false, and its current status.</p>
       </li>
     </ul>
 
     <h2 class="unnumbered">Reference</h2>
+    <p>These two pages are indexes, made for looking something up.</p>
     <ul class="post-list">
       <li>
         <span class="type">Reference</span><time datetime="2026-12-15">15 December 2026</time><br>
         <a href="specifications.html">The specification index</a>
-        <p>Every specification in the knowledge graph, arranged by domain, with what each one
-        covers and whether it is built, partly built or planned.</p>
+        <p>A specification is a note that states exactly what one part of the system must do.
+        This page lists every specification in the knowledge graph, arranged by subject. For
+        each it says what it covers and whether it is built, partial (some of it built) or
+        planned.</p>
       </li>
       <li>
         <span class="type">Reference</span><time datetime="2026-12-15">15 December 2026</time><br>
         <a href="literature.html">The research base</a>
-        <p>The published research the design rests on: how each source is verified, how the
-        literature is organised into themes and syntheses, and the sources used most.</p>
+        <p>The published research the design rests on. The page explains how each source is
+        checked, how the sources are grouped by question and summed up by area, and which
+        sources are used most.</p>
       </li>
     </ul>
 
     <h2 class="unnumbered">Models</h2>
+    <p>This report is for readers who want to see how the calculations work.</p>
     <ul class="post-list">
       <li>
         <span class="type">Technical Report</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="models.html">The computational models of Noesis</a>
-        <p>The soul's recurrent delta-rule core, the felt reflex, the conscious thought loop,
-        steering, the circuits, memory, regulation, the night and its collapse guard, and the
-        examiner: purpose, state, update rule, training, size and limits.</p>
+        <p>The report starts with the soul, the small model at the center of the mind and the
+        only part that learns from experience. The soul keeps a running state and learns by
+        the delta rule: it corrects only the gap between what it predicted and what happened.
+        The report then covers the fast calculation of feeling, the loop that puts one thought
+        at a time into words, steering, and the circuits that carry the mind's character. After
+        those come memory, regulation, the night and its collapse guard, and the examiner, a
+        separate program that tests the mind from outside. For each one it gives the purpose, the state it
+        keeps, the update rule, the training, the size and the limits.</p>
       </li>
     </ul>
 
     <h2 class="unnumbered">System design</h2>
+    <p>Each page below covers one area of the design.</p>
     <ul class="post-list">
       <li>
         <span class="type">System Design</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="knowledge-graph.html">The cognitive knowledge graph</a>
-        <p>Note types, the closed edge vocabulary, id conventions, the circle between graph and
-        code, the checker's rules, and one real chain from research to a passing test.</p>
+        <p>How the project's written record is organized. The page covers the kinds of note,
+        the fixed set of links allowed between notes, and how notes are named. It also shows
+        how the record points to the code and the code points back, the rules of the checker
+        program that verifies this, and one real chain from research to a passing test.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="day-and-night.html">The day and the night: the living cycle</a>
-        <p>How a moment becomes a scene, a scene becomes a queued day, and a day becomes a
-        trained, gated, sealed soul; plus the runtime memory graph and continuity.</p>
+        <p>How the mind's day is recorded and what the night does with it. A moment becomes a
+        scene, one short stretch of what happens to the mind. The scenes are queued as a day.
+        At night the day becomes a soul that has been trained, checked and saved under a
+        signed seal. The page also covers the recall graph, which is the mind's long-term
+        memory, and how the mind's state is kept from one day to the next.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="cores-and-orchestration.html">Cores, slots and orchestration</a>
-        <p>How the brain wires swappable model cores behind stable expression layers, places
-        them local-first, and keeps one slot, the soul's, without a swap path.</p>
+        <p>The mind uses separate models, called cores, for abilities such as language, voice
+        and hearing. This page explains how the brain, meaning everything in the mind except
+        the soul, wires them behind fixed interfaces so a core can be swapped. The brain
+        prefers models on the project's own machine. One slot, the soul's, has no swap
+        path.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-15">15 December 2026</time><br>
         <a href="feeling-and-needs.html">Feeling and needs: how the mind is designed to feel</a>
-        <p>The feeling unit and its affect systems, the hedonic structure, needs and their relief,
-        reward, pain as protection and regulation, with what is built and what is only specified.</p>
+        <p>How a feeling is written as data, with its built-in emotional systems and its
+        separate signals for pleasure and pain. The page also covers the mind's needs and their
+        relief, reward, pain as protection, and regulation, the control loop that keeps the
+        mind in a healthy range. It marks what is built and what is only specified.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-15">15 December 2026</time><br>
         <a href="memory-and-dreams.html">Memory, learning and dreams</a>
-        <p>The lived scene record, recall and forgetting, learning from experience, and how a dream
-        is made, recorded and kept out of training.</p>
+        <p>How the mind keeps a permanent record of each scene it lives, and how it recalls and
+        forgets. The page also covers learning from experience, and how a dream is made,
+        recorded and kept out of training.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-15">15 December 2026</time><br>
         <a href="development-and-experience.html">Development and experience: how the mind is meant to grow</a>
-        <p>The formative history and its trainer, the pipeline from a lived event to training
-        material, the developmental stages and how growth is to be measured.</p>
+        <p>The formative history is the simulated early history the mind is to live through
+        before it first runs in the real world. This page describes it and the separate
+        program that runs it. It also covers how a lived event becomes training material, the
+        stages of development, and how growth is to be measured.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-15">15 December 2026</time><br>
         <a href="self-and-social.html">Self, identity and others</a>
-        <p>The self model, the identity layers and which one wins, social cognition, the moral
-        sense, loss, the health watch and governance held outside the weights.</p>
+        <p>What the mind holds to be true about itself, the layers of its identity, and which
+        layer wins. The page also covers how the mind understands other people, the conscience,
+        loss and the health watch. Last comes governance: the fixed safety rules, held outside
+        everything that learns.</p>
       </li>
     </ul>
 

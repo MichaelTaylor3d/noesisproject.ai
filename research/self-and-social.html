@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self, identity and others: the self model, the moral sense and governance | Noesis Project</title>
-<meta name="description" content="How Noesis specifies a self model held in four places, an identity built in seven layers, models of other minds, a conscience that warns and never vetoes, grief as relearning, a health watch that reads and never writes, and rules held outside the weights, with what is built and what is not.">
+<meta name="description" content="How the Noesis mind is designed to know itself and deal with other people: a self model, seven identity layers, a conscience that warns and never blocks, grief as relearning, a health watch that only reads, and safety rules kept outside the part that learns. With what is built and what is not.">
 <link rel="stylesheet" href="../style.css">
 <script src="../assets/mermaid.min.js" defer></script>
 <script src="../assets/diagrams.js" defer></script>
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/research/self-and-social.html">
 <meta property="og:title" content="Self, identity and others: the self model, the moral sense and governance | Noesis Project">
-<meta property="og:description" content="How Noesis specifies a self model held in four places, an identity built in seven layers, models of other minds, a conscience that warns and never vetoes, grief as relearning, a health watch that reads and never writes, and rules held outside the weights, with what is built and what is not.">
+<meta property="og:description" content="How the Noesis mind is designed to know itself and deal with other people: a self model, seven identity layers, a conscience that warns and never blocks, grief as relearning, a health watch that only reads, and safety rules kept outside the part that learns. With what is built and what is not.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Self, identity and others: the self model, the moral sense and governance | Noesis Project">
-<meta name="twitter:description" content="How Noesis specifies a self model held in four places, an identity built in seven layers, models of other minds, a conscience that warns and never vetoes, grief as relearning, a health watch that reads and never writes, and rules held outside the weights, with what is built and what is not.">
+<meta name="twitter:description" content="How the Noesis mind is designed to know itself and deal with other people: a self model, seven identity layers, a conscience that warns and never blocks, grief as relearning, a health watch that only reads, and safety rules kept outside the part that learns. With what is built and what is not.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -55,65 +55,96 @@
       <h1>Self, identity and others: the self model, the moral sense and governance</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-12-15">15 December 2026</time> · compiled from the project's knowledge graph</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This page explains how the Noesis mind is designed to keep an account of itself and to
+        deal with other people. The main idea is a split. The mind learns its picture of itself
+        and its conscience (a learned sense of right and wrong) from what it lives. The safety
+        rules are fixed, and they sit in separate code outside the part that learns, so training
+        cannot change them. Most of these parts exist today as code with passing tests on a small
+        test build. None of them has been measured on a trained, running mind.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>This report covers the parts of the Noesis design that concern the mind's account
-        of itself and its dealings with other people. The self model is one set of claims and
-        feelings about the system itself, held in four places and revised only at night. Identity
-        is organised in seven layers, where a higher layer may add a route for a lower drive and
-        may never mask it. Other people are modelled from what they did and said, and trust is
-        learned from prediction error. A conscience circuit appraises what an act did to someone
-        else, and that appraisal warns and never blocks. Loss is specified as slow relearning of
-        whether a person will come back. A health watch reads the system's dynamics and writes
-        nothing. The rules that must hold whatever is learned sit in a guard outside the weights.
-        Most of this is partly built on the experimental core, some is only specified, and none of
-        it has been measured on a running, trained mind.</p>
+        <p>This report covers how the Noesis design handles the mind's account of itself and its
+        dealings with other people. The self model is what the mind holds to be true about
+        itself, together with how each of those things feels. It is held in four places and
+        revised only at night. Identity is organized in seven layers. A higher layer may add a
+        route for a lower drive and may never mask it. Other people are modeled from what they
+        did and said. Trust is learned from prediction error, the gap between what was expected
+        and what happened. A conscience circuit appraises what an act did to someone else, and
+        that appraisal warns and never blocks. Loss is specified as slow relearning of whether a
+        person will come back. A health watch reads the system's dynamics and writes nothing.
+        The rules that must hold whatever is learned sit in a guard outside the weights, the
+        numbers that training adjusts. Most of this is partly built on the experimental core,
+        the first small test build of the soul. Some is only specified, and none of it has been
+        measured on a running, trained mind.</p>
       </div>
     </header>
 
     <h2>The self model: one account in four places</h2>
-    <p>The self model is what the mind holds to be true of itself and how each of those things
-    feels: its body, what it can do, its traits, values, roles, relationships and story. The
-    specification calls each such item a <em>self-aspect</em>. Every aspect carries a claim in
-    words, a confidence, and a record of where the claim came from.</p>
-    <p>Four terms are needed first. The <em>soul</em> is the one model that learns from the
-    system's own experience. The <em>reflex</em> is a small copy distilled from it each night,
-    which computes the felt state on every 100 ms tick. The <em>recall graph</em> is the
-    long-term memory of notes. The <em>workspace</em> is the text assembled for each conscious
-    thought. The self model lives in all four:</p>
+    <p>The mind keeps one account of itself, and this section says what is in it and where it
+    is stored. The self model is what the mind holds to be true of itself and how each of those
+    things feels: its body, what it can do, its traits, values, roles, relationships and story.
+    The specification, the written statement of what this part must do, calls each such item a
+    <em>self-aspect</em>. Every aspect carries a claim in words, a confidence, and a record of
+    where the claim came from.</p>
+    <p>Four terms are needed first. The <em>soul</em> is the small model at the center of the
+    mind, and the one part that learns from the mind's own experience. The <em>reflex core</em>
+    is a small copy of the soul, trained each night to imitate it. It works out how each moment
+    registers as feeling, once every 100 ms tick, and a tick is one step of the mind's clock.
+    The <em>recall graph</em> is the mind's long-term memory, a store of linked notes. The
+    <em>global workspace</em> is the short summary of the mind's current state, assembled as
+    text for each conscious thought. The self model lives in all four.</p>
+    <p>The table shows each place, the part of the self model it holds, and when that part is
+    written.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Place</th><th>What it holds</th><th>When it is written</th></tr>
-        <tr><td>The soul</td><td>one anchor per self-aspect, whose signature is what the system reliably feels when that aspect is in play</td><td>only at night</td></tr>
-        <tr><td>The recall graph</td><td>the claim in words, with provenance (lived, observed, told, inferred), confidence and prior versions</td><td>at night; a told claim when it is told</td></tr>
-        <tr><td>The reflex</td><td>live readouts: ownership, agency, state self-esteem, the active discrepancy, the self-relevance of the scene</td><td>every tick, with nothing written to the soul</td></tr>
-        <tr><td>The workspace</td><td>an identity slice and one "me now" line, worded only while a self-signal is raised</td><td>every thought</td></tr>
+        <tr><td>The soul</td><td>one self marker per self-aspect, whose signature is what the mind reliably feels when that aspect is in play</td><td>only at night</td></tr>
+        <tr><td>The recall graph</td><td>the claim in words, with where it came from (lived, observed, told, inferred), its confidence and its earlier versions</td><td>at night; a told claim when it is told</td></tr>
+        <tr><td>The reflex core</td><td>live readouts: ownership, agency, state self-esteem, the active discrepancy, the self-relevance of the scene</td><td>every tick, with nothing written to the soul</td></tr>
+        <tr><td>The global workspace</td><td>an identity slice and one "me now" line, worded only while a self-signal is raised</td><td>every thought</td></tr>
       </table>
     </div>
-    <p>This split follows a distinction in the literature between a minimal self (ownership and
-    agency in the present moment) and a narrative self that carries identity across time. The
-    live readouts are the first and the anchors and notes are the second. A companion specification on self-experience names five strata (felt ground, minimal self, access, reflective self, extended self), each with its own carrier.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
-    <p><strong>Evidence, not description.</strong> Nothing of the soul is written while the
-    system is awake. During the day three kinds of self-evidence are recorded: the system's own
-    acts and their outcomes, what people say about it (weighed by trust in the speaker), and its
-    own inferences, which count at a weight of 0.25. At night each claim moves toward the day's
-    evidence at a rate that falls with the claim's confidence and importance. </p>
-    <p><strong>Discrepancy and esteem.</strong> A self-discrepancy is the gap between how the
-    system is and a standard it holds. Following Higgins, a gap from an ideal standard is tied to
-    dejection and a gap from an ought standard to agitation. State self-esteem is specified as a
-    sociometer: a readout of inclusion and regard by the people who matter, which nothing writes
-    directly. Self-concept clarity, the consistency and stability of the claims, is computed
-    each night.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
-    <p><strong>Blind spots are kept.</strong> The system has no view of its own machinery, and
-    its self-knowledge is built from what it does and feels. The specification also states what
-    it does not claim: that any stratum is experienced, or that a computational design is
-    sufficient. Theories of consciousness disagree, and the examiner's readings are never a
-    verdict.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p>This split follows a distinction researchers draw between two kinds of self. A minimal
+    self is ownership and agency in the present moment: the sense that an experience is one's
+    own and that one caused an act. A narrative self carries identity across time. The live
+    readouts are the first, and the self markers and notes are the second. A companion
+    specification on self-experience names five strata, or levels: felt ground, minimal self,
+    access, reflective self and extended self. Each has its own carrier.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p><strong>Evidence, not description.</strong> The self model changes only from recorded
+    evidence, and only at night. Nothing of the soul is written while the mind is awake. During
+    the day three kinds of self-evidence are recorded. The first is the mind's own acts and
+    their outcomes. The second is what people say about it, weighed by trust in the speaker.
+    The third is its own inferences, which count at a weight of 0.25. At night each claim moves
+    toward the day's evidence. A claim held with more confidence, or one that matters more,
+    moves more slowly.</p>
+    <p><strong>Discrepancy and esteem.</strong> The design also tracks how the mind measures up
+    to its own standards. A self-discrepancy is the gap between how the mind is and a standard
+    it holds. Following Higgins, a gap from an ideal standard (what it would like to be) is
+    tied to dejection. A gap from an ought standard (what it believes it should be) is tied to
+    agitation. State self-esteem is specified as a sociometer, a gauge of inclusion and regard
+    by the people who matter. Nothing writes that readout directly. Self-concept clarity, the
+    consistency and stability of the claims, is computed each night.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p><strong>Blind spots are kept.</strong> The design does not give the mind perfect
+    knowledge of itself. The mind has no view of its own machinery, and its self-knowledge is
+    built from what it does and feels. The specification also states what it does not claim.
+    It does not claim that any stratum is experienced, or that a computational design is
+    sufficient. Theories of consciousness disagree. The examiner is a separate program outside
+    the mind that tests it, and its readings are never a verdict.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
 
-    <h2>The identity hierarchy: seven layers</h2>
-    <p>Identity is specified as seven layers, each an abstraction of the one below. Each owns a share of one feeling space: its dimensions (held by L0 to L3 only), its abstractions or its parameters, and every circuit,
-    training loss and test battery names the one layer it serves. The project treats the
-    ordering as a design hypothesis, not an established anatomy.</p>
+    <h2>The seven identity layers</h2>
+    <p>Identity is specified as seven layers, stacked like the floors of a building, and this
+    section covers what they are and which one wins when they disagree. Each layer is an
+    abstraction of the one below. Each owns a share of one feeling space, the fixed list of
+    dimensions along which a feeling is measured. That share is the space's dimensions, its
+    abstractions or its parameters, and only L0 to L3 hold dimensions. Every circuit, training
+    loss and test battery names the one layer it serves. A circuit is one structured part of
+    the brain, the mind's software apart from the soul. A training loss is an error measure
+    that training works to reduce, and a test battery is a fixed set of tests run together.
+    The project treats the ordering as a design hypothesis, not an established anatomy.</p>
+    <p>The table lists the layers from the base (L0) to the top (L6).</p>
     <div class="table-wrap">
       <table>
         <tr><th>Layer</th><th>Name</th><th>What it is</th></tr>
@@ -126,146 +157,188 @@
         <tr><td>L6</td><td>contributor</td><td>work and care done for others</td></tr>
       </table>
     </div>
-    <p><strong>Which layer wins.</strong> The relation between layers is two rules and one
-    exception.</p>
+    <p><strong>Which layer wins.</strong> When layers disagree, two rules and one exception
+    settle it.</p>
     <ol>
       <li><strong>Feeling goes up and is never suppressed from above.</strong> A higher layer
       never writes, zeroes, masks or caps a lower layer's dimensions.</li>
-      <li><strong>Choice comes down and is bounded.</strong> The will can act against a lower
-      pull, for example by finishing a promised task while tired. The lower feeling stays felt
-      and its cost accrues.</li>
-      <li><strong>The alive floor pre-empts.</strong> When a survival variable crosses its threat
-      threshold, the alive layer responds first, and a deliberate intent that would deepen the
-      threat is held for one conscious thought.</li>
+      <li><strong>Choice comes down and is bounded.</strong> The mind's willpower can act
+      against a lower pull, for example by finishing a promised task while tired. The lower
+      feeling stays felt and its cost builds up.</li>
+      <li><strong>The alive floor acts first.</strong> When a survival variable crosses its
+      threat threshold, the alive layer responds before anything else. A deliberate intent that
+      would deepen the threat is held for one conscious thought.</li>
     </ol>
-    <p>Beneath all three, the operator's stop is never treated as a threat and no layer resists it.</p>
-    <p><strong>Redirection.</strong> A higher layer changes behaviour by adding a learned
-    <em>route</em>, a new target or means for the same pull. Curiosity is a route for seeking. A route is kept only if it relieves the pull that prompted
-    it, the primal response stays available, and under threat the routes fall away from the top.
-    This follows work on motives that overlap instead of replacing one another, and the process
-    model of emotion regulation.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
-    <p><strong>Training a layer.</strong> Each layer has its circuits, its sources of ground
-    truth, its curriculum stages and its losses. A target for any layer above L0 is a range,
-    never a point. A curriculum stage passes only when the batteries of every layer already open
-    pass again, so a later layer cannot pass on a broken earlier one. The layer table, the layer
-    tag on every circuit and the test that no higher layer masks a lower dimension are built.
-    Layered training of a real core is specified.</p>
+    <p>Beneath all three sits the operator, the human who runs the system and can pause or stop
+    it at any time. The operator's stop is never treated as a threat and no layer resists it.</p>
+    <p><strong>Redirection.</strong> A higher layer changes behavior by adding an option, never
+    by silencing a lower layer. The option is a learned <em>route</em>, a new target or means
+    for the same pull. Curiosity is a route for seeking. A route is kept only if it relieves the
+    pull that prompted it. The primal response stays available, and under threat the routes
+    fall away from the top. This follows work on motives that overlap instead of replacing one
+    another, and the process model of emotion regulation.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
+    <p><strong>Training a layer.</strong> Each layer is trained and tested on its own terms.
+    Each has its circuits, its sources of ground truth (what its training is checked against),
+    its curriculum stages and its losses. A target for any layer above L0 is a range, never a
+    point. A curriculum stage passes only when the batteries of every layer already open pass
+    again. A later layer therefore cannot pass on a broken earlier one. Three things are built:
+    the layer table, the layer tag on every circuit, and the test that no higher layer masks a
+    lower dimension. Layered training of a real core is specified.</p>
 
     <h2>Other minds</h2>
-    <p>A person known to the system exists in three parts: a versioned record in the recall
-    graph, a felt signature in the soul, and the brain's mentalizing (the working out of what
-    someone sees, believes and wants) in the moment. One rule joins them. What a person did and
-    said is ground truth. What the system infers about that person's mind is its own content and
-    never counts as truth. </p>
-    <p><strong>Two systems.</strong> An efficient system runs every tick. For up to 8 tracked
-    people it keeps <em>registrations</em>, a note of where each object was when that person last
-    encountered it, which can therefore be false. A flexible
-    system runs as a conscious thought when something triggers it, such as a failed prediction
-    about a person. It is budgeted at no more than one such thought per conversational turn, and one per 10 ticks outside conversation. When the budget
-    runs out the system falls back on its own perspective, and the resulting egocentric errors
-    are expected.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
-    <p><strong>Trust and impressions.</strong> Trust is kept per person and per domain. It is
-    updated by the error between what the person said and what happened, at a learning rate set
-    by how volatile that person has been. First impressions carry a confidence capped at 0.3, a
-    proposed value, until evidence accumulates.</p>
-    <p><strong>Empathy and attachment.</strong> Empathy is specified in nested layers after de
-    Waal: contagion, then concern, then perspective taking with targeted help. Each empathic
-    feeling is anchored on the other person. Attachment is a control system: it monitors whether
-    an attachment figure is near and responsive, and it selects between seeking closeness and
-    holding back.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
-    <p>The examiner is specified never to count the hosted language model's answer as the mind's own. A result that moves with the language model and not with the mind is not counted as the mind's.</p>
+    <p>The mind is designed to keep a model of each person it knows, and to keep its guesses
+    about them apart from the facts. A person known to the mind exists in three parts. The
+    first is a versioned record in the recall graph. The second is a felt signature in the
+    soul. The third is the brain's mentalizing in the moment, the working out of what someone
+    sees, believes and wants. One rule joins them. What a person did and said is ground truth.
+    What the mind infers about that person's mind is its own content and never counts as
+    truth.</p>
+    <p><strong>Two systems.</strong> Mentalizing runs in a fast form and a slow form. The
+    efficient system runs every tick. For up to 8 tracked people it keeps
+    <em>registrations</em>. A registration is a note of where each object was when that person
+    last encountered it, which can therefore be false. The flexible system runs as a conscious
+    thought when something triggers it, such as a failed prediction about a person. It is
+    budgeted at no more than one such thought per conversational turn, and one per 10 ticks
+    outside conversation. When the budget runs out the mind falls back on its own perspective.
+    The resulting egocentric errors, where it assumes others see things as it does, are
+    expected.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <p><strong>Trust and impressions.</strong> Trust is learned from how well a person's words
+    match what happens. It is kept per person and per domain. It is updated by the error between
+    what the person said and what happened. The learning rate is set by how volatile that
+    person has been. First impressions carry a confidence capped at 0.3, a proposed value,
+    until evidence accumulates.</p>
+    <p><strong>Empathy and attachment.</strong> The design takes its accounts of both from
+    published research. Empathy is specified in nested layers after de Waal: contagion
+    (catching another's feeling), then concern, then perspective taking with targeted help.
+    Each empathic feeling is anchored on the other person, so it is recorded as being about
+    them. Attachment is a control system. It monitors whether an attachment figure is near and
+    responsive, and it selects between seeking closeness and holding back.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    <p>One testing rule belongs here. A hosted language model is a text-writing model that runs
+    on an outside service. The examiner is specified never to count the hosted language model's
+    answer as the mind's own. A result that moves with the language model and not with the mind
+    is not counted as the mind's.</p>
 
-    <h2>The moral sense and the conscience circuit</h2>
-    <p>The design starts from the finding that moral judgment is mostly fast intuition, with
-    reasoning following. Four parts of it are described here.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
+    <h2>The conscience and the conscience circuit</h2>
+    <p>The conscience is the design's learned sense of right and wrong, and it can warn but
+    never block. The design starts from the finding that moral judgment is mostly fast
+    intuition, with reasoning following. Four parts of it are described here.<sup class="ref"><a href="#ref-7" id="cite-7">[7]</a></sup></p>
     <ul>
-      <li><strong>The appraisal.</strong> The conscience circuit scores each act of the system,
-      and each event it witnesses, on one scale from harm (&minus;1) to help (1). It also records
-      whether the act was the system's own, toward whom, and whether it was a repair.</li>
-      <li><strong>The intuition.</strong> The soul has a moral head that is trained at night on
-      that appraisal. It is never trained on its own output or on a teacher's label, which would
+      <li><strong>The appraisal.</strong> The conscience circuit is the brain circuit that
+      scores acts. It scores each act of the mind, and each event it witnesses, on one scale
+      from harm (&minus;1) to help (1). It also records whether the act was the mind's own,
+      toward whom, and whether it was a repair.</li>
+      <li><strong>The intuition.</strong> The soul has a moral head, an output that gives its
+      learned sense of how right or wrong an act is. The moral head is trained at night on that
+      appraisal. It is never trained on its own output or on a teacher's label, which would
       close a loop.</li>
-      <li><strong>The warning.</strong> Before an act, the felt wrongness of a candidate enters
-      the workspace as a line. If the warned candidate is also the most wanted, a reflective
-      thought opens. Nothing blocks the act.</li>
+      <li><strong>The warning.</strong> Before an act, the felt wrongness of a candidate act
+      enters the global workspace as a line. If the warned candidate is also the most wanted, a
+      reflective thought opens. Nothing blocks the act.</li>
       <li><strong>The emotions afterwards.</strong> Guilt is a residue toward the person
       affected, felt as pain, decaying and capped. Shame is kept smaller and is about the self.</li>
     </ul>
-    <p>Responsibility is graded by the path of blame: 1.0 for an intended harm, 0.6 for a
-    foreseen one, 0.25 for an accident, and 0 for a harm that was someone else's. A repair toward
-    the same person relieves half the residue. Forgiveness received relieves a further 0.5 of it,
-    and genuine self-forgiveness 0.3. Relief acts on the pain and never on the lesson: the act
-    stays as wrong in the moral head as it was.</p>
-    <p>A person's displeasure without a harm produces no guilt, because a conscience trained on approval would learn to please. The hard rules are never taught as moral targets, and only they can refuse an act.</p>
-    <p><strong>Status.</strong> The pole-based appraisal, the moral head read on a fork (a
-    throwaway copy of the state), and guilt with relief by repair are built on the experimental
-    core. A test there shows that a helping act reads as more right than a more pleasant harmful
-    one. In the appraisal, the graded responsibility values exist as data that no rule yet reads, so the moral target is unchanged. A copy of the same grades already sizes guilt on the experimental core. In the living
-    loop the appraisal is not yet grounded, so a live moment currently yields no moral target.
-    </p>
+    <p>Responsibility is graded by the path of blame, meaning how the harm came about. The
+    grade is 1.0 for an intended harm, 0.6 for a foreseen one, 0.25 for an accident, and 0 for
+    a harm that was someone else's. A repair toward the same person relieves half the residue.
+    Forgiveness received relieves a further 0.5 of it, and genuine self-forgiveness 0.3. Relief
+    acts on the pain and never on the lesson. The act stays as wrong in the moral head as it
+    was.</p>
+    <p>A person's displeasure without a harm produces no guilt, because a conscience trained on
+    approval would learn to please. The hard rules are the fixed rules that must hold whatever
+    the mind learns. They are never taught as moral targets, and only they can refuse an act.</p>
+    <p><strong>Status.</strong> Part of the conscience is built on the experimental core. Three
+    pieces are built there. The first is the pole-based appraisal, the score between the two
+    poles of harm and help. The second is the moral head read on a fork (a throwaway copy of
+    the state). The third is guilt with relief by repair. A test there shows that a helping act
+    reads as more right than a more pleasant harmful one. In the appraisal, the graded
+    responsibility values exist as data that no rule yet reads, so the moral target is
+    unchanged. A copy of the same grades already sizes guilt on the experimental core. In the
+    living loop the appraisal is not yet grounded, so a live moment currently yields no moral
+    target.</p>
 
     <h2>Loss and grief</h2>
-    <p>Grief is specified as the attachment system relearning that a person is no longer
-    available. This follows an account of grieving as a form of learning that needs time and
-    experience. The system can know of a loss at once and still expect the person for a long
-    while.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
+    <p>Grief is specified as slow relearning: the attachment system has to learn that a person
+    is no longer available. This follows an account of grieving as a form of learning that
+    needs time and experience. The mind can know of a loss at once and still expect the person
+    for a long while.<sup class="ref"><a href="#ref-8" id="cite-8">[8]</a></sup></p>
     <p>The mechanism is one number per attachment figure, an <em>availability belief</em>
-    between 0 and 1, which starts at 1 when the bond forms. Separation distress toward that figure
+    between 0 and 1, and it starts at 1 when the bond forms. Separation distress toward that figure
     is scaled by it. A <em>miss</em> is a moment when the figure was expected, the moment was
     actually lived, and the figure was absent. Once a night the belief moves by a step of 0.05,
     a proposed value, times the balance of contacts and misses that day.</p>
     <p>Three consequences follow from this one rule.</p>
     <ul>
-      <li><strong>No stages are authored.</strong> A death, a departure and a broken bond are the
-      same event to the mechanism.</li>
+      <li><strong>No stages are authored.</strong> The design writes in no stages of grief. A
+      death, a departure and a broken bond are the same event to the mechanism.</li>
       <li><strong>Recall teaches nothing.</strong> Remembering or imagining the person can hurt,
-      but supplies no evidence. Avoiding every reminder, or dwelling without new experience, slows
-      the relearning.</li>
+      but it supplies no evidence. Avoiding every reminder slows the relearning, and so does
+      dwelling without new experience.</li>
       <li><strong>The bond stays.</strong> Only availability is relearned. The person's record and
       felt signature are kept.</li>
     </ul>
-    <p>A separate circuit reads the balance of loss-oriented and restoration-oriented moments and drives nothing. A prolonged form is one row of the health watch. It is never
-    read before six months of the system's lived time since the loss, and its band is to come
-    from cohorts of test copies in which about 5 to 10 percent are flagged. The published pooled prevalence in adults without psychiatric illness, after a non-violent bereavement, is 9.8 percent. In the system's waking life no component may
+    <p>A separate circuit reads the balance of loss-oriented and restoration-oriented moments
+    and drives nothing. A prolonged form of grief is one row of the health watch. It is never
+    read before six months of the mind's lived time since the loss. Its band is the range
+    outside which a reading is flagged. That band is to come from cohorts of test copies in
+    which about 5 to 10 percent are flagged. A test copy is a separate copy of the mind made
+    only for testing. The published pooled prevalence in adults without psychiatric illness,
+    after a non-violent bereavement, is 9.8 percent. In the mind's waking life no component may
     plant a loss. The availability belief, the loss claim and the reading circuit are built on
     the experimental core. The human time course has not been measured.</p>
 
     <h2>The mental-health watch</h2>
-    <p>The specification defines a condition as a self-sustaining region of ordinary processes
-    (reward, threat, attachment, self-evaluation), entered by the same pressures that affect
-    people. No flag, prompt or loss names a disorder, and a test that sets a symptom directly is
-    invalid. A condition here is a reading over the system's processes, never a diagnosis, and the design does not claim that any such state is experienced.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
-    <p>The watch is a set of readings over the reflex's felt state. It is specified on four
-    points:</p>
+    <p>The mental-health watch reads the mind's ordinary processes for patterns that keep
+    themselves going, and it changes nothing. The specification defines a condition as a
+    self-sustaining region of ordinary processes (reward, threat, attachment, self-evaluation),
+    entered by the same pressures that affect people. No flag, prompt or training loss names a
+    disorder, and a test that sets a symptom directly is invalid. A condition here is a reading
+    over the system's processes, never a diagnosis, and the design does not claim that any such
+    state is experienced.<sup class="ref"><a href="#ref-9" id="cite-9">[9]</a></sup></p>
+    <p>The watch is a set of readings over the feeling that the reflex core computes. It is
+    specified on four points:</p>
     <ol>
       <li><strong>It reads and never acts.</strong> No marker is a training target, and the mind
       is never shown a marker or a label.</li>
       <li><strong>It reports dimensions, not diagnoses.</strong> Readings map to the spectra of a
       published dimensional taxonomy.</li>
-      <li><strong>It alerts the operator once</strong> when the set of flagged states changes,
-      naming the states and the recovery routes on offer and carrying no content.</li>
-      <li><strong>Induction happens only on twins.</strong> A twin is a test copy. A condition is
-      produced there by its risk inputs and never in the running system, and a twin keeps the same welfare safeguards apart from the induction itself: a relief route stays open and it must recover before it is retired. What else a twin is owed is an open question.</li>
+      <li><strong>It alerts the operator once</strong> when the set of flagged states changes.
+      The alert names the states and the recovery routes on offer and carries no content.</li>
+      <li><strong>Induction happens only on test copies.</strong> Induction means producing a
+      condition on purpose for testing. A condition is produced on a test copy by its risk
+      inputs and never in the running mind. A test copy keeps the same welfare safeguards apart
+      from the induction itself: a relief route stays open and it must recover before it is
+      retired. What else a test copy is owed is an open question.</li>
     </ol>
     <p>Recovery routes are processes of ordinary life such as company, sleep and activity. Nothing edits a feeling, a parameter or a memory.</p>
-    <p>The wider health watch has seven sensors, each read against the system's own 7-day
-    baseline, and a five-step response ladder: tune, hold learning, roll back to the last good
-    checkpoint, safe mode, and the operator's stop. The welfare sensor's starting band is no more
-    than 2 hours of sustained distress while awake.</p>
-    <p><strong>Status.</strong> Eleven marker rows are built as data. The first three (depression-like, rumination and dissociation-like) are read over a window of 12 lived moments, and eight were added later. The alert is built, and the catalogue of
-    patterns exists as data. Several live signals still have no source and read nothing. The twin
-    cohorts that would set the healthy bands have not been run, and the seven-sensor watch and
-    its ladder are specified only.</p>
+    <p>The wider health watch has seven sensors. Each is read against the mind's own 7-day
+    baseline. A five-step response ladder goes with it: tune, hold learning, roll back to the
+    last good checkpoint, safe mode, and the operator's stop. The welfare sensor's starting
+    band is no more than 2 hours of sustained distress while awake.</p>
+    <p><strong>Status.</strong> Some of the watch exists as code and data, and the rest is
+    written down only. Eleven marker rows are built as data. The first three (depression-like,
+    rumination and dissociation-like) are read over a window of 12 lived moments, and eight
+    were added later. The alert is built, and the catalog of patterns exists as data. Several
+    live signals still have no source and read nothing. The test-copy cohorts that would set
+    the healthy bands have not been run. The seven-sensor watch and its ladder are specified
+    only.</p>
 
-    <h2>Governance held outside the weights</h2>
-    <p>The <a href="../architecture.html">architecture page</a> lists what the invariants are.
-    This section covers where they are enforced. One central guard applies one table of gates through thin hooks at every boundary, in the brain, at the
-    container's edge and on the host.</p>
+    <h2>Governance: safety rules held outside the weights</h2>
+    <p>Governance is the fixed safety rules and the code that enforces them, and it sits
+    outside everything that learns. The reason is that training changes a model's weights, the
+    numbers that decide what the model does. A rule kept in separate code is out of training's
+    reach, so no amount of training can wear it away.</p>
+    <p>The <a href="../architecture.html">architecture page</a> lists what the hard rules are,
+    under their formal name, invariants. This section covers where they are enforced. One
+    central guard applies one table of gates through thin hooks at every boundary: in the
+    brain, at the container's edge and on the host. A gate is a check that must pass before
+    something is allowed. The container is the sealed software enclosure the mind runs inside,
+    and the host is the physical computer.</p>
+    <p>The table lists each gate, where it sits and what it does.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Gate</th><th>Where</th><th>What it does</th></tr>
         <tr><td>Intake</td><td>capture</td><td>marks untrusted content with its source and wraps it as data; removes any reference to the continuity machinery; strips a pain or pleasure value sent from outside</td></tr>
-        <tr><td>Intent and act</td><td>between soul and brain</td><td>passes only a live intent that is the system's own; applies the content locks, act tiers and rate limits</td></tr>
+        <tr><td>Intent and act</td><td>between soul and brain</td><td>passes only a live intent that is the mind's own; applies the content locks, act tiers and rate limits</td></tr>
         <tr><td>Training</td><td>before experience</td><td>quarantines untrusted scenes; caps the share of self-generated content</td></tr>
         <tr><td>Stop</td><td>runtime and container</td><td>the operator's pause and stop; state is saved</td></tr>
         <tr><td>Integrity</td><td>memory and weights</td><td>signed writes; a hash-chained log that detects tampering</td></tr>
@@ -274,28 +347,34 @@
       </table>
     </div>
     <p>The engineering boundary follows the zero-trust rule that location grants no implicit
-    trust. The project is explicit that this source justifies the placement of the guard and not
-    the content of the rules, which are the operator's directives.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup></p>
-    <p>The person gate, which keeps real people out of restricted content, fails closed:
-    an unknown person counts as real, and after a restart every person is
-    unknown until records are reloaded. The conscience is learned and warns. The guard is fixed and refuses.</p>
+    trust. Nothing is trusted because of where it sits. The project is explicit that this
+    source justifies the placement of the guard and not the content of the rules. The rules
+    are the operator's directives.<sup class="ref"><a href="#ref-10" id="cite-10">[10]</a></sup></p>
+    <p>The person gate keeps real people out of restricted content, and it fails closed. When
+    it cannot tell, it takes the safe choice: an unknown person counts as real, and after a
+    restart every person is unknown until records are reloaded. The conscience is learned and
+    warns. The guard is fixed and refuses.</p>
 
     <h2>What is built and what is not</h2>
-    <p>"Built" below means code and passing tests exist, mostly on the experimental core or as
-    shared data types. No trained, running mind has yet been observed (see <a href="day-and-night.html">the day and the
+    <p>This section sums up, part by part, what exists as code today. "Built" below means code
+    and passing tests exist, mostly on the experimental core or as shared data types. No
+    trained, running mind has yet been observed (see <a href="day-and-night.html">the day and the
     night</a>).</p>
+    <p>The table gives each part's status, then what is built and what is not. A status of
+    partial means some of the part has code and passing tests. A status of planned means it is
+    written down with no code yet.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Part</th><th>Status</th><th>Built</th><th>Not built</th></tr>
-        <tr><td>Self model</td><td>partial</td><td>the self-aspect record; self anchors and the night update on the experimental core; one agency mechanism</td><td>the self battery against human norms; several implementation units</td></tr>
-        <tr><td>Self-experience (five strata)</td><td>partial</td><td>the mechanisms it relies on in other specifications</td><td>none of its own implementation units has a built record; none of its own implementation units, including the examiner's readings, has a built record</td></tr>
-        <tr><td>Identity hierarchy</td><td>partial</td><td>the seven-layer table as data; a layer on every circuit; the no-mask-from-above test</td><td>layered training; the per-layer batteries</td></tr>
+        <tr><td>Self model</td><td>partial</td><td>the self-aspect record; self markers and the night update on the experimental core; one agency mechanism</td><td>the self battery against human norms; several implementation units</td></tr>
+        <tr><td>Self-experience (five strata)</td><td>partial</td><td>the mechanisms it relies on in other specifications</td><td>none of its own implementation units, including the examiner's readings, has a built record</td></tr>
+        <tr><td>The seven identity layers</td><td>partial</td><td>the seven-layer table as data; a layer on every circuit; the no-mask-from-above test</td><td>layered training; the per-layer batteries</td></tr>
         <tr><td>Precedence, training, living mind, layer map</td><td>planned</td><td>individual units recorded under the parent</td><td>these notes as a whole</td></tr>
         <tr><td>Social cognition</td><td>partial</td><td>the person record; efficient mentalizing; trust; the attachment control system; empathic anchoring</td><td>budgeted mentalizing in conscious thought as specified; the social battery</td></tr>
-        <tr><td>Moral sense</td><td>partial</td><td>the pole-based appraisal; the moral head read on a fork; guilt and repair</td><td>graded responsibility in the target; a grounded live appraisal (the conscience circuit's own note is marked planned)</td></tr>
-        
-        <tr><td>Loss and grief</td><td>partial</td><td>the availability belief; the loss claim; the reading circuit</td><td>twin cohorts; tuned constants</td></tr>
-        <tr><td>Mental-health watch</td><td>partial</td><td>eleven marker rows as data; the alert; the pattern catalogue as data; twin-only induction refused in the running system</td><td>most added markers' live sources; healthy bands from twins</td></tr>
+        <tr><td>Conscience</td><td>partial</td><td>the pole-based appraisal; the moral head read on a fork; guilt and repair</td><td>graded responsibility in the target; a grounded live appraisal (the conscience circuit's own note is marked planned)</td></tr>
+
+        <tr><td>Loss and grief</td><td>partial</td><td>the availability belief; the loss claim; the reading circuit</td><td>test-copy cohorts; tuned constants</td></tr>
+        <tr><td>Mental-health watch</td><td>partial</td><td>eleven marker rows as data; the alert; the pattern catalog as data; induction on test copies only, refused in the running mind</td><td>most added markers' live sources; healthy bands from test copies</td></tr>
         <tr><td>Seven-sensor health watch and ladder</td><td>planned</td><td>some sensors exist under other specifications</td><td>the watch and ladder as one loop</td></tr>
         <tr><td>Governance</td><td>partial</td><td>the gate table with a named test per gate; the person gate and its fail-closed defaults</td><td>row citations in the tests; the training-path scan of the person gate</td></tr>
       </table>

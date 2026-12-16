@@ -51,86 +51,134 @@
     <div class="kicker">Journal</div>
     <h1>Research journal</h1>
     <p class="byline">Michael Taylor</p>
-    <p class="lede">Dated entries on the philosophy behind Noesis, how it is built and checked,
+    <p class="lede">Dated entries on the thinking behind Noesis, how it is built and checked,
     what has been measured, and where it stands. Each entry is written from the project's
-    repository, cites the repository documents it draws on, and is dated by the milestone it
-    covers. There are four types of entry: <em>whitepapers</em> state a position or method at
-    length; <em>research notes</em> report measurements; <em>design notes</em> record decisions
-    about the system; <em>progress reports</em> describe what was built and what went wrong.
+    repository, its store of code and documents, and cites the repository documents it draws
+    on. Each is dated by the milestone it covers. There are four types of entry.
+    <em>Whitepapers</em> state a position or method at length. <em>Research notes</em> report
+    measurements. <em>Design notes</em> record decisions about the system. <em>Progress
+    reports</em> describe what was built and what went wrong.
     Standing reference pages from the <a href="../research/index.html">Research</a> section
     (registers, technical reports and system designs) also appear here, on the date they were
     published. The list runs newest first.</p>
+
+    <aside class="plain">
+      <h2>In plain words</h2>
+      <p>Noesis is a project to build a mind in software, and this journal is its dated record.
+      Each entry says what was true on its date, so an older entry can describe something that
+      has changed since. The newest entry, at the top of the list, is the current state. If
+      you are new, the <a href="../index.html">home page</a> and the
+      <a href="../architecture.html">architecture</a> page give the overview.</p>
+    </aside>
 
     <ul class="post-list">
       <li>
         <span class="type">Progress Report</span><time datetime="2026-12-15">15 December 2026</time><br>
         <a href="2026-12-15-the-night-fix-built-and-tested.html">The night that trained nothing: the fix, built and tested</a>
-        <p>Three units and nine tests behind the fix for a night that failed in silence, one measured run, and what is still open.</p>
+        <p>At night the mind is trained on its record of the day. In one practice run that
+        training failed in silence. This entry reports the fix: three units of work and nine
+        tests, one measured run, and what is still open.</p>
       </li>
       <li>
         <span class="type">Register</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="../research/hypotheses.html">Register of hypotheses, propositions and conjectures</a> <span class="tag">Research</span>
-        <p>24 base assumptions, 12 target emergent properties, 75 propositions and 51 measured hypotheses, each with its status.</p>
+        <p>Every claim the project makes, each with its status. The list holds 24 base
+        assumptions the design starts from, 12 target properties the project hopes will
+        emerge, 75 propositions about how a mind works and 51 measured hypotheses, which are
+        predictions tied to a stated measurement.</p>
       </li>
       <li>
         <span class="type">Technical Report</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="../research/models.html">The computational models of Noesis</a> <span class="tag">Research</span>
-        <p>The delta-rule soul core, the felt reflex, the thought loop, the decision race, memory, regulation, the night and the examiner.</p>
+        <p>How the parts of the mind do their calculations. The report starts with the soul,
+        the small model at the center of the mind, which learns by the delta rule: it corrects
+        only the gap between what it predicted and what happened. It then covers the fast
+        calculation of feeling, the loop that puts thoughts into words, how the mind makes a
+        choice, memory, regulation, the night and the examiner, a separate program that tests
+        the mind from outside.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="../research/knowledge-graph.html">The cognitive knowledge graph</a> <span class="tag">Research</span>
-        <p>Schema, id rules, the circle between graph and code, the checker's 34 rules, and one chain from proposition to test.</p>
+        <p>The knowledge graph is the project's single written record of its research, design
+        and decisions, kept as short linked notes. This page covers how notes are structured
+        and named, and how the record points to the code and the code points back. It also
+        gives the 34 rules of the checker program that verifies this, and one chain from a
+        proposition to a test.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="../research/day-and-night.html">The day and the night: the living cycle</a> <span class="tag">Research</span>
-        <p>From a 100 ms tick to a sealed soul: the data flow, the recall graph, the keeper.</p>
+        <p>How data flows from a tick, one 100 ms step of the mind's clock, to a soul saved
+        under a signed seal. The page also covers the recall graph, which is the mind's
+        long-term memory, and the keeper, the component that saves and restores the mind's
+        state.</p>
       </li>
       <li>
         <span class="type">System Design</span><time datetime="2026-12-13">13 December 2026</time><br>
         <a href="../research/cores-and-orchestration.html">Cores, slots and orchestration</a> <span class="tag">Research</span>
-        <p>Expression layers, route classes, local-first placement, and the routing contract.</p>
+        <p>The mind uses separate models, called cores, for abilities such as language, voice
+        and hearing. This page covers the fixed interface around each core, the labeled slots
+        that hold the cores, the rule that models run on the project's own machine first, and
+        the rules for passing information between cores.</p>
       </li>
       <li>
         <span class="type">Progress Report</span><time datetime="2026-12-01">1 December 2026</time><br>
         <a href="2026-12-01-road-to-a-first-living-day.html">The road to a first living day</a>
-        <p>What "living" means here, a three-day acceptance test that passed, and a dress rehearsal whose night failed.</p>
+        <p>What "living" means here, a three-day acceptance test that passed, and a dress
+        rehearsal whose night failed. A dress rehearsal is a full practice day and night on a
+        throwaway soul.</p>
       </li>
       <li>
         <span class="type">Whitepaper</span><time datetime="2026-11-27">27 November 2026</time><br>
         <a href="2026-11-27-scoring-a-mind.html">How to score a mind, and what the score cannot show</a>
-        <p>Forty-three theory-derived indicators, anti-mimicry guards on twins, and an explicit list of limits.</p>
+        <p>Forty-three indicators derived from theory, used to measure the mind from outside.
+        The entry also covers the guards against mere imitation, which are run on test copies
+        of the mind, and an explicit list of limits.</p>
       </li>
       <li>
         <span class="type">Research Note</span><time datetime="2026-11-26">26 November 2026</time><br>
         <a href="2026-11-26-the-night-and-the-collapse-guard.html">The night, its cost, and the collapse guard</a>
-        <p>An untrained core already sits at a collapsed scale; a guard lifts it, and the first life carries it from night one.</p>
+        <p>Collapse here means the soul's internal signals shrinking toward one constant value,
+        which would leave it unable to tell things apart. An untrained core already sits at a
+        collapsed scale. A guard lifts it, and the first life carries it from night one.</p>
       </li>
       <li>
         <span class="type">Whitepaper</span><time datetime="2026-11-25">25 November 2026</time><br>
         <a href="2026-11-25-method-graph-tests-agents.html">Method: the graph is the specification, tests are the proof</a>
-        <p>A normative knowledge graph, requirements proved by named tests, twice-daily audits, and a team of agents.</p>
+        <p>How the project works. The knowledge graph sets the rule and the code must match
+        it. Each requirement counts as proved only when a named test passes. The entry also
+        covers the twice-daily audits and the team of AI agents.</p>
       </li>
       <li>
         <span class="type">Design Note</span><time datetime="2026-11-24">24 November 2026</time><br>
         <a href="2026-11-24-feeling-by-reflex-living-by-night.html">Design note: feeling by reflex, living by night</a>
-        <p>A fabric of cores, a soul that never trains while awake, and feeling as awareness of a training delta.</p>
+        <p>In this design the cores are wired together into one mind, and the soul never
+        trains while the mind is awake. Feeling is treated as awareness of a training delta,
+        the gap between what was predicted and what happened.</p>
       </li>
       <li>
         <span class="type">Research Note</span><time datetime="2026-11-23">23 November 2026</time><br>
         <a href="2026-11-23-measuring-the-soul-core.html">Measuring the soul core in a spike</a>
-        <p>One-shot recall, a stable state over 100,000 ticks, cheap forks, and consolidation by nightly replay.</p>
+        <p>A spike is the code's name for the first small test build of the soul. This entry
+        reports what was measured on it: recall after a single exposure, a stable state over
+        100,000 ticks, cheap throwaway copies called forks, and consolidation by nightly
+        replay of the day's record.</p>
       </li>
       <li>
         <span class="type">Progress Report</span><time datetime="2026-11-22">22 November 2026</time><br>
         <a href="2026-11-22-from-prototype-to-rebuild.html">From a Python prototype to a Rust rebuild</a>
-        <p>Version 1's numbered cognitive systems, what long runs revealed, and the turn to a simpler design.</p>
+        <p>Version 1 was a prototype in the Python programming language, with numbered
+        cognitive systems. This entry covers what long runs revealed and the turn to a simpler
+        design, rebuilt in Rust, a language known for speed and strict checking.</p>
       </li>
       <li>
         <span class="type">Whitepaper</span><time datetime="2026-11-22">22 November 2026</time><br>
         <a href="2026-11-22-why-build-a-mind-this-way.html">Why build a mind this way</a>
-        <p>A soul that observes, feels and wants; a brain that orchestrates; and the questions that decide whether it works.</p>
+        <p>The basic design has two parts. The soul is designed to observe its inner world,
+        register feeling and form wants. The brain is the surrounding software that
+        coordinates everything else. The entry also sets out the questions that decide
+        whether the design works.</p>
       </li>
     </ul>
 
