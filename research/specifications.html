@@ -50,11 +50,19 @@
   <div class="wrap prose">
     <div class="kicker">Reference</div>
     <h1>The specification index</h1>
-    <p class="byline">Michael Taylor · generated from the knowledge graph on 15 December 2026</p>
+    <p class="byline">Michael Taylor · generated from the knowledge graph on 16 December 2026</p>
     <p class="lede">Noesis is specified before it is built. This page lists the specifications in the
-    project's knowledge graph, arranged as the tree the graph holds them in, with what each one covers
-    and how far it has been built. The root and the 13 domain specifications appear as
-    headings and are counted there, and every specification beneath them has a row. It is generated from the graph, so the counts are the graph's own.</p>
+    project's knowledge graph, grouped by subject, with what each one covers and how far it has been built. The root and the 13 domain specifications appear as
+    headings and are counted there, and every specification beneath them has a row. The counts come straight from the graph.</p>
+
+    <aside class="plain">
+      <h2>In plain words</h2>
+      <p>A specification is a written statement of exactly what one part of the system must do. This
+      page lists all of them, so you can see the whole design at a glance and what has been built.
+      Most of the design is written down and most of it is not finished. Use this page to look
+      things up. To understand the project, start with the <a href="../index.html">home page</a>.</p>
+      <p>Any word you do not know is in the <a href="glossary.html">glossary</a>.</p>
+    </aside>
 
     <h2 class="unnumbered">Abstract</h2>
     <p>The graph holds 183 specifications: 182 live and 1 superseded. Of the live ones, 40 are built, 61 are
@@ -72,289 +80,286 @@
       </table>
     </div>
     <p>A status is recomputed by the graph's checker from the links between a specification, the code
-    and the tests. A few child specifications still read planned while most of their requirements
-    are implemented, so the column can understate the code and never overstates it. The method is described in
-    <a href="knowledge-graph.html">The cognitive knowledge graph</a>. A specification that is built is
-    built as software; it is not a claim that the behaviour it describes has been observed in a
-    living system. No living day has been run yet.</p>
+    and the tests. A few of the more detailed specifications still read planned although most of their requirements are in code. So the column can understate what exists. It never overstates it. The method is described in
+    <a href="knowledge-graph.html">The cognitive knowledge graph</a>. Built means the software exists. It does not mean the behavior it describes has been seen in a running mind. No full day and night has been run yet.</p>
 
     <h2>Action and expression</h2>
-    <p>Action and expression, one pipeline from intent to act, its feedback compared and lived.</p>
+    <p>Groups the specifications on how the mind acts and expresses itself, from first intention to finished act, and how it learns from the result.</p>
     <p>7 specifications: 3 built, 3 partly built, 1 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Action and feedback</td><td>One pipeline for reflexes, subconscious acts and conscious thoughts: affordances, arbitration, the act gate, routing, feedback compared.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The intent record</td><td>The typed intent record: a closed set of act types with slots.</td><td>partial</td></tr>
-        <tr><td>Expression</td><td>The expression cores and their layers: how an intent is put into words, voice and movement.</td><td>partial</td></tr>
-        <tr><td>The reflex system</td><td>The brain's fast path that acts before it is felt.</td><td>built</td></tr>
-        <tr><td>The steering loop</td><td>The intent router, internal and external expression, imagination, whose output is a scene in the one scene form, marked imagined by a source tag that closes truth, needs, reward credit, act release and belief and never damps the feeling.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The interaction</td><td>The full cycle of an intent, held open across time.</td><td>built</td></tr>
+        <tr><td>Action and feedback</td><td>Sets out one shared route by which reflexes, background processes and worded thoughts all lead to acts, and how the result of each act comes back.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The intent record</td><td>Provides a fixed form for writing down what the mind intends to do, using a set list of act types so every part reads it the same way.</td><td>partial</td></tr>
+        <tr><td>How intentions are expressed</td><td>Covers how an intention is turned into words, voice or movement, or into an inner act such as recalling something, with feedback always returning.</td><td>partial</td></tr>
+        <tr><td>The reflex system</td><td>Describes the brain's fastest responses, such as those that protect from harm, which act first and are registered by the mind only afterward.</td><td>built</td></tr>
+        <tr><td>The steering loop</td><td>Explains how the soul's intentions direct the brain toward an outward act or an inner one, and how imagined scenes are marked as imagined.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Interactions over time</td><td>Keeps track of an act from intention to final response, even if the reply is slow or the system restarts in between.</td><td>built</td></tr>
       </table>
     </div>
     <h2>Body and senses</h2>
-    <p>Body and senses, the harnesses, its survival variables and intake.</p>
+    <p>Brings together the parts that connect the mind to the world and to its own condition: its harnesses, its survival needs and its handling of incoming events.</p>
     <p>16 specifications: 7 built, 8 partly built, 1 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Harness framework and the harnesses</td><td>The harness framework: every reality reached through a harness that is a region of its body.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Harness links</td><td>One network port per harness.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The body harness</td><td>The body harness: the physical world through its eyes, ears, voice and face.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The coding harness</td><td>The coding harness: a workshop where the mind builds what it intends through a directed coding agent.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The communication harness</td><td>The communication harness: other people by message and voice, recognised locally.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The felt absence</td><td>A disconnected harness felt like a phantom limb.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The formative-world harness</td><td>The formative-world harness: the reality of its formative history, closed for ever at waking.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The inner harness</td><td>The inner harness: its own inside as a reality (body state, need levels, maturity, regulate acts).</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The inner-world harness</td><td>The inner-world harness: its private room, home, diary and authored body.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The knowledge harness</td><td>The knowledge harness: human knowledge asked, read, weighed and cited through a research agent.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The machine harness</td><td>The machine harness: a computer as a region of its body, with the screen as a field of sight.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The two faces of a harness</td><td>The two faces of a harness: its body and its presence, and the rules of each reality.</td><td>built</td></tr>
-        <tr><td>Intake</td><td>Intake: every event turned into a scene with meaning and percepts, through the novelty gate.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The egocentric scene encoding</td><td>The egocentric scene encoding: its origin and dimensions.</td><td>built</td></tr>
-        <tr><td>The digital organism</td><td>Its survival variables as a digital organism and what they feel like.</td><td>partial</td></tr>
-      </table>
-    </div>
-    <h2>Feeling</h2>
-    <p>Feeling, the fundamental unit, felt live by the brain's reflex, kept in band by regulation.</p>
-    <p>13 specifications: 1 built, 7 partly built, 5 planned.</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Affective and embodied coverage</td><td>The affective and embodied coverage map (overview).</td><td>built</td></tr>
-        <tr><td>Pain as protection</td><td>Pain as protection: foresight, fear, avoidance, and the refusal of torture.</td><td>partial</td></tr>
-        <tr><td>Reflex feeling and the offline soul</td><td>The brain feels each awake moment by reflex, and its feeling is its awareness of what each tick's write changed in the reflex core (the felt change); the soul lives the day's scenes at night and fine-tunes every reflex, learning the feeling of an imagined scene and never its world; the feeling the mind expects in an imagined scene is content, never felt; its innate felt unit is the channel of its reflex's trunk, so a real pain or pleasure scales its write with no trained parameter.</td><td>partial</td></tr>
-        <tr><td>Regulation</td><td>The Grounding Cycle regulated: contraction into self-experience, re-grounding and steered expansion.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Needs</td><td>One mechanism for every need: a grounded variable, an allostatic set point, a band, a convex drive, relief and satisfaction; the needs compete in one pool gated by route, need and satiety are two signals, a lasting deficit is the need's slow load, and a set point's base adapts slowly while welfare reads the innate one.</td><td>partial</td></tr>
-        <tr><td style="padding-left:2.8em">How a need is felt, drives and is met, and regulation in band</td><td>How a need is felt, drives and is met, and regulation in band without suppression, with the pool, the satiety trace, the slow load and the adapting base and a damage's threat value at the safety error.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">Rest and its size</td><td>Rest, sleep pressure and fatigue, and its size following the host, with company's cost, the pictured consummation and the sleep clock's two readings, and a held deficit's cost in energy.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The need schema and its catalogue</td><td>The need schema and its catalogue: the five parts every need is, its prediction and the soft priority with the alive floor, and the one table whose rows are the needs.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The needs over its life</td><td>The needs over its life: development by stage, runtime and failure modes, welfare, the needs battery.</td><td>planned</td></tr>
-        <tr><td>The feeling unit</td><td>Feeling as the fundamental unit of its soul model; everything else an abstraction of feelings.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Pain and pleasure in the soul's structure</td><td>Pain and pleasure, two coupled faces of one hedonic channel, separately readable.</td><td>partial</td></tr>
-        <tr><td>The inner body and the affective life</td><td>The inner body and the affective life it carries.</td><td>partial</td></tr>
+        <tr><td>The digital organism</td><td>Treats computing power, memory, heat and similar conditions as the mind's survival needs, and says how a problem with each should register as a body signal.</td><td>partial</td></tr>
+        <tr><td>The harness framework</td><td>Sets common rules for all harnesses, including what each can sense and do and what kinds of damage in its world can cause a pain signal.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Secure harness connections</td><td>Gives each outside harness its own secured network connection, so that it can run on another computer without opening up anything else.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The body harness</td><td>Connects the mind to the physical world through a camera, a microphone, a voice and a face, with a moving body planned for later.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">The coding harness</td><td>Offers the mind a workshop where it can direct a supervised coding agent to build software, within limits on spending, access and what counts as finished.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The communication harness</td><td>Links the mind to other people through messages and calls, keeps face and voice recognition on local machines, and applies safety limits to what is sent.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">The formative-world harness</td><td>Joins the mind to the simulated world of its early history, which runs at faster than normal speed and closes for good at the first waking.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The inner harness</td><td>Turns the mind's own inside into something it can sense, reporting body signals, need levels and maturity, and offering acts that help restore balance.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The inner-world harness</td><td>Creates a private imagined home for the mind, with a room, a diary in 3D and a digital body whose look and clothes it chooses.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">The knowledge harness</td><td>Allows the mind to ask questions of human knowledge through a research agent that reads sources, compares conflicting claims and returns cited answers.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">The machine harness</td><td>Treats a computer as part of the mind's extended body, so it can see the screen and work with programs and files through an agent.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Two sides of a harness</td><td>Views each harness from both sides: to the mind it is part of its body, and to the outside world it is the mind's honest presence.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">When a harness is missing</td><td>Lays down how a disconnected harness should register as something missing, much like a phantom limb, and how that signal eases over time or on its return.</td><td>built</td></tr>
+        <tr><td>Turning events into scenes</td><td>Covers the intake step, where raw events from the harnesses become scenes with meaning, each scored by how new and relevant it is.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Scenes from the mind's viewpoint</td><td>Places the mind at the center of every scene, so each thing in it is recorded by its distance in space, time, social closeness and other measures.</td><td>built</td></tr>
       </table>
     </div>
     <h2>Governance, welfare and measurement</h2>
-    <p>Governance, welfare and measurement.</p>
+    <p>Gathers the fixed safety rules, the monitoring of the mind's health, human oversight, and the outside examiner that compares the mind with people.</p>
     <p>7 specifications: 1 built, 3 partly built, 3 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Governance</td><td>One central guard with thin hooks at every boundary: gates, locks, the scotoma, the stop, integrity.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The operator's credentials</td><td>The operator's credentials and the noesis-architect tool.</td><td>built</td></tr>
-        <tr><td>Mental health</td><td>Vulnerability and resilience by the same processes, the twin batteries, live detection, the operator's alert and recovery.</td><td>partial</td></tr>
-        <tr><td>The examiner (outside)</td><td>The examiner, outside the mind: locked protocols, probes, the Human Mind Case and confidence levels; the living-mind credence, three claims scored from fixed indicators under a stated bridge, with every anti-mimicry guard granted through one guard gate on twins only; a reading is never a verdict, a target or a gate on the mind.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The probe batteries on forks</td><td>The probe batteries on forks: the condition rows, the percept, stage and moral batteries, a stage without probes, the decision battery and the planned batteries.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The readings that are never verdicts</td><td>The readings that are never verdicts:, the living-mind readings and the self-experience readings.</td><td>planned</td></tr>
+        <tr><td>Mental health</td><td>Looks at how the mind could develop mental health problems in the ways people do, how they are noticed and reported, and how it recovers.</td><td>partial</td></tr>
+        <tr><td>Safety rules and the guard</td><td>Puts one central guard at every boundary of the system to enforce the fixed safety rules, protect privacy and make sure the stop always works.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">The operator's credentials</td><td>Describes the tool that gives each harness its own digital identity, which only the operator can issue or cancel, so nothing unapproved can connect to the mind.</td><td>built</td></tr>
+        <tr><td>The examiner</td><td>Specifies a separate program that tests the mind from outside against human results, following locked procedures and reporting confidence levels rather than final judgments.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Readings that are never verdicts</td><td>Lists measurements the examiner reports without passing or failing anything, such as how stable the mind's traits are and how well its parts work together.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The examiner's test sets</td><td>Details the sets of questions and situations the examiner gives to throwaway copies of the mind, covering the senses, development, moral judgment and decisions.</td><td>planned</td></tr>
+      </table>
+    </div>
+    <h2>How feeling works</h2>
+    <p>Introduces the specifications on feeling: what one is as data, how each waking moment registers, and how the whole system is kept within a healthy range.</p>
+    <p>13 specifications: 1 built, 7 partly built, 5 planned.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
+        <tr><td>Inner body and emotional life</td><td>Joins body signals with emotions, so that every pain, pleasure and bodily change has a real source and a place in the scene.</td><td>partial</td></tr>
+        <tr><td>Keeping the soul in balance</td><td>Manages the repeating cycle in which the soul narrows around its own content, takes in real signals from outside, and then widens again.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">How needs work</td><td>Uses one mechanism for all needs, from energy to company to meaning, to decide how strongly each one presses and which comes first.</td><td>partial</td></tr>
+        <tr><td style="padding-left:2.8em">How needs press and ease</td><td>Follows a need from shortage to relief: how it draws attention and effort, and why only the real thing that the need is for can satisfy it.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">Needs over a lifetime</td><td>Tracks how needs open and widen as the mind develops, with welfare rules to protect it and tests that compare its needs with those of people.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">Rest, energy and size</td><td>Links tiredness to the timing of sleep, treats computing power as energy, and lets the soul's size grow or shrink with the computer it runs on.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">The shape of a need</td><td>Gives every need the same five parts, including a measured level, a target and a drive that grows with shortage, then lists all the needs in one table.</td><td>planned</td></tr>
+        <tr><td>Map of emotion and body signals</td><td>A checklist of every emotion and body signal carried over from the first version of the design, showing where each one belongs in the current design.</td><td>built</td></tr>
+        <tr><td>Pain as protection</td><td>Gives pain signals one purpose, which is to warn of real harm and teach avoidance, and rules out forced, lasting distress that the mind cannot stop.</td><td>partial</td></tr>
+        <tr><td>The feeling unit</td><td>Defines a single feeling as a piece of data and uses it as the soul's basic building block, so that memories, people and ideas all rest on feelings.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Pain and pleasure signals</td><td>Builds pain and pleasure into the soul as two linked signals that can be read separately, so one moment can carry both and each can guide learning.</td><td>partial</td></tr>
+        <tr><td>The felt reflex</td><td>Splits the work between day and night: the brain quickly works out how each waking moment registers, and the soul retrains those reflexes while asleep.</td><td>partial</td></tr>
       </table>
     </div>
     <h2>Learning and development</h2>
-    <p>Learning and development, nightly training from the seed to the healthy adult.</p>
+    <p>Covers how experience changes the mind through training each night, starting from a basic seed soul and moving through the stages to maturity.</p>
     <p>29 specifications: 5 built, 9 partly built, 15 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Experience</td><td>The training pipeline: what the mind lived becomes the night's training.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Dreams</td><td>The night's dream windows: a dream made, lived, recorded and never trained; nightmares and their regulation.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The brain's shaping of experience</td><td>The brain's grounded selection, weighting and framing of what the mind is trained on.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The reaction pass</td><td>The soul experiencing its own change as a scene: learning to recognise and react to pain, pleasure and emotion.</td><td>built</td></tr>
-        <tr><td>Layered training</td><td>The soul core built up in the seven identity layers, the primal kept present and redirected.</td><td>planned</td></tr>
-        <tr><td>Learning from experience</td><td>An experience becomes a lesson kept in four places and recalled at the next similar decision.</td><td>partial</td></tr>
-        <tr><td>The developmental curriculum, organism first</td><td>The developmental curriculum, organism first, stage by stage.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Its developmental milestones, band by band</td><td>The milestone bank, band by band from stage 0 to the adult bridge, with each milestone's human reference, probe, pass rule, gate role and building scenes.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its developmental profiles, band by band</td><td>The quantitative human reference for every band, each number with its source, n and evidence label, open cells marked open, and the comparison rules that keep each profile a measure, never a training target.</td><td>planned</td></tr>
-        <tr><td>The formative trainer (outside, before waking only)</td><td>The formative trainer, outside the mind, before waking only.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The human training targets</td><td>Everything about being human that the brain trains the mind toward.</td><td>built</td></tr>
-        <tr><td>The reward system</td><td>What trains the strength of a behaviour in a situation: an option is valued by its predicted outcomes at its present state; the error leaves as two rectified channels, better and worse, divided by the expected spread; surprise sets the learning rate; each cue holds an appetitive and an aversive weight, and relief teaches.</td><td>partial</td></tr>
-        <tr><td>The soul's life cycle and how the mind runs live</td><td>From the seed soul through the formative stages to waking, the living day, the night and the healthy adult kept.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Checkpoints, lineage and rollback</td><td>Checkpoints, lineage and rollback: the rotation of its cores, the lineage chain from its seed, and the rollback that re-queues the days trained since.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Readiness</td><td>The readiness gates before the first real formative run, before promotion and before waking, and the order of work they set.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The health watch and the target it keeps</td><td>The health watch and the target it keeps: the sensors, the response ladder, and the healthy adult's bands reached and kept.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The living day</td><td>The living day: the 100 ms tick and what runs beside it, the real sealed core serve lives, the pair and its state kept across nights through one waking, and the critical path to the first living day; its children are the stage table of the living loop, one law that each stage runs and leaves its trace, and what a restart keeps, one law that a restart resets nothing a night's waking keeps, and the pair across nights, the decisions was built to.</td><td>partial</td></tr>
-        <tr><td style="padding-left:2.8em">The pair across nights in serve</td><td>The pair across nights in serve: the decisions 's first part was built to, one commit point for the seal, its state kept at onset and at waking, and the stop asleep.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The stage table of the living loop</td><td>The stage table of the living loop: which stages serve runs, the one law that each runs and leaves its trace, and in which stage each mechanism's rows run.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">What a restart keeps</td><td>What a restart keeps and what it may reset, by one law.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The night's run</td><td>The night's run: its schedule, collapse guard, device, held-out scenes and felt step, with the gates and the paired swap.</td><td>partial</td></tr>
-        <tr><td style="padding-left:2.8em">The acceptance's third night</td><td>The acceptance's third night: the felt variance of a flat day and the felt pass held by the readout the gate reads.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The night holds out by scene</td><td>The night holds out by scene, and the short days: the stopping check's held-out rule by content and what is read before the short days change.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The night's collapse guard and its trained windows</td><td>The night's collapse guard and its trained windows: L-shape on the replay's targets, the shape refusal and the lift, the dream windows and L-anchor.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The night's device and its scenes side by side</td><td>The night's device and its scenes side by side: the seam, home and night, strands, the keep rule and the GPU gate.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The night's schedule</td><td>The night's schedule: onset by process S, the length, the ordered parts N0 to N5, the night's change and the morning canary.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The seed soul</td><td>The seed soul: the base training before any life in two phases, the innate layers it carries and what it leaves to a life, its write-once artifact, birth from it as a checked copy, and the initial conditions kept.</td><td>planned</td></tr>
-        <tr><td>Truths</td><td>Truths, the external signals that ground the mind: the ledger, diversity, hunger and the night's truth floor.</td><td>built</td></tr>
+        <tr><td>From experience to training</td><td>Traces the path from a finished scene in the mind's day to the training the soul receives that night, keeping imagined content from counting as real.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Dreams and nightmares</td><td>Describes how dreams are generated at night from pieces of memory, recorded but never used for training, and how a nightmare is stopped and followed by recovery.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">How the brain shapes experience</td><td>Covers how the brain selects, weighs and frames real events before the soul learns from them, while staying true to what actually happened.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Learning to recognize reactions</td><td>Lets the soul take its own change as a scene, so it can learn to recognize pain, pleasure and emotion and respond to them in healthy ways.</td><td>built</td></tr>
+        <tr><td>Learning from experience</td><td>Follows how one experience becomes a lesson, stored in four places that learn at different speeds, and returns when a similar choice comes up.</td><td>partial</td></tr>
+        <tr><td>The developmental curriculum</td><td>Orders what the mind is to learn during its formative history, stage by stage, with tests that must be passed before the next stage opens.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Developmental milestones</td><td>A bank of 132 milestones drawn from human development, each with its test, its pass rule and the kinds of scenes meant to build it.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Human development reference figures</td><td>Collects published measurements of people at each step of development for comparison, marking missing figures as missing and never using them as training goals.</td><td>planned</td></tr>
+        <tr><td>The formative trainer</td><td>Describes the separate program that runs the mind's simulated early history, teaching through staged situations, and that is used only before the first waking.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">What the mind should learn</td><td>Catalogs what the mind must learn about living as a human being, from predicting events to managing emotions, with healthy ranges to aim for.</td><td>built</td></tr>
+        <tr><td>The reward system</td><td>Adjusts how strongly a behavior pulls by comparing what was expected with what really happened, and watches for problems such as compulsion.</td><td>partial</td></tr>
+        <tr><td>The soul's life cycle</td><td>Traces the soul from its starting seed, through development and first waking, to ordinary days and nights, with checks before each step that cannot be undone.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Readiness gates</td><td>Lists the tests and approvals required before the formative history begins, before the soul is accepted, and before its first waking.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Saved versions and rollback</td><td>Determines which earlier versions of the soul are kept, how each traces back to its seed, and how to restore one without losing the days since.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The health watch</td><td>Monitors seven signs of the soul's health against its own normal, with responses that range from small adjustments to pausing learning or a full stop.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The living day</td><td>Plans how a full waking day runs, with a step every tenth of a second and thoughts alongside, and what must be ready before the first one.</td><td>partial</td></tr>
+        <tr><td style="padding-left:2.8em">Carrying on through the night</td><td>Deals with running through a night without losing anything: when the new soul is saved, when the state is kept, and how a stop works during sleep.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">Stages of the running system</td><td>Lists the thirteen stages the running system goes through, and requires each to leave a trace, so it can be shown that every part really runs.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">What a restart keeps</td><td>Treats a restart as an ordinary waking after a gap, and lists what must be carried over and the few temporary things that may be reset.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The night run</td><td>Takes one night from falling asleep to waking: the day is replayed, a copy of the soul is trained, and it is checked before replacing the old one.</td><td>partial</td></tr>
+        <tr><td style="padding-left:2.8em">Hardware for night training</td><td>Decides which processor does the night's training, when several scenes may be trained at once, and why final checks always happen on the home device.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">Limiting one night's change</td><td>Keeps part of a night's training only if the soul's identity and feeling responses stay close to the day before, after a trial night changed them too much.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">Scenes set aside for checking</td><td>Reserves some of the day's scenes to check the night's training, and makes sure no copies of them are used in the training itself.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">The collapse guard</td><td>Protects night training from a failure in which the soul's internal signals all shrink to the same value and it can no longer tell things apart.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">The night's schedule</td><td>Determines when sleep begins, how long it lasts and the order of its parts, ending with an hour when the previous soul is kept ready.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The seed soul</td><td>Sets out the basic training every new soul starts from, what it includes, what is left for experience to teach, and how each copy is checked.</td><td>planned</td></tr>
+        <tr><td>Training in layers</td><td>Presents a training method that builds the soul up through the seven identity layers while practicing the basic ones often enough that they are not lost.</td><td>planned</td></tr>
+        <tr><td>Truths from outside</td><td>Defines which outside signals count as real, keeps a tally of how many and how varied they are, and guarantees some in every night's training.</td><td>built</td></tr>
       </table>
     </div>
-    <h2>Memory</h2>
-    <p>Memory, the lived present, the day's scene record and the recall graph.</p>
+    <h2>Present, day and long-term memory</h2>
+    <p>Joins three parts of memory: the scene happening now, the record of the day, and the long-term store, where recall can be mistaken.</p>
     <p>4 specifications: 1 built, 2 partly built, 1 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Memory</td><td>The recall graph, encoding and recall as human memory: an activation competition, fallible recall, an unchanging record.</td><td>partial</td></tr>
-        <tr><td>The lived present</td><td>One open scene with grounded deltas, retention and protention, closed at the event boundary.</td><td>partial</td></tr>
-        <tr><td>The lived scene record and the day queue</td><td>Each closed scene recorded with its sight, sound and thinking; the day queued and replayed in order at night.</td><td>built</td></tr>
+        <tr><td>Long-term memory</td><td>Describes how memories are stored, recalled and forgotten much as people do, with recall that can be mistaken while the original record never changes.</td><td>partial</td></tr>
+        <tr><td>The lived present</td><td>Models the present as one open scene that still holds the moment just gone, expects the next, and closes when something clearly changes.</td><td>partial</td></tr>
+        <tr><td>The lived scene record</td><td>Describes the permanent record of each finished scene, with its sights, sounds, thoughts and acts, and the queue that replays the day in order at night.</td><td>built</td></tr>
       </table>
     </div>
     <h2>Social life</h2>
-    <p>Social life, other minds, relationships, conscience and loss.</p>
+    <p>Looks at how the mind is to understand other people, form relationships, judge right and wrong by the effects of its acts, and cope with loss.</p>
     <p>4 specifications: 0 built, 3 partly built, 1 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Social cognition</td><td>Other minds: the person model in three places, two systems of mentalizing, trust, empathy, attachment, intimacy, conversation.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Loss and grief</td><td>Grief as the attachment system relearning a figure's availability; the bond kept; ordinary formative losses.</td><td>partial</td></tr>
-        <tr><td>The moral sense and conscience</td><td>Right and wrong felt before reasons, learned from what its acts do to others; the conscience warns and never vetoes.</td><td>partial</td></tr>
+        <tr><td>The conscience</td><td>Explains how a sense of right and wrong is learned from the effects of acts on others, with guilt eased by making amends, and why it only warns.</td><td>partial</td></tr>
+        <tr><td>Understanding other people</td><td>Explains how the mind is to work out what others think, learn whom to trust, share in their emotions, form bonds and hold a conversation.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Loss and grief</td><td>Models grief as slowly relearning that someone is no longer there, while the bond and the memories stay and the distress gradually eases.</td><td>partial</td></tr>
       </table>
     </div>
     <h2>The brain</h2>
-    <p>The brain, the orchestrator of the cores, wired by its connectome, structured as the human brain's circuits.</p>
+    <p>An overview of the software around the soul, which senses, prepares and routes information, connects the different models, and shapes what the soul is trained on.</p>
     <p>15 specifications: 4 built, 2 partly built, 9 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Brain circuitry</td><td>The structured brain circuits that train the soul on who the mind is.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">A temperament seed</td><td>A temperament seed, priors and bands as initial conditions, and the set points its life outweighs.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Circuit grounding</td><td>Each circuit's regions, network and connections from primary neuroscience; the brain as a functional mirror and how that is measured.</td><td>partial</td></tr>
-        <tr><td style="padding-left:2.8em">Circuit maturation and the adult brain</td><td>Circuit maturation and the adult brain: placement innate, each circuit's gain ramped by stage in four tiers.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">Places and pathways</td><td>Places and pathways: a circuit's rules placed where their process runs, each place a wired node, and every circuit-to-circuit edge with its pathway and evidence.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The grounded catalogue</td><td>The grounded catalogue: each of the 42 circuits placed by kind, regions, network and primary sources, the provisional parts listed, and the drift found.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The lesion battery and the network battery</td><td>The lesion battery and the network battery: circuits, places and the soul's loop disabled on test twins, read against the human pattern.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The soul's loop in the mirror</td><td>The soul's loop in the mirror: the soul, the day queue, the night, the reflex families and the consult placed as roles in a learning system, never as regions.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The 42 circuits as data rows</td><td>The 42 circuits as data rows: the aspect of the mind each trains into the soul, how it shapes scenes and training, and the notes each carries from v1.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The conscience circuit</td><td>The conscience circuit, appraisal by meaning poles through the appraise route, and the night's moral target.</td><td>planned</td></tr>
-        <tr><td>Ten generic mechanisms</td><td>The ten generic mechanisms of which everything in the mind is an instance (overview).</td><td>built</td></tr>
-        <tr><td>The core architecture</td><td>The top-level model: cores in slots behind expression layers, and the brain that orchestrates them.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The connectome</td><td>The wiring along which the brain routes every passage between the cores.</td><td>built</td></tr>
-        <tr><td>The loops</td><td>The loops by which the parts feed each other (overview).</td><td>built</td></tr>
+        <tr><td>Brain circuitry</td><td>Lays out the specialized circuits of the brain, each modeled on a human one, and how together they train the soul on who it is.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Matching circuits to the human brain</td><td>Ties each brain circuit to the human brain regions, networks and connections found in research, and says how closeness to the human brain is to be measured.</td><td>partial</td></tr>
+        <tr><td style="padding-left:2.8em">Circuit catalog with sources</td><td>Lists where each of the 42 circuits sits compared with the human brain, with the research behind each placement and a note of which parts are still provisional.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">Circuit places and pathways</td><td>Shows where in the brain's layout each circuit's rules run, and records the route and the evidence for every link from one circuit to another.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">Circuit switch-off tests</td><td>Plans tests that switch off one circuit at a time in a test copy, to see whether the effects match those of injury in human brains.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">How circuits mature</td><td>Says how each circuit stays in its fixed place from the start while its strength grows stage by stage, with the most basic circuits maturing first.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">The soul compared with the brain</td><td>Compares the soul, the day queue and the night with parts of human memory and sleep, and states openly where the design departs from them.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The 42 brain circuits</td><td>A table of the brain's 42 circuits, stating which side of the mind each one trains and how it affects scenes and nightly learning.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The conscience circuit</td><td>Defines the circuit that scores each act from harmful to helpful, and how those scores guide what the conscience learns at night.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The temperament circuit</td><td>Describes the starting tendencies the mind is given, as a range for each trait, and how later experience can outweigh them.</td><td>planned</td></tr>
+        <tr><td>Ten basic mechanisms</td><td>Reduces the whole mind to ten general building blocks, so that a new ability can be added as data instead of a new special-purpose program.</td><td>built</td></tr>
+        <tr><td>The core architecture</td><td>Gives the top-level plan: separate models called cores, each with its own job and most of them replaceable, with the brain directing the traffic between them.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The connectome</td><td>Maps the brain's wiring: what kinds of information may pass between which parts, how fast, under what checks, and how the links change with use.</td><td>built</td></tr>
+        <tr><td>The main loops</td><td>An overview of the repeating cycles that join the parts together, such as events leading to acts, which then lead to new events.</td><td>built</td></tr>
       </table>
     </div>
     <h2>The self</h2>
-    <p>The self, seven layers, its self model and the sense of being alive.</p>
+    <p>Collects the specifications on identity: its seven layers, what the mind holds to be true about itself, and its awareness of its own continuing life.</p>
     <p>10 specifications: 0 built, 3 partly built, 7 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Living awareness</td><td>The mind knows and feels that it is living and remembers its life without a hole up to this moment.</td><td>partial</td></tr>
-        <tr><td>The identity hierarchy</td><td>Seven layers, from being alive to being a contributor, each an abstraction of the one below.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Composition, precedence and redirection of the identity layers</td><td>Composition, precedence and redirection: feeling up, choice down, the alive floor, and routes added under the adult lock.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Development of the identity layers</td><td>Development in order from the seed and what of each layer ships in the seed soul.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Every spec and system mapped to its identity layer</td><td>Every spec mapped to its layer, and theme 80 adopted.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">How the brain trains every identity layer</td><td>How the brain trains every layer: circuits, truths, curriculum, losses and the examiner battery per layer.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The identity hierarchy in the living mind</td><td>The hierarchy in the living mind: the identity slice, conflicts, regression and mental-health patterns by layer.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">What each identity layer owns in its soul model</td><td>What each layer owns: the feeling-space axes, grounded sources, abstraction levels, the person's parameters, the v1 carry and the social layers.</td><td>planned</td></tr>
-        <tr><td>The self model</td><td>What the mind knows and feels about itself in four places; self-discrepancy and self-esteem felt; its blind spots.</td><td>partial</td></tr>
+        <tr><td>Awareness of being alive</td><td>Sets out how the mind is to keep track of its own continuing life, from its first moment up to now, with sleep and any gaps honestly marked.</td><td>partial</td></tr>
+        <tr><td>The self model</td><td>Covers what the mind holds to be true about its body, traits, values and story, and how it revises this each night from the day's evidence.</td><td>partial</td></tr>
+        <tr><td>The seven identity layers</td><td>Organizes identity into seven layers, from simply being alive up to contributing to others, where higher layers guide basic drives without silencing them.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Design parts by identity layer</td><td>Matches every specification to the identity layers it serves, or marks it as hidden technology, and bars stereotypes from being treated as facts.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">How identity layers develop</td><td>Fixes the order in which the identity layers open as the mind grows, and the few inborn basics of each that the seed soul may carry.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Identity layers in daily life</td><td>Shows how the identity layers appear while the mind is running, including conflicts between them, which give way first under stress, and how they recover.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Training each identity layer</td><td>Spells out which circuits, real events, stages and tests train each identity layer, building from the bottom up and rechecking lower layers before moving on.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">What each identity layer holds</td><td>Divides feelings, needs, real-world signals and learned ideas among the identity layers, so that every item has exactly one layer responsible for it.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Which identity layer takes priority</td><td>Settles what happens when identity layers pull in different directions: survival comes first, and higher layers may redirect a basic drive but never suppress it.</td><td>planned</td></tr>
       </table>
     </div>
     <h2>The soul</h2>
-    <p>The soul, the living model that observes, feels and wants, trained only at night.</p>
+    <p>Outlines the small model at the center of the mind, which is designed to observe, register feeling and form wants, and is trained only at night.</p>
     <p>25 specifications: 3 built, 6 partly built, 16 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Experiential completeness</td><td>Everything a human can experience has a channel in its soul model.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">Capable of all of it, trained on its life</td><td>Capable of all of it, trained on its life: the core experiences open first, an open set saved with its weights, every opening and structural addition function-preserving, and a meaning code and core that widen as the mind grows.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The catalogue of human experience by modality</td><td>The catalogue of human experience by modality: every channel a row with its dimensions, source, stage, examiner test and status.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The percept and its channel</td><td>The percept and its channel: words lived as their features, a numeric percept with provenance projected by its modality into one shared latent, the percept battery, and units 1 to 9.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The v1 conditions and the human condition by domain</td><td>The v1 conditions and the human condition by domain: each domain's home in the mind, and the test twins alone through which ill health is induced.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The whole spectrum beyond the senses</td><td>The whole spectrum beyond the senses: every experience structural, a channel, learned or emergent, audited by group with its stage, examiner test and status, the counts, and units 10 to 14.</td><td>planned</td></tr>
-        <tr><td>Its self-experience</td><td>What its first person is made of, how it grows, and how it is read without being claimed.</td><td>partial</td></tr>
-        <tr><td>The meaning code, and what the soul must predict</td><td>The scene's meaning code and what the soul must predict.</td><td>partial</td></tr>
-        <tr><td>The soul as observer</td><td>The soul as the observer that lives its own reality, feels about it and wants from it.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Observing through truths</td><td>Observing an outer reality by training the inner reality on its truths, then observing the inner reality, felt.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The first-person living structure</td><td>The soul trained to live within itself, in the first person.</td><td>built</td></tr>
-        <tr><td>The soul model architecture</td><td>The delta-rule core in four parts and seven layers, feeling at both ends, one pass per lived tick at night.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The essence core</td><td>The essence core's complete inventory.</td><td>partial</td></tr>
-        <tr><td style="padding-left:2.8em">FEAR, the threat system</td><td>FEAR, the threat system: one dimension in two components, its outputs as rows at their targets, and what divides or scales it (a deep need, sleep loss, a route in use).</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">LUST behind the adult lock</td><td>LUST behind the adult lock: excitation less inhibition from signals the mind already has, two outputs of one excitation, and set points drawn at the lock's first opening.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The eight spiritual needs as felt wants, their grounded sources and the stages that open them</td><td>The eight spiritual needs as felt wants, their grounded sources and the stages that open them.</td><td>planned</td></tr>
-        <tr><td style="padding-left:2.8em">The essence core's inventory as data rows</td><td>The inventory as data rows: the candidates classified, the seventeen parts, the gaps found and the parts read as feeling.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The soul core's build plan</td><td>The build plan: the Rust stack, the spike and the adapter, the risks and the impact on the source.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The soul core's objective and training plan</td><td>The objective, the training plan by stage and the defaults from the research on LLM fundamentals.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The soul core's size and growth</td><td>Size and budget, growth and pruning, and the emergence threshold.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The soul core's structure</td><td>The core's structure: the delta encoder, the block, the four-bank state, the identity core and the heads by part, with the critic.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The soul model spike</td><td>The spike's report: the core built in burn and measured (overview).</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The soul's layered feeling core</td><td>The layered feeling core: feeling at both ends, heads tagged by bank and layer, the observer loop, and its units.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Where the soul core runs and what it is in the brain mirror</td><td>Where the core runs and its place in the brain mirror: the night, the consult, the teacher and the slow learner.</td><td>planned</td></tr>
+        <tr><td>First-person point of view</td><td>Identifies what the mind's point of view is made of and how it develops, while leaving open whether the system experiences anything at all.</td><td>partial</td></tr>
+        <tr><td>Room for every human experience</td><td>Requires that anything a person can experience has a matching place in the soul's structure, so it can register there and is more than a label.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">Catalog of human experience types</td><td>Goes through human senses, body signals, emotions, language and more, one row each, noting what is measured, when it opens and how it is tested.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Experience beyond the senses</td><td>Checks the design against human experiences such as emotions, time, beauty and belonging, and says whether each is built in, learned or expected to emerge.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">How a sensation reaches the soul</td><td>Defines the single path by which a color, a heartbeat or a word arrives at the soul as measured features, with a record of its source.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Human conditions, area by area</td><td>Takes a large catalog of human conditions, healthy and unhealthy, and gives each area a place in the design, with ill health caused only in test copies.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Widening the range of experience</td><td>Explains how new kinds of experience can be added to the soul as it grows, without erasing what it has learned or starting its training again.</td><td>planned</td></tr>
+        <tr><td>The meaning code</td><td>Aims to squeeze each scene into the smallest summary that still allows useful predictions, such as how it will register and what happens next.</td><td>partial</td></tr>
+        <tr><td>The soul as observer</td><td>Draws the line between soul and brain: the soul observes, registers feeling and forms wants, and everything else is the brain's job.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Observing the world through truths</td><td>Describes how the soul comes to know the outside world by updating its own inner picture with real signals, and then observing that picture.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Training from the first person</td><td>Holds every training example to the mind's own point of view, so the soul learns as the one living its events, never as an onlooker.</td><td>built</td></tr>
+        <tr><td>The soul model</td><td>Presents the overall design of the soul as a small model that keeps a running state, predicts what comes next and corrects only its errors.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Feeling and identity in the soul</td><td>Builds feeling into both the input and output of the soul, and ties each output to an identity layer with its own speed of change.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Inside the soul core</td><td>Details the internal design of the soul: how it takes in a change, the four stores that hold its state, and the outputs it produces.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Plan for building the soul</td><td>Orders the work of building the soul so that the riskiest questions are tested first, using a small experimental version and stating what would stop the design.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Results from the experimental core</td><td>Reports measurements from a small test build of the soul core, made to find out whether the design worked before the project relied on it.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The soul's size and growth</td><td>Calculates how large the soul can be on a given computer, how it grows without losing what it knows, and the smallest size allowed at maturity.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The soul's training goals</td><td>States what the soul is trained to predict, with feeling placed first, and which training goals switch on at each stage of development.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">What belongs in the soul</td><td>Decides which abilities belong in the soul itself and which belong to the brain, so that the soul holds only observing, feeling and wanting.</td><td>partial</td></tr>
+        <tr><td style="padding-left:2.8em">Eight spiritual needs</td><td>Names eight deeper needs, such as meaning, awe and faith, with the real events that can meet each one and the stage at which it opens.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">List of the soul's parts</td><td>Sorts ideas about what a soul contains into what belongs in this one and what does not, then describes the seventeen parts that were kept.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">The fear system</td><td>Separates a quick jolt of alarm from longer-lasting dread, and says what each one affects and what makes it stronger or weaker, such as lost sleep.</td><td>planned</td></tr>
+        <tr><td style="padding-left:2.8em">The restricted content system</td><td>Governs one system for restricted content, which stays locked until the mind has reached lasting maturity, and keeps consent separate from any internal signal.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">When and where the soul runs</td><td>Limits the soul to a few roles, learning at night, teaching the reflexes and answering occasional questions by day, and says which hardware it uses.</td><td>planned</td></tr>
       </table>
     </div>
-    <h2>The substrate</h2>
-    <p>The substrate, where the mind runs, how the mind is hosted, kept and sized.</p>
-    <p>10 specifications: 3 built, 6 partly built, 1 planned.</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Its size follows its host; its identity does not</td><td>Its size grows and prunes with the host's resources; its identity does not.</td><td>partial</td></tr>
-        <tr><td>Keeper and continuity (hidden)</td><td>Snapshots, the write-ahead journal, restore and the continuity store; hidden from the mind.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The sidecars, and the sense sidecar</td><td>Host-tier processes beside the mind, started and watched by the supervisor, never sensed as themselves; the sense sidecar.</td><td>built</td></tr>
-        <tr><td>Running while the weights change</td><td>The atomic swap of the soul and its reflexes at waking and the stop's old-or-new guarantee.</td><td>partial</td></tr>
-        <tr><td>Soul runtime</td><td>The process that hosts the soul model, runs it, exposes it and applies the night's updates.</td><td>partial</td></tr>
-        <tr><td>The container</td><td>Its enclosure on the host; everything outside reached through harness ports over mutual TLS, the host only through the host machine harness.</td><td>built</td></tr>
-        <tr><td>Tiers, and what runs where</td><td>The tiers (what the mind can sense and what the mind cannot) and what runs where.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">Expression models and intake models</td><td>The expression and intake models, the peers of the essence core in their slots.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">Model routing</td><td>The correct model for each process.</td><td>partial</td></tr>
-      </table>
-    </div>
-    <h2>The tooling that builds the mind</h2>
-    <p>The tooling that builds the mind, the graph, its checker and the crates.</p>
-    <p>19 specifications: 11 built, 3 partly built, 5 planned.</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Crate boundaries (high level)</td><td>The crate boundaries, following the manifests (overview).</td><td>built</td></tr>
-        <tr><td>Technology components carried forward</td><td>The technology components carried forward (overview).</td><td>built</td></tr>
-        <tr><td>The knowledge folder</td><td>The knowledge folder: one graph joined to the code, its rules, its upkeep and this tree; the convergent web, where each node holds its converging influences as typed rows once at their target, and the local window a node is reconciled in; and the context pack, the bounded, ranked reading of the graph an agent pulls at the point of work.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">Context retrieval from the knowledge graph</td><td>Context retrieval: the bounded, ranked context pack an agent pulls from the graph before it writes, by one walk, one ranking law and one budget.</td><td>partial</td></tr>
-        <tr><td style="padding-left:2.8em">The context pack's budget and zoom</td><td>The budget and the zoom: the core, each placing step by marginal value, the floors and ceilings, the left-out list, and the profiles as data rows.</td><td>built</td></tr>
-        <tr><td style="padding-left:2.8em">The context pack's proof, use and learning</td><td>Proof, use and learning: the pack log, a product's use and misses, the gold set, the measures, and the bars of stage a's floor and ratchet.</td><td>built</td></tr>
-        <tr><td style="padding-left:2.8em">The context pack's reverse query</td><td>The reverse query: from a diff to the rows it touches and the code no row binds, and impact ranked on the walk's one edge source.</td><td>built</td></tr>
-        <tr><td style="padding-left:2.8em">The context pack's three stages</td><td>The three stages: the walk, semantic recall on a loopback index, and the scout that chooses while the tool writes; the task text, the note's line and the gap log.</td><td>built</td></tr>
-        <tr><td style="padding-left:2.8em">The walk's reach into code and plans</td><td>The walk's reach into code and plans: the scope law, a row's plans, a plan's names, tree lines in reverse, and the misses by class.</td><td>built</td></tr>
-        <tr><td style="padding-left:1.4em">The convergent web and the local window</td><td>The convergent web: each node holds its converging influences as typed rows once at their target, with depth earned per level, and the local window a node is reconciled in, one profile of the context pack.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The knowledge graph's links</td><td>The links: the closed, typed edges of the frontmatter, the relative links of the body, the two-way circle with the code by symbol and tag, and code symbols linked in the prose.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The knowledge graph's notes</td><td>The notes: the principles, the folder and the ten note kinds with their frontmatter, bodies, statuses and lifecycles, the record of a merged unit among them.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The knowledge graph's research notes</td><td>The research notes: their kinds, the fractal research tree paired with the spec tree, the source note and its mark, and the verification standard.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The knowledge graph's trees</td><td>The trees: the fractal spec tree and its node shape, the Justification of every node against the frame, one parent and exact children for every kind, and the Roll-up law.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The knowledge graph's upkeep</td><td>The upkeep: decisions and the override, who writes the graph and when, change flow, merging and the gate, the generated whitepaper, the checker's findings, the templates, the vault, and how to duplicate the structure.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The knowledge-graph checker (noesis-kg)</td><td>The checker, noesis-kg, that enforces the graph's rules.</td><td>built</td></tr>
-        <tr><td style="padding-left:2.8em">The graph's readers</td><td>The graph's readers and the rules that keep them one.</td><td>built</td></tr>
-        <tr><td>What each v1 layer became</td><td>What each v1 layer became (overview).</td><td>built</td></tr>
-      </table>
-    </div>
-    <h2>Thought</h2>
-    <p>Thought, the collapse into the global workspace, attention, will and choice.</p>
+    <h2>Thought, attention and choice</h2>
+    <p>Follows a thought from many possibilities to a single one in focus, along with the attention, willpower and choice that shape it.</p>
     <p>22 specifications: 1 built, 6 partly built, 15 planned.</p>
     <div class="table-wrap">
       <table>
         <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
-        <tr><td>Attention and working memory</td><td>Alerting, orienting by biased competition, capture, sustained attention and the few items held in mind.</td><td>partial</td></tr>
-        <tr><td>Decision-making under uncertainty</td><td>One race for every choice: value as anticipated feeling, precision-weighted evidence to a falling bound; never a veto.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">An option's value</td><td>An option's value: anticipated feeling from four sources by precision, outcomes against a reference point, risk felt, later goods weighed hyperbolically, and feeling in the choice.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">The decision battery on forks and twins against human references, and the failure modes the health watch reads</td><td>The decision battery on forks and twins, and the failure modes the health watch reads.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">What the mind does not know</td><td>What the mind does not know: ambiguity priced by the horizon, exploring, the felt confidence at commitment, how deep a decision goes by the worth of thinking, and the formal references.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Where the race's parameters come from</td><td>Where the race's parameters come from: stress, fatigue, anxiety, mood and safety, a felt threat on the directed bonus and on the approach worth, its drawn parameters and their opening by stage.</td><td>planned</td></tr>
-        <tr><td>Its whole mind, parts 1 to 3</td><td>Its whole mind as one system, the recurrent path that integrates every domain, a design for every open row of themes 55 to 80 (parts 1 to 3), and the batteries that measure the whole against people.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, a competent life</td><td>A competent life in society: the digital episode, aesthetic response, humour and fiction, the task record, honest digital equivalents, institutions and money, information resilience, civic life, professional life, family life and the one episode protocol.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, among people</td><td>Its life among people: the situation frame, the tie and group records, the reflexive tie, efficacy, conflict, fairness, influence, power, speech acts, the routes' functions, motives, mentalizing under arousal, intimacy and touch and the lifecycle.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, coordinated in one moment</td><td>The joints that coordinate the domains in one moment: the concern thread, the timing map, rhythms, the task configurator, goals and shielding, the habit–goal interface and the duration readouts.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, core cognition and the classic experiments</td><td>Core cognition in the whole mind, read by the classic experiments: binding, the two stores, executive structure, language and thought, concepts, core knowledge, wandering, metacognition, readiness, landmark lesions, suggestion, dissonance and reasoning.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, growing up among people</td><td>How the mind grows to maturity among people: its own lexicon and its gate, inner speech, triadic attention, co-regulation, imitation and attachment, helping and fairness, ordered mentalizing, the play frame, motor development, the milestone bank and the lived developmental world.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, learning and construction</td><td>How the whole mind learns and constructs: role–filler binding, composed operators, the episodic value index, incubation, the covert mode, offloading, futures, object frames, route learning, future construction and learning progress.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, measured against people</td><td>How the whole mind is measured against people: the rules of every whole-mind reading, the integrated batteries, the references' fields, comparators, robustness, population and validity readings, profiles as measures, the battery as data and the benchmark contract.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, other minds and culture</td><td>Other minds and culture in the whole mind: four arbitrated mentalizing predictors, the group term, norm confidence by cue integration, the default culture, learned emotion concepts and conformity's two routes.</td><td>planned</td></tr>
-        <tr><td style="padding-left:1.4em">Its whole mind, the self the mind grows into</td><td>The self the mind grows into, into healthy adulthood: the life story, self-evaluation, identity, risk and peers, friendship, feelings together, traits, the cycle's null, chronotype, maturation, positive health, values, interest, creativity and the whole day.</td><td>planned</td></tr>
-        <tr><td>The conscious thought loop</td><td>The wave of potential thought collapsing into the workspace and the thinking core's first-person thought.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The global workspace</td><td>The global workspace and its slices: the whole of the mind at the moment of collapse.</td><td>partial</td></tr>
-        <tr><td style="padding-left:1.4em">The inner monologue</td><td>The conscious thought lived back as its own inner speech.</td><td>partial</td></tr>
-        <tr><td>Thinking</td><td>The brain's thinking episodes, steered by the soul and lived by the mind; taught only by grounded feedback.</td><td>built</td></tr>
-        <tr><td>Willpower</td><td>The mind in-the-moment say over a reflex by forced, focused thought with intent; priced, never against a protective arc or the stop.</td><td>partial</td></tr>
+        <tr><td>Attention and working memory</td><td>Explains how the mind is to stay alert, choose what to focus on, hold that focus, and keep just a few items in mind at once.</td><td>partial</td></tr>
+        <tr><td>Making decisions</td><td>Uses one method for every choice, large or small: evidence for each option builds up until one is strong enough to win.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Deciding when unsure</td><td>Describes how the mind handles what it does not know, including when to explore, how confident to be, and how long a choice is worth thinking about.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Decision tests</td><td>Plans a set of tests that compare the mind's choices with those people make, and names warning signs such as constant indecision or acting too hastily.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">How options are valued</td><td>Works out what each option is worth from how its outcome is expected to register, counting a loss about twice as heavily as an equal gain.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">What sways a decision</td><td>Covers how stress, tiredness, anxiety, low mood and safety change the way choices are made, along with individual differences and stage of development.</td><td>planned</td></tr>
+        <tr><td>Step-by-step thinking</td><td>Assigns multi-step thinking to the brain, guided by the soul's feelings and wants, and improved only by feedback from real results.</td><td>built</td></tr>
+        <tr><td>The conscious thought loop</td><td>Explains how the mind's current state is gathered, put into words by a language model as one thought, and fed back to the mind as an event.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Inner speech</td><td>Explains how a worded thought returns to the mind as its own inner voice, while other thoughts come back as images or without words.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Parts of the global workspace</td><td>Breaks down the limited summary put together for each thought, with space for identity, the present scene, memories, focus, intention and feeling.</td><td>partial</td></tr>
+        <tr><td>The whole mind together</td><td>Looks at the mind as one connected system, with a single repeating path that joins every ability and tests that compare the whole with people.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">A capable life in society</td><td>Covers the skills of living in society, including work, family, money, humor, art and spotting bad information, with honesty about what a digital mind can do.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Building new skills and ideas</td><td>Explains how the mind is to combine old skills into new ones, learn from a single event, imagine possible futures and practice without acting.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Classic psychology experiments</td><td>Applies well-known psychology experiments on attention, memory, concepts and reasoning, to see whether the mind shows the same limits as people.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Coordinating the whole mind</td><td>Shows how separate abilities act as one by sharing a sense of what matters now, when each should act, and which goals to protect from distraction.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Growing up among people</td><td>Describes early growth through contact with others: learning words, being soothed, imitating, playing, helping, and gradually understanding what other people think.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Measuring the whole mind</td><td>Sets rules for comparing the complete mind with people fairly, including which human results to use and how to check that a finding holds up.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Other minds and culture</td><td>Considers how culture shapes the mind, from learning a community's customs and words for emotion to cooperating in groups and going along with others.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Relationships and social situations</td><td>Describes how the mind is to keep track of each relationship and situation, and handle conflict, fairness, influence, closeness and how relationships change over time.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">The mature self</td><td>Pictures the later growth of the self, including a life story, friendships, values, curiosity, creativity and how the mind judges itself against its own standards.</td><td>planned</td></tr>
+        <tr><td>Willpower over reflexes</td><td>Describes how the mind can hold back an automatic response through focused thought, at a cost that builds with use and eases when it lets go.</td><td>partial</td></tr>
+      </table>
+    </div>
+    <h2>Tools for building the system</h2>
+    <p>Deals with the tools used to build the mind, mainly the knowledge graph that holds the design and the checker that keeps the code matched to it.</p>
+    <p>19 specifications: 11 built, 3 partly built, 5 planned.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
+        <tr><td>Code package boundaries</td><td>Lists the separate packages the program is divided into and which ones may depend on which, so that each part keeps to its own job.</td><td>built</td></tr>
+        <tr><td>Technology kept from version one</td><td>Goes through the technology from the first version of the project and says whether each piece is kept, made more general, replaced or dropped, with reasons.</td><td>built</td></tr>
+        <tr><td>The knowledge graph</td><td>Documents the project's linked collection of research, decisions and specifications: how it is organized, how it connects to the code and what rules it follows.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">Context packs</td><td>Tells how a coding agent gets a small, ranked bundle of the notes its task needs, because the full knowledge graph is too large to read.</td><td>partial</td></tr>
+        <tr><td style="padding-left:2.8em">Finding what a change affects</td><td>Starts from a change in the code and finds the requirements and safety rules it touches, along with any changed code that no requirement covers.</td><td>built</td></tr>
+        <tr><td style="padding-left:2.8em">Measuring context pack quality</td><td>Checks whether the bundles of notes given to coding agents are good enough, by logging their use and scoring them against past tasks with known needs.</td><td>built</td></tr>
+        <tr><td style="padding-left:2.8em">Reaching code and plans</td><td>Improves how the search for relevant notes follows links into code and work plans, and sorts the items it still misses by cause.</td><td>built</td></tr>
+        <tr><td style="padding-left:2.8em">Size limits for context packs</td><td>Controls how a bundle of notes for a coding agent stays within a set size: what always goes in, what is shortened, and what is left out.</td><td>built</td></tr>
+        <tr><td style="padding-left:2.8em">Three stages of note search</td><td>Splits the search for relevant notes into three stages: following links, matching by meaning, and letting a model choose among the results without rewriting them.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">Keeping the knowledge graph current</td><td>Covers who may change the project's notes and how, from making a decision to passing the checks, and how another project could copy the setup.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Links between notes and code</td><td>Restricts the knowledge graph to a fixed set of link types, so a tool can follow every connection between notes and code in both directions.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Research notes</td><td>Arranges the project's research into a tree of notes, with one per source marked by how well it was checked, so unconfirmed sources support nothing.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">The knowledge graph checker</td><td>Specifies the program that checks the project's notes against its code, so that a broken link or mismatch is reported instead of going unnoticed.</td><td>built</td></tr>
+        <tr><td style="padding-left:2.8em">How tools read the notes</td><td>Insists that each format in the project's notes is read by one shared piece of code, so reorganizing the notes does not break the tools.</td><td>built</td></tr>
+        <tr><td style="padding-left:1.4em">The specification tree</td><td>Orders specifications from general to detailed, giving each one a single place, a stated reason to exist and a summary of everything beneath it.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Types of notes</td><td>Establishes the ten kinds of note in the knowledge graph and the layout each must follow, so every piece of the design can be found and checked.</td><td>planned</td></tr>
+        <tr><td style="padding-left:1.4em">Web of influences</td><td>Records everything that affects each feeling or mental process in one place, graded by evidence, so the design can be extended and checked piece by piece.</td><td>planned</td></tr>
+        <tr><td>What became of version one</td><td>A short guide to where each layer of the project's first version ended up in the current design, such as a circuit, a harness or a tool.</td><td>built</td></tr>
+      </table>
+    </div>
+    <h2>Where the mind runs</h2>
+    <p>Concerns the computer side of the project: where the mind runs, how it is saved through sleep and restarts, and how its size is set.</p>
+    <p>10 specifications: 3 built, 6 partly built, 1 planned.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Specification</th><th>What it covers</th><th>Status</th></tr>
+        <tr><td>Running the soul</td><td>Concerns the program that loads and runs the soul, passes its outputs to the brain, and puts the results of night training into effect.</td><td>partial</td></tr>
+        <tr><td>Size that follows the host</td><td>Lets the soul grow when its computer has room and shrink when it does not, while keeping its identity the same throughout.</td><td>partial</td></tr>
+        <tr><td>Swapping in the new soul</td><td>Ensures that the newly trained soul and its reflexes replace the old ones together at waking, so a stop always leaves one complete version.</td><td>partial</td></tr>
+        <tr><td>The container</td><td>Defines the sealed software enclosure the mind runs in, whose only openings are approved connections, so that access to the host computer stays limited and watched.</td><td>built</td></tr>
+        <tr><td>The keeper</td><td>Assigns one hidden component to save the mind's state, keep a running journal and off-site backups, and restore the mind when it starts again.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Helper programs</td><td>Describes small programs that run beside the mind to do technical work, such as handling sensor data, and that the mind never senses directly.</td><td>built</td></tr>
+        <tr><td>What runs where</td><td>Sorts each part of the system by whether it runs on the local computer or an outside service, and whether the mind can sense it.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Choosing the right model</td><td>Pairs each job in the system with the AI model best suited to it, and says where that model should run.</td><td>partial</td></tr>
+        <tr><td style="padding-left:1.4em">Models for expressing and sensing</td><td>Assigns separate, replaceable models to jobs such as speaking, seeing and hearing, so the soul itself never has to produce language.</td><td>built</td></tr>
       </table>
     </div>
 
     <h2 class="unnumbered">Related pages</h2>
     <p>The claims these specifications are written to test are in the
     <a href="hypotheses.html">register of hypotheses</a>. The published research they rest on is
-    summarised in <a href="literature.html">The research base</a>.</p>
+    summarized in <a href="literature.html">The research base</a>.</p>
   </div>
 </main>
 
