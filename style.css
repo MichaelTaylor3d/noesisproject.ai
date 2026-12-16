@@ -101,6 +101,16 @@ p { hyphens: auto; }
 }
 .abstract h2::before { content: none; }
 
+.plain {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent, #7a1f1f);
+  background: rgba(0, 0, 0, 0.03);
+}
+.plain h2 { font-size: 1rem; font-variant: small-caps; letter-spacing: 0.1em; margin: 0 0 0.5rem; }
+.plain h2::before { content: none; }
+.plain p:last-child, .plain ul:last-child { margin-bottom: 0; }
+
 .kicker {
   font-variant: small-caps;
   letter-spacing: 0.12em;

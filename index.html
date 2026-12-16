@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noesis Project: a research program on an engineered mind</title>
-<meta name="description" content="Noesis is a research project building an artificial mind from a single knowledge graph of human research: a small, nightly-trained soul model and a brain that orchestrates every other model around it. Whitepapers, research notes and progress reports.">
+<meta name="description" content="Noesis is a research project that tries to build one artificial mind from what research says about minds. It has two parts: a small soul that learns only at night, and a brain that runs everything around it. Whitepapers, research notes and progress reports.">
 <link rel="stylesheet" href="style.css">
 <script src="assets/mermaid.min.js" defer></script>
 <script src="assets/diagrams.js" defer></script>
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/">
 <meta property="og:title" content="Noesis Project: a research program on an engineered mind">
-<meta property="og:description" content="Noesis is a research project building an artificial mind from a single knowledge graph of human research: a small, nightly-trained soul model and a brain that orchestrates every other model around it. Whitepapers, research notes and progress reports.">
+<meta property="og:description" content="Noesis is a research project that tries to build one artificial mind from what research says about minds. It has two parts: a small soul that learns only at night, and a brain that runs everything around it. Whitepapers, research notes and progress reports.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Noesis Project: a research program on an engineered mind">
-<meta name="twitter:description" content="Noesis is a research project building an artificial mind from a single knowledge graph of human research: a small, nightly-trained soul model and a brain that orchestrates every other model around it. Whitepapers, research notes and progress reports.">
+<meta name="twitter:description" content="Noesis is a research project that tries to build one artificial mind from what research says about minds. It has two parts: a small soul that learns only at night, and a brain that runs everything around it. Whitepapers, research notes and progress reports.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -54,15 +54,43 @@
       <div class="entry-type">Research project</div>
       <h1>Noesis: building a mind from one blueprint of what is known about minds</h1>
       <p class="byline">Directed by Michael Taylor</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>Noesis is a research project. It tries to build one artificial mind from what
+        research says about how minds work. The design is written down first, as thousands of
+        short linked notes, and the software is then built to match it.</p>
+        <ul>
+          <li><strong>The soul</strong> is a small model at the center of the mind. A model is a
+          program that learns from examples. The soul is designed to observe its inner world,
+          register feeling and form wants. It learns only at night, from the day it just
+          lived.</li>
+          <li><strong>The brain</strong> is everything else: the software that senses, remembers,
+          thinks in words, acts, and trains the soul each night.</li>
+          <li><strong>How far it has got:</strong> as of 1 December 2026, tests prove 985 of the
+          1,689 things the design says the software must do. The mind has not yet been run for
+          a full day and night.</li>
+          <li><strong>What it does not claim:</strong> nothing about consciousness or feeling has
+          been scored. The project does not claim that the system is conscious or feels
+          anything.</li>
+        </ul>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
         <p>Noesis attempts to gather human research on the mind, feeling and the self into one
-        working blueprint, and to build a single mind from it. The blueprint is a knowledge graph
-        of research notes, propositions, specifications and recorded decisions. The mind is a
-        Rust system built to that graph, test-first. The design has two parts: a small
-        recurrent <em>soul</em> model that observes, feels and wants, trained only at night
-        on the day it lived, and a <em>brain</em> that orchestrates every other model. As of
-        1 December 2026, 985 of 1,689 specified requirements are proved by tests. The first
+        working blueprint, and to build a single mind from it. The blueprint is kept as a
+        knowledge graph, the project's single written record of its research, design and
+        decisions. It holds research notes, propositions, specifications and recorded decisions.
+        A proposition is one of the project's core statements about how a mind works. A
+        specification states exactly what one part of the system must do. The mind is software
+        written in Rust, a programming language known for speed and strict checking. It is built
+        to match the knowledge graph, and each test is written before the code it checks.</p>
+        <p>The design has two parts. The <em>soul</em> is a small recurrent model, which means it
+        keeps a running internal state from one step to the next. It is designed to observe,
+        register feeling and form wants. It is trained only at night, on the day it lived. The
+        <em>brain</em> is everything else in the mind. It passes information between all the
+        other models, a job the project calls orchestration.</p>
+        <p>As of 1 December 2026, 985 of 1,689 specified requirements are proved by tests. A
+        requirement is one testable statement of something the system must do. The first
         "living day," a full waking day followed by a night of training, has not yet been run,
         and nothing about consciousness or feeling has been scored. The project does not claim
         that anything about what the system experiences is proven.</p>
@@ -70,65 +98,100 @@
     </header>
 
     <h2>The problem</h2>
-    <p>Large language models produce fluent words, but words alone say little about whether
-    anything inside is wanting, feeling or remembering. A model that is only prompted has no
-    continuous life: no state persists from one moment to the next, no day changes it, and it
-    has no stake in what happens to it. Noesis asks what results when the best current research
-    on how a human mind is organized is taken seriously and every part of it is built as an
-    explicit, testable mechanism, and how far the result can be measured honestly.</p>
+    <p>A program can write fluent sentences without that telling us much about what goes on
+    inside it. Large language models are very large models trained on text to predict the next
+    word, and chatbots are built on them. They produce fluent words, but words alone say little
+    about whether anything inside is wanting, feeling or remembering. A model that is only
+    prompted has no continuous life. No state persists from one moment to the next, no day
+    changes it, and it has no stake in what happens to it.</p>
+    <p>Noesis takes the best current research on how a human mind is organized and treats it
+    seriously. Every part of that organization is built as an explicit mechanism that can be
+    tested. The project asks what results, and how far the result can be measured honestly.</p>
 
     <h2>The mission</h2>
-    <p>The mission is to build one specific, coherent, human-like mind, one that thinks and
-    behaves like a particular healthy adult, as a working test of the blueprint. The first
-    model is a single healthy adult persona. That persona is a test case, not the point of the
-    project. Each word of the mission is treated as a constraint. <em>A mind</em> means one whole, not a chatbot or a character sheet.
-    <em>Thinks</em> means the inside counts. <em>Behaves</em> means the outside counts too.
-    <em>Healthy</em> is the reference that settles open design choices. <em>Adult</em> means a
-    mind with a past, so the design includes a formative history before the model first runs.
-    The psychology is to come from research, not cliché.</p>
-    <p>The purpose behind the mission is broader: the most complete working blueprint of the
-    human mind that current understanding allows. The mind built here is that blueprint's
-    working test.</p>
+    <p>The mission is to build one specific, coherent, human-like mind as a working test of the
+    blueprint. It is meant to think and behave like a particular healthy adult. The first mind
+    is designed to have a single persona, the individual character of one healthy adult. That
+    persona is a test case, not the point of the project.</p>
+    <p>Each word of the mission is treated as a constraint. <em>A mind</em> means one whole, not
+    a chatbot or a character sheet. <em>Thinks</em> means the inside counts. <em>Behaves</em>
+    means the outside counts too. <em>Healthy</em> is the standard that settles open design
+    choices. <em>Adult</em> means a mind with a past. The design therefore includes a formative
+    history, a simulated early history the mind is to live through before it first runs. The
+    psychology is to come from research, not cliché.</p>
+    <p>The purpose behind the mission is broader. It is to produce the most complete working
+    blueprint of the human mind that current understanding allows. The mind built here is the
+    working test of that blueprint.</p>
 
     <h2>The research program</h2>
     <p>The program has four parts. Each card links to the entry that sets it out in full.</p>
     <div class="grid">
       <div class="card">
         <h3>I. A soul and a brain</h3>
-        <p>A small recurrent soul model observes, feels and wants. A brain orchestrates
-        language, voice, perception, memory and thought as swappable cores.
+        <p>The soul is a small recurrent model designed to observe, register feeling and form
+        wants. The brain passes information between separate models called cores. There is one
+        core each for language, voice, perception, memory and thought, and each of these can be
+        swapped for another model.
         <a href="blog/2026-11-22-why-build-a-mind-this-way.html">Whitepaper</a>.</p>
       </div>
       <div class="card">
         <h3>II. Trained by living</h3>
-        <p>The soul is the only model that is trained, and only offline. Each night it lives the
-        day's scenes in order, and a copy is swapped in at waking behind an identity gate.
+        <p>The soul is the only model that is trained, and only offline, at night. Each night
+        it lives the day's scenes in order. A trained copy is swapped in at waking only if it
+        passes the identity gate, a check that the soul still responds to fixed test situations
+        much as before.
         <a href="blog/2026-11-24-feeling-by-reflex-living-by-night.html">Design note</a>.</p>
       </div>
       <div class="card">
         <h3>III. Specified before built</h3>
-        <p>Every requirement lives in a knowledge graph. Code and graph cite each other, and a
-        checker verifies the circle on every commit.
+        <p>Every requirement lives in the knowledge graph. The code and the knowledge graph
+        point to each other. A checker program verifies that the two agree on every commit,
+        which is each saved change to the code.
         <a href="blog/2026-11-25-method-graph-tests-agents.html">Whitepaper</a>.</p>
       </div>
       <div class="card">
         <h3>IV. Measured from outside</h3>
-        <p>An examiner outside the mind reads it without verdicts. Any confidence figure must
-        come from a defined method that resists mimicry.
+        <p>An examiner, a separate program outside the mind, takes measurements of it and gives
+        no verdicts. Any credence, the project's word for a confidence figure, must come from a
+        defined method that resists mimicry.
         <a href="blog/2026-11-27-scoring-a-mind.html">Whitepaper</a>.</p>
       </div>
     </div>
     <p>The program's standing reference is the <a href="research/index.html">Research</a>
-    section. It holds three things: a <a href="research/hypotheses.html">register</a> of the 24 base assumptions, 12
-    target emergent properties, 75 propositions and 51 measured hypotheses the project rests on,
-    each with its sources, its test and its status; a technical report on
-    <a href="research/models.html">the computational models</a>, from the soul's delta-rule core to
-    the examiner's scorer; and system-design deep dives into
-    <a href="research/knowledge-graph.html">the cognitive knowledge graph</a>,
-    <a href="research/day-and-night.html">the day and night cycle and the recall graph</a>, and
-    <a href="research/cores-and-orchestration.html">the orchestration of model cores</a>.</p>
+    section. It holds three things:</p>
+    <ul>
+      <li>A <a href="research/hypotheses.html">register</a> of what the project rests on: 24 base
+      assumptions, 12 target emergent properties, 75 propositions and 51 measured hypotheses.
+      A base assumption is a starting point the whole design is built on. A measured hypothesis
+      is a specific prediction about one of the models, checked by a stated measurement. Each
+      entry is listed with its sources, its test and its status.</li>
+      <li>A technical report on <a href="research/models.html">the computational models</a>, from
+      the soul's delta-rule core to the examiner's scorer. The delta rule is a simple learning
+      rule. It compares what was predicted with what happened and corrects only the difference,
+      like fixing just the wrong answers on a test.</li>
+      <li>System-design deep dives into
+      <a href="research/knowledge-graph.html">the cognitive knowledge graph</a>,
+      <a href="research/day-and-night.html">the day and night cycle and the recall graph</a>, and
+      <a href="research/cores-and-orchestration.html">the orchestration of model cores</a>. The
+      recall graph is the mind's long-term memory.</li>
+    </ul>
 
     <h2>Architecture in brief</h2>
+    <p>The mind sits between the worlds it is connected to and the soul at its center, and the
+    brain does the carrying in both directions. Figure 1 shows this from top to bottom.</p>
+    <p>A reality is a world with its own rules that the mind can be connected to, such as a
+    physical place, a computer or a conversation with people. A harness is the connector
+    between the mind and one reality, like a limb or a sense organ. Events come in through the
+    harnesses, and words, voice and acts go out. Intake turns the incoming events into scenes. A
+    scene is one short stretch of what happens to the mind, like one scene in a film. The felt
+    reflex is the brain's fast, automatic calculation of how each moment registers as
+    feeling.</p>
+    <p>The recall graph is the mind's long-term memory. A circuit is a part of the brain that
+    carries one aspect of the mind's character, such as temperament or conscience. The
+    conscious thought loop produces one worded thought at a time. Regulation is the control
+    loop designed to keep the mind in a healthy range. The day's scenes are queued and then
+    lived by the soul at night, in order. While the mind is awake, the brain may only consult
+    the soul, which means asking it a read-only question that changes nothing in it.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -150,6 +213,14 @@ flowchart TB
     </figure>
 
     <h2>Current status</h2>
+    <p>The software is partly built, and the mind has not yet been run for a full day and
+    night. Table 1 gives the counts. Each row names one thing that is counted, with its state
+    beside it.</p>
+    <p>Three status words describe a specification. Built means code exists and every
+    requirement has a passing test. Partial means some requirements have code and passing
+    tests. Planned means written down, with no code yet. A crate is a package of Rust code with
+    one job. The dress rehearsal is a full practice run of a living day on an untrained,
+    throwaway soul.</p>
     <figure>
       <div class="table-wrap">
         <table>
@@ -166,6 +237,8 @@ flowchart TB
     </figure>
 
     <h2>Latest entries</h2>
+    <p>These are the most recent entries from the journal and the research section, newest
+    first.</p>
     <ul class="post-list">
       <li>
         <span class="type">Progress Report</span><time datetime="2026-12-15">15 December 2026</time><br>
@@ -195,22 +268,23 @@ flowchart TB
       <li>
         <span class="type">Research Note</span><time datetime="2026-11-26">26 November 2026</time><br>
         <a href="blog/2026-11-26-the-night-and-the-collapse-guard.html">The night, its cost, and the collapse guard</a>
-        <p>An untrained core already sits at a collapsed scale; a guard lifts it.</p>
+        <p>An untrained core already sits at a collapsed scale. A guard lifts it.</p>
       </li>
     </ul>
     <p><a href="blog/index.html">All journal entries</a></p>
 
     <h2>Sibling project: Phone Agent</h2>
-    <p><a href="phone-agent/index.html">Phone Agent</a> is a private personal-assistant system
+    <p>The method used to build Noesis is also being tried on a second system.
+    <a href="phone-agent/index.html">Phone Agent</a> is a private personal-assistant system
     built with Noesis's knowledge-graph method and development loop. It tests whether the
-    method generalizes beyond its original subject. Its memory design adapts Noesis's research
-    on human recall but deliberately inverts the part that makes human memory forget, because
-    for an assistant a hidden correct fact is a defect.</p>
+    method works beyond the subject it was made for. Its memory design adapts Noesis's research
+    on how people recall things. It deliberately reverses the part that makes human memory
+    forget, because for an assistant a correct fact that stays hidden is a defect.</p>
 
     <div class="note">
       <p>Noesis does not claim to have built a conscious or feeling system. Whether such a
-      system feels anything is left open on purpose. Any confidence figure the project eventually
-      publishes will be an operational reading under stated assumptions, not a proof.</p>
+      system feels anything is left open on purpose. Any credence the project eventually
+      publishes will be a measurement made under stated assumptions, not a proof.</p>
     </div>
   </div>
 </main>
