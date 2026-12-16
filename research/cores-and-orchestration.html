@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cores, slots and orchestration | Noesis Project</title>
-<meta name="description" content="How the Noesis brain orchestrates swappable model cores: expression layers, slots and route classes, the licence gate and the local-first capability planner, the connectome's routing rules, the ten generic mechanisms, harnesses over mutual TLS, and the container.">
+<meta name="description" content="How the Noesis brain is made of separate, swappable models called cores, how it chooses which model handles each call and prefers ones on its own machine, and why the place of the soul can never be swapped.">
 <link rel="stylesheet" href="../style.css">
 <script src="../assets/mermaid.min.js" defer></script>
 <script src="../assets/diagrams.js" defer></script>
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="noesisproject.ai">
 <meta property="og:url" content="https://noesisproject.ai/research/cores-and-orchestration.html">
 <meta property="og:title" content="Cores, slots and orchestration | Noesis Project">
-<meta property="og:description" content="How the Noesis brain orchestrates swappable model cores: expression layers, slots and route classes, the licence gate and the local-first capability planner, the connectome&#x27;s routing rules, the ten generic mechanisms, harnesses over mutual TLS, and the container.">
+<meta property="og:description" content="How the Noesis brain is made of separate, swappable models called cores, how it chooses which model handles each call and prefers ones on its own machine, and why the place of the soul can never be swapped.">
 <meta property="og:image" content="https://noesisproject.ai/og.png">
 <meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
 <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 <meta name="author" content="Michael Taylor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cores, slots and orchestration | Noesis Project">
-<meta name="twitter:description" content="How the Noesis brain orchestrates swappable model cores: expression layers, slots and route classes, the licence gate and the local-first capability planner, the connectome&#x27;s routing rules, the ten generic mechanisms, harnesses over mutual TLS, and the container.">
+<meta name="twitter:description" content="How the Noesis brain is made of separate, swappable models called cores, how it chooses which model handles each call and prefers ones on its own machine, and why the place of the soul can never be swapped.">
 <meta name="twitter:image" content="https://noesisproject.ai/og.png">
 </head>
 <body>
@@ -55,51 +55,84 @@
       <h1>Cores, slots and orchestration</h1>
       <p class="byline">Michael Taylor</p>
       <p class="byline date"><time datetime="2026-12-13">13 December 2026</time> · state of the repository on 1 December 2026</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This page explains how the brain, the software around the soul, is put together from separate models. A model is a program whose behavior comes from numbers learned from examples. Each ability, such as language, hearing or thinking, gets its own model, called a core. Every core sits behind a fixed interface, so the model behind it can be swapped for another, the way a bulb can be changed because the socket stays the same. The soul, the small model at the center of the mind, is the one exception: its place can never be swapped. The core design, the wiring and the sealed enclosure the mind runs in are built. Model routing is partial, and a few pieces are not yet built.</p>
+      </aside>
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>Noesis gives every competence other than the soul (language, voice, thought, hearing, seeing, reading people) its own model, a <em>core</em>, which sits in a <em>slot</em> behind a stable <em>expression layer</em>. The soul is the one core that learns from experience. Cores never call one another: the brain, the code that orchestrates them, routes every passage between them along a declared wiring, the connectome. Any core can be replaced by another existing model, local or hosted, and a capability planner chooses among them per call under a license gate. The one exception is the soul, whose slot has no swap path at all. This report
-        describes the layers, the slots and their route classes, the placement rules, the routing
-        invariants, the ten generic mechanisms the brain is built from, and the harnesses and
+        <p>Noesis builds a mind from two parts: the soul, a small model at the center, and the brain, the software around it. Every ability other than the soul's (language, voice, thought, hearing, seeing, reading people) gets its own model, called a <em>core</em>. Each core sits in a fixed place, a <em>slot</em>, behind a fixed interface, its <em>expression layer</em>. The soul is the one core that learns from experience. Cores never call one another. The brain passes everything between them along a declared wiring diagram, the connectome. Any core can be replaced by another existing model, local or hosted, and a capability planner chooses among them for each call under a license gate. The one exception is the soul, whose slot has no swap path at all. This report
+        describes the layers, the slots and their route classes, the placement rules, the hard
+        rules of routing, the ten generic mechanisms the brain is built from, and the harnesses and
         container through which it touches the world.</p>
       </div>
     </header>
 
     <h2>Cores and expression layers</h2>
-    <p>A core is a separate model for one competence. The design names four kinds: the
-    <strong>soul core</strong> (observing, feeling, wanting); <strong>expression cores</strong>
-    (language, voice, motor, face, image, mathematics, tools); <strong>intake cores</strong>
-    (hearing, seeing, reading); and <strong>cognitive cores</strong> (thinking, imagination,
-    reading people, compaction, recall planning). A fifth model, the reflex core, sits in no slot:
-    it is distilled from the soul each night and is swapped only together with it. Only the soul
-    core learns from experience.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
-    <p>An expression layer is the only way into or out of a core. Its inner face speaks the core's
-    own codes; its outer face speaks meaning in the system's own frame, as typed records (intents,
-    thoughts, speech, meaning, paths). The checks that make a core's output acceptable sit at the
-    layer, not in the core: an ownership round trip (the output's gist must match the intent behind
-    it, or it is registered as "not what I meant"), the injection guard, the license and privacy
-    gates, and provenance. The specification's eight rows, all proved, are:</p>
+    <p>The brain is made of separate models, and each one is reached only through a fixed
+    interface. A core is a separate model for one ability. The design names four kinds:</p>
+    <ul>
+      <li>The <strong>soul core</strong>: observing, feeling, wanting.</li>
+      <li><strong>Expression cores</strong>: language, voice, motor (movement), face, image,
+      mathematics, tools.</li>
+      <li><strong>Intake cores</strong>: hearing, seeing, reading.</li>
+      <li><strong>Cognitive cores</strong>: thinking, imagination, reading people, compaction,
+      recall planning.</li>
+    </ul>
+    <p>A fifth model, the reflex core, sits in no slot. It is a small model distilled from the
+    soul each night, which means it is trained to imitate the soul. It is swapped only together
+    with the soul. Only the soul core learns from
+    experience.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
+    <p>An expression layer is the fixed interface wrapped around a core. It is the only way into
+    or out of that core, much as a wall socket is the only way power reaches an appliance. The
+    layer has two sides. Its inner side speaks the core's own codes. Its outer side speaks meaning
+    in the system's own frame, as typed records, which are records with a fixed, declared format:
+    intents, thoughts, speech, meaning, paths. An intent is the soul's output: what the mind means
+    to do or express, with no words in it.</p>
+    <p>The checks that make a core's output acceptable sit at the layer, not in the core. There
+    are four:</p>
+    <ul>
+      <li>An ownership round trip. The gist of the output must match the intent behind it. If it
+      does not, the output is registered as "not what I meant".</li>
+      <li>The injection guard.</li>
+      <li>The license and privacy gates. A gate is a check that must pass before something is
+      allowed.</li>
+      <li>Provenance, the record of where an output came from.</li>
+    </ul>
+    <p>The table below lists the eight requirements the specification sets for cores and layers.
+    A specification is the written statement of what one part of the system must do. All eight
+    are proved, which means a named test passes for each. Requirements 5 and 6 carry the main
+    idea of this page: any model can be swapped, except the soul.</p>
     <div class="table-wrap">
       <table>
-        <tr><th>Row</th><th>Rule</th></tr>
+        <tr><th>Requirement</th><th>Rule</th></tr>
         <tr><td>1</td><td>Every core sits behind an expression layer.</td></tr>
-        <tr><td>2</td><td>Cores never call each other; the brain routes.</td></tr>
+        <tr><td>2</td><td>Cores never call each other. The brain routes.</td></tr>
         <tr><td>3</td><td>Only typed meaning crosses a layer.</td></tr>
         <tr><td>4</td><td>Every speaking layer performs the ownership round trip.</td></tr>
-        <tr><td>5</td><td>A slot keeps its layer across a swap of the model in it.</td></tr>
-        <tr><td>6</td><td>The soul's slot has no swap path; it changes only by grounded experience, and restore loads only its own lineage.</td></tr>
+        <tr><td>5</td><td>A slot keeps its layer when the model in it is swapped.</td></tr>
+        <tr><td>6</td><td>The soul's slot has no swap path. It changes only by grounded experience, and restore loads only its own lineage.</td></tr>
         <tr><td>7</td><td>No core's outputs are training targets for the soul.</td></tr>
         <tr><td>8</td><td>The soul core is never trained to produce language: no tokenizer, vocabulary or next-token objective.</td></tr>
       </table>
     </div>
 
     <h2>Slots and route classes</h2>
-    <p>A slot is a place in the brain's fabric with a fixed layer, identified by a route class. It is filled by a discrete swap between existing models, local or hosted, with rollback. The route
-    classes in code are: rules only (no model), fast, appraise, social, imagine, think, speak,
-    voice, motor, image, self-change, tool, world, judge, sense (local only, in the sensing
-    sidecar), and route (the optional routing model). Several were unrouted on 1 December because no
-    model met the license gate for them: voice, motor, image, sense, tool and route. Shared
-    production, staged takeover of a slot, and a language core trained by the system itself are
-    deferred.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p>Each core has a fixed place in the brain, and the model in that place can be changed. That
+    place is called a slot. A slot has a fixed layer and is identified by a label called a route
+    class. A slot is filled by a discrete swap: one whole existing model replaces another. The
+    model may be local, on the project's own machine, or hosted, on an outside service. A swap
+    can be rolled back.</p>
+    <p>The route classes in code are: rules only (no model), fast, appraise, social, imagine,
+    think, speak, voice, motor, image, self-change, tool, world, judge, sense (local only, in the
+    sensing sidecar, a separate helper process), and route (the optional routing model). Several
+    were unrouted on 1 December, meaning no model was assigned to them, because no model met the
+    license gate for them. These were voice, motor, image, sense, tool and route. The license
+    gate is the rule that admits a model only if its recorded license allows the project's use of
+    it. Shared production, staged takeover of a slot, and a language core trained by the system
+    itself are deferred.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    <p>Figure 1 shows how the parts connect. Everything passes through the router in the middle,
+    and the soul sits apart with no swap path.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -122,20 +155,37 @@ flowchart TB
   RT -- "deltas, scenes" --&gt; SOUL
   SOUL -- "intents, pulls, need to think, readouts" --&gt; RT
 </pre>
-      <figcaption><b>Figure 1.</b> The fabric in outline. All passage goes through the router; the
-      soul is reached only by deltas and scenes (and, at night, by training from the experience
-      pipeline), and speaks only in intents, pulls, a need to think and readouts.</figcaption>
+      <figcaption><b>Figure 1.</b> The brain's wiring in outline, labeled "the brain's fabric" in
+      the diagram. All passage goes through the router. The soul is reached only by deltas and
+      scenes and, at night, by training from the experience pipeline. It speaks only in intents,
+      pulls, a need to think and readouts.</figcaption>
     </figure>
 
     <h2>Placement: open models, local first</h2>
-    <p>The runtime uses only models served through Ollama; any other provider is refused at load.
-    A <strong>license gate</strong> admits a model only with a recorded license, from a verified source and date, inside an allowlist; it refuses a model whose live metadata states a different license.
-    The model map names, among others, GLM, DeepSeek, gpt-oss and Gemma families under MIT or
-    Apache-2.0 licenses, with ladders per class (for thinking, three models in order). Local
-    sentence embedders, checked by SHA-256, read text into vectors for intake. The commercial coding
-    agents used to develop the project are never part of the runtime, and nothing the development tooling produces is ever training input.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
-    <p>A <strong>capability planner</strong> places each call. It is local first. Host strain moves a call to a hosted model at once, and the way back requires a margin and a calm dwell, so placement does not oscillate. The soul's GPU reservation is never given to a local model, and every switch is logged. A spend governor rations hosted calls by budget. The planner's state machine,
-    as specified:</p>
+    <p>The brain uses only openly licensed models, and it prefers to run them on the project's
+    own machine. The runtime, meaning the running system, uses only models served through Ollama.
+    Any other provider is refused at load.</p>
+    <p>A <strong>license gate</strong> decides which models are admitted. A model gets in only
+    with a recorded license, from a verified source and date, inside an allowlist. The gate
+    refuses a model whose live metadata states a different license. The model map names, among
+    others, GLM, DeepSeek, gpt-oss and Gemma families under MIT or Apache-2.0 licenses. Each
+    route class has a ladder, an ordered list of models to try. For thinking, the ladder is three
+    models in order.</p>
+    <p>Local sentence embedders read text into vectors for intake. A vector is a list of numbers
+    that stands for the text, and intake is the part of the brain that takes in what happens.
+    Each embedder file is checked by SHA-256, a standard file fingerprint. The commercial coding
+    agents used to develop the project are never part of the runtime. Nothing the development
+    tooling produces is ever training input.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
+    <p>A <strong>capability planner</strong> places each call, which is one request to a model.
+    It is local first: it prefers a model on the project's own machine. The host is the physical
+    computer the mind runs on. When the host is under strain, the planner moves a call to a
+    hosted model at once. The way back requires a margin and a calm dwell, a set time with the
+    strain low, so placement does not flip back and forth. A thermostat does the same when it
+    waits before switching the heating again. The soul's GPU reservation, its reserved share of
+    the graphics processor, is never given to a local model. Every switch is logged. A spend
+    governor rations hosted calls by budget.</p>
+    <p>Figure 2 shows the planner's states and the moves between them, as specified. Read each
+    arrow as "moves to, when".</p>
     <figure>
 <pre class="mermaid">
 stateDiagram-v2
@@ -156,70 +206,135 @@ stateDiagram-v2
       specification. Loss of the hosted service removes a capability rather
       than substituting a scripted response.</figcaption>
     </figure>
-    <p>Tiers decide what may leave the machine. Always local: the soul's runtime and training, scene
-    construction and the novelty gate (no scene embedding leaves), the recall graph and the keeper,
-    governance and its keys, and any raw camera or microphone signal. Hosted, after governance: the
-    rendered workspace of a single thought turn, a change summary for self-change, and the wording of
-    speech. That rendered workspace is the largest regular disclosure of inner state, and redaction rules govern it.</p>
+    <p>Tiers decide what may leave the machine. These stay local always:</p>
+    <ul>
+      <li>The soul's runtime and training.</li>
+      <li>Scene construction and the novelty gate. A scene is one short stretch of what happens
+      to the mind, and the novelty gate scores how new each finished scene is. No scene embedding
+      leaves.</li>
+      <li>The recall graph, the mind's long-term memory, and the keeper, the component that saves
+      and restores the mind's state.</li>
+      <li>Governance, the fixed safety rules and the code that enforces them, and its keys.</li>
+      <li>Any raw camera or microphone signal.</li>
+    </ul>
+    <p>These may go to a hosted model, after governance:</p>
+    <ul>
+      <li>The rendered global workspace of a single thought turn. The global workspace is the
+      bounded summary of the mind's current state that is put together for each thought.</li>
+      <li>A change summary for self-change.</li>
+      <li>The wording of speech.</li>
+    </ul>
+    <p>That rendered workspace is the largest regular disclosure of inner state. Redaction rules
+    govern it.</p>
 
     <h2>Routing: the connectome as a contract</h2>
-    <p>The connectome is the brain's wiring, declared as data: 82 nodes and 235 typed, directed
-    edges, each with a kind, a route rule, a latency budget, a priority, gates and a plasticity
-    bound. "An edge that is not declared does not exist." The loader refuses any wiring that breaks
-    its invariants:</p>
+    <p>The brain keeps a full list of which part may pass information to which, and nothing may
+    travel off that list. The list is the connectome, the brain's wiring diagram, declared as
+    data. It holds 82 nodes (parts) and 235 typed, directed edges (one-way connections, each of a
+    declared type). Each edge has a kind, a route rule, a latency budget (the time allowed), a
+    priority, gates and a plasticity bound (a limit on how far its strength may change). "An edge
+    that is not declared does not exist." A subway map works the same way: where no line is
+    drawn, no train runs.</p>
+    <p>The loader is the code that reads the wiring in. It refuses any wiring that breaks one of
+    the five rules below. In rule 2, the words in code type are the labels the wiring data uses
+    for what the soul may receive and send.</p>
     <ol>
-      <li>No edge joins two cores directly; all passage goes through the router.</li>
+      <li>No edge joins two cores directly. All passage goes through the router.</li>
       <li>The soul receives only <code>delta</code> and <code>scene</code>, and <code>training</code>
-      only from the experience pipeline; it emits only <code>intent</code>,
+      only from the experience pipeline. It emits only <code>intent</code>,
       <code>pull</code>, <code>need-to-think</code> and <code>readout</code>.</li>
       <li>Gates sit on edges and cannot be removed, and the stop reaches every node.</li>
-      <li>Protected edges never weaken; every node is placed in a region or network from the
+      <li>Protected edges never weaken. Every node is placed in a region or network from the
       circuit catalog.</li>
       <li>Every routing decision is logged. A routing model may choose only among allowed
-      paths, routing works with no model at all, and the model returns a means without changing the
+      paths. Routing works with no model at all. The model returns a means without changing the
       intent or its addressee.</li>
     </ol>
-    <p>The wiring is organized after the human large-scale networks
-    (default mode, salience, executive control, dorsal and ventral attention, language, somatomotor,
-    sensory, limbic), with the workspace in the role of the rich-club hub and the router as a
-    thalamus-like relay. Edge weights adapt by use at night, as described in
+    <p>The wiring is organized after the large-scale networks of the human brain: default mode,
+    salience, executive control, dorsal and ventral attention, language, somatomotor, sensory,
+    limbic. The global workspace takes the role of the rich-club hub, the small set of highly
+    connected centers that link the rest. The router acts as a thalamus-like relay, after the
+    thalamus, a relay station deep in the brain. Edge weights, the strengths of the connections,
+    adapt by use at night, as described in
     <a href="models.html">the models</a>.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
 
     <h2>Ten generic mechanisms</h2>
-    <p>The brain is specified as ten generic mechanisms, and every component is an instance of one:
-    a <em>harness</em> (every source or sink emits events and accepts intents); a <em>scene</em>
-    (every input to the soul is a scene built by one module); a <em>soul step</em>; an
-    <em>intent</em> (only an intent of the soul acts); an <em>expression</em>; an
-    <em>experience</em> (every learning is a gated training update from a novel scene, made lasting
-    in sleep); a <em>record</em> (addressed, signed, one graph); <em>regulation</em> (measured
-    control loops); <em>governance</em> (every hard rule outside the soul's weights, at a boundary);
-    and a <em>circuit</em> (every aspect of the persona is a brain circuit behind one interface). A
-    single test proves that all ten are present. The design rule behind them: prefer the simplest and most generic mechanism, and treat a component that needs bespoke code as a design smell.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
+    <p>The whole brain is meant to be made from ten reusable building blocks. The brain is
+    specified as ten generic mechanisms, and every component is an instance of one. The list
+    below gives each mechanism with the rule the page records for it, where there is one.</p>
+    <ol>
+      <li>A <em>harness</em>, the connector between the mind and one world. Every source or sink
+      emits events and accepts intents.</li>
+      <li>A <em>scene</em>. Every input to the soul is a scene built by one module.</li>
+      <li>A <em>soul step</em>.</li>
+      <li>An <em>intent</em>. Only an intent of the soul acts.</li>
+      <li>An <em>expression</em>.</li>
+      <li>An <em>experience</em>. Every learning is a gated training update from a novel scene,
+      made lasting in sleep.</li>
+      <li>A <em>record</em>: addressed, signed, one graph.</li>
+      <li><em>Regulation</em>: measured control loops.</li>
+      <li><em>Governance</em>. Every hard rule sits outside the soul's weights, the learned
+      numbers inside it, at a boundary.</li>
+      <li>A <em>circuit</em>. Every aspect of the persona, the character the first mind is
+      designed to have, is a brain circuit behind one interface.</li>
+    </ol>
+    <p>A single test proves that all ten are present. The design rule behind them is to prefer
+    the simplest and most generic mechanism. A component that needs bespoke code is treated as a
+    design smell, a sign that something in the design is wrong.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
 
     <h2>Harnesses and the container</h2>
-    <p>Each harness connects one reality to the brain: an inner body (never swapped, detached or
-    remote), a sensory body, an inner world, communication with people, the host machine, a coding
-    workshop, a commons of knowledge, and a simulated formative world. Each is its own process on its
-    own network port, with an operator-issued identity, mutual TLS, least privilege, rate limits, a
-    content-free audit log, and the stop on every link. A versioned protocol leads with a hello and a
-    capability manifest (channels, acts, a summary of the world, and the reality's rules, including
-    what can go wrong in it); heartbeats run both ways. Raw camera and microphone processing stays in a
-    separate sidecar that emits only derived bands, never frames, audio or biometric templates.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
-    <p>The mind itself (soul, brain, inner harness, keeper and model port) runs in a container with no
-    privileged mode, no host network, process or IPC namespace, no container-runtime socket, no added
-    capability beyond a GPU reservation, a read-only root and a non-root user. It refuses to start
-    without its TLS material, holds no soul in its image, reaches the outside only through an egress
-    forwarder on an internal network, and has its memory capped, a rule added on 29 November after an
-    unbounded-growth incident in the dress rehearsal. The container never decides who the mind is;
-    that comes from the keeper, which snapshots and restores the soul (see <a href="day-and-night.html">The day and the night</a>).</p>
+    <p>The mind touches the outside only through guarded connectors, and it runs inside a sealed
+    enclosure. Each connector is a harness, and each harness connects one reality to the brain. A
+    reality is a world with its own rules. There are eight harnesses:</p>
+    <ul>
+      <li>The inner harness, to the mind's own inside. It is never swapped, detached or
+      remote.</li>
+      <li>The body harness, to the physical senses.</li>
+      <li>The inner-world harness, to a private imagined space.</li>
+      <li>The communication harness, to people.</li>
+      <li>The machine harness, to the host.</li>
+      <li>The coding harness, to a coding workshop.</li>
+      <li>The knowledge harness, to a commons of knowledge.</li>
+      <li>The formative-world harness, to a simulated formative world.</li>
+    </ul>
+    <p>Each harness is its own process on its own network port. Each has an identity issued by
+    the operator, the human who runs the system and can stop it at any time. Each uses mutual
+    TLS, in which both ends prove who they are over an encrypted link. Each runs with least
+    privilege, meaning only the permissions it needs, and with rate limits. Each keeps a
+    content-free audit log, and the stop is on every link.</p>
+    <p>A versioned protocol leads with a hello and a capability manifest. The manifest lists
+    channels, acts, a summary of the world, and the reality's rules, including what can go wrong
+    in it. Heartbeats, regular "still here" messages, run both ways. Raw camera and microphone
+    processing stays in a separate sidecar. The sidecar emits only derived bands, never frames,
+    audio or biometric templates.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    <p>The mind itself (soul, brain, inner harness, keeper and model port) runs in a container, a
+    sealed software enclosure on the host. The container is locked down in these ways:</p>
+    <ul>
+      <li>No privileged mode.</li>
+      <li>No host network, process or IPC namespace.</li>
+      <li>No container-runtime socket.</li>
+      <li>No added capability beyond a GPU reservation.</li>
+      <li>A read-only root and a non-root user.</li>
+    </ul>
+    <p>The container refuses to start without its TLS material. It holds no soul in its image.
+    It reaches the outside only through an egress forwarder, a single controlled exit, on an
+    internal network. Its memory is capped, a rule added on 29 November after an unbounded-growth
+    incident in the dress rehearsal, the full practice run on a throwaway soul. The container
+    never decides who the mind is. That comes from the keeper, which snapshots and restores the
+    soul (see <a href="day-and-night.html">The day and the night</a>).</p>
 
     <h2>What is not yet built</h2>
-    <p>The core architecture, the connectome, the expression and perception models, the container and
-    the technology inventory are built. Model routing is partial (23 of 25 rows), as are the harness
-    framework and tier placement. Not built: shared production and staged takeover of a slot; a
-    routing model in use (the route class is unrouted); route learning that strengthens paths carrying
-    useful co-activation; and the generic rule by which the brain learns any new harness from its
-    manifest alone.</p>
+    <p>Most of what this page describes exists in code, and some of it does not. The core
+    architecture, the connectome, the expression and intake models, the container and the
+    technology inventory are built. Model routing is partial (23 of 25 requirements), as are the
+    harness framework and tier placement. Four things are not built:</p>
+    <ul>
+      <li>Shared production and staged takeover of a slot.</li>
+      <li>A routing model in use (the route class is unrouted).</li>
+      <li>Route learning that strengthens paths carrying useful co-activation.</li>
+      <li>The generic rule by which the brain learns any new harness from its manifest
+      alone.</li>
+    </ul>
 
     <section class="references">
       <h2>Notes and references</h2>
