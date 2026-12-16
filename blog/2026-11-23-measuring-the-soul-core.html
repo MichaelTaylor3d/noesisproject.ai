@@ -129,7 +129,7 @@
 
     <h2>Step 2: does it stay useful?</h2>
     <p>Step 2 asked whether a trained state keeps working over a long run. With one
-    architectural addition (a token shift)<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup>, the trained state learned each
+    architectural addition (a token shift, which lets each step also see the input of the step before)<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup>, the trained state learned each
     stream's rules and stayed useful over 100,000 ticks with no reset. Unit-length keys turned
     out to be required. A key is the label an association is stored under, and unit-length
     means every key is scaled to the same length. A rule was also adopted for measurement.

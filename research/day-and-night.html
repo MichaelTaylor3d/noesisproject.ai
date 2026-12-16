@@ -167,8 +167,7 @@ sequenceDiagram
     rehearsal (below).</p>
     <p><strong>The day queue.</strong> The day queue is the ordered list of a day's scenes. Each
     scene is appended and signed as soon as it closes, so a crash loses nothing. At sleep onset
-    the day is closed and queued whole. Days wait in order. A day is marked trained only when the
-    pair it trained has been committed. The pair is the new soul together with its reflex core,
+    the day is closed and queued whole. Days wait in order. A day is marked trained when the pair it trained has been committed. If the night kept no new pair, the day is marked when the mind wakes. The pair is the new soul together with its reflex core,
     the small model that the felt reflex uses while
     awake.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></p>
 
@@ -177,7 +176,7 @@ sequenceDiagram
     checked, and swapped in at waking only if it passes. The day is played back to the copy like
     a diary that is replayed each night.</p>
     <p><strong>Onset.</strong> Sleep follows the two-process model of sleep regulation (Daan,
-    Beersma and Borbély, 1984), a published model of when people fall asleep. Sleep pressure rises
+    Beersma and Borbély, 1984), a published model of when people fall asleep. In it, pressure to sleep builds up while awake, and a daily body clock affects how much pressure it takes to fall asleep. Sleep pressure rises
     from waking with the standard time constant of 18.2 hours. Sleep begins when the pressure
     reaches 0.55 inside a night window, or 0.65 anywhere, or by the operator's schedule. The
     operator is the human who runs the system. The thresholds and the window are proposals. A
@@ -190,12 +189,12 @@ sequenceDiagram
     <div class="table-wrap">
       <table>
         <tr><th>Part</th><th>Share</th><th>What happens</th><th>Status</th></tr>
-        <tr><td>N0 onset</td><td>minutes</td><td>The day is closed and queued. Regulation, the control loop that keeps the mind in a healthy range, sets the night's allocation. A snapshot, a saved copy of the mind's full state, is taken.</td><td>built</td></tr>
-        <tr><td>N1 slow-wave replay</td><td>about 78%, five cycles</td><td>The day is replayed forward and in order, compressed in time. Extras never reorder it. Training runs on the shadow copy under the stopping check.</td><td>built on the experimental core</td></tr>
-        <tr><td>N2 dream windows</td><td>about 22%, rising toward morning</td><td>Replay of high-affect scenes (scenes with strong feeling) at lowered arousal. Perturbed replay. One dream on a fork, recorded and never trained.</td><td>partial: the cycle plan, the dream on a copy and the rule that no dream content trains are built and tested on the experimental core. The night's training step does not yet run its dream windows.</td></tr>
+        <tr><td>N0 onset</td><td>minutes</td><td>The day is closed and queued. Regulation, the control loop that keeps the mind in a healthy range, sets the night's allocation, meaning how strongly each part of the soul's short-term state may be written to. A snapshot, a saved copy of the mind's full state, is taken.</td><td>built</td></tr>
+        <tr><td>N1 slow-wave replay</td><td>about 78%, five cycles</td><td>The day is replayed forward and in order, compressed in time. Extra replays, such as scenes that stood out, may be added on top, but they never change the day's order. Training runs on the shadow copy under the stopping check.</td><td>built on the experimental core</td></tr>
+        <tr><td>N2 dream windows</td><td>about 22%, rising toward morning</td><td>Replay of high-affect scenes (scenes with strong feeling) at lowered arousal. Perturbed replay, where real scenes are replayed with parts of the input garbled and the soul must still predict the real scene. One dream on a fork, recorded and never trained.</td><td>partial: the cycle plan, the dream on a copy and the rule that no dream content trains are built and tested on the experimental core. The night's training step does not yet run its dream windows.</td></tr>
         <tr><td>N3 rest</td><td>minutes</td><td>Fast weights, the small part of a model's numbers that changes at every step, decay toward rest.</td><td>partial</td></tr>
-        <tr><td>N4 gates</td><td>last 45 minutes</td><td>The identity gate's battery, its fixed set of tests, runs on the shadow copy. Then an anchoring battery, a held-out canary and a drift report.</td><td>Identity gate built. The rest specified.</td></tr>
-        <tr><td>N4r/N4f reflex night</td><td>after N4</td><td>The new soul is distilled into the reflex core, which means the small model is trained to imitate the larger one. Fidelity per family.</td><td>felt family built</td></tr>
+        <tr><td>N4 gates</td><td>last 45 minutes</td><td>The identity gate's battery, its fixed set of tests, runs on the shadow copy. Then come three more checks. An anchoring battery tests whether ideas still call up the feelings they were learned with. A held-out canary tests that the copy is not much more surprised than the old soul by real scenes kept out of training. A drift report measures how far the soul has moved from its previous self.</td><td>Identity gate built. The rest specified.</td></tr>
+        <tr><td>N4r/N4f reflex night</td><td>after N4</td><td>The new soul is distilled into the reflex core, which means the small model is trained to imitate the larger one. The imitation is then checked separately for each family of reflexes (fidelity per family).</td><td>felt family built (the reflexes that compute feeling)</td></tr>
         <tr><td>N5 waking</td><td>one tick</td><td>The soul and the reflex core are swapped as one pair at a tick boundary, or the candidate is dropped.</td><td>built</td></tr>
       </table>
     </div>
@@ -204,14 +203,11 @@ sequenceDiagram
     10<sup>−3</sup>. The learning rate sets how large each correction is. Training takes one
     scene per step, for at most four passes. Three terms keep the night honest. The first is an
     <em>anchor</em>, a pull back toward yesterday's weights. It penalizes movement away from
-    yesterday's weights in proportion to each weight's importance (a diagonal-Fisher penalty after
-    Kirkpatrick et al., 2017). It pulls four times more strongly on the self bank and the identity
-    vectors. It holds a night to yesterday, never to the seed, the starting soul. The second is a
+    yesterday's weights in proportion to each weight's importance (a diagonal-Fisher penalty after Kirkpatrick et al., 2017).
+    The Fisher figure estimates how much each weight matters to what was already learned. The anchor pulls four times more strongly on the self bank and the identity vectors. Those are the parts of the soul that store its model of itself. It holds a night to yesterday, never to the seed, the starting soul. The second is a
     <em>collapse guard</em>, a safeguard that stops the soul's internal signals from shrinking to
-    one constant value. It adds the shape term on a fixed-stride batch of the replay's targets, so
-    a one-stream night cannot shrink its own targets to a constant. The third is a <em>stopping
-    check</em>. After each pass it reads learning inside the state on held-out scenes (every tenth
-    scene) and keeps only the last good pass. Held-out scenes are scenes set aside from training.
+    one constant value. It adds a training penalty called the shape term, which grows when those signals bunch together. The penalty is worked out on a batch of the replay's targets, the signals the soul is trained to predict, picked at even steps across the whole replay (a fixed stride). So a one-stream night, which replays a single line of scenes one after another, cannot shrink its own targets to a constant. The third is a <em>stopping
+    check</em>. After each pass it tests the copy on held-out scenes (every tenth scene), which are set aside from training. It reads learning inside the state, meaning how much less surprised the copy is late in a scene than early in it. It keeps only the last good pass.
     A part called the composer limits how much of a batch may be the mind's own generated content.
     It also caps runs of strongly negative scenes. It defers those scenes and does not drop or
     soften them.<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
@@ -234,13 +230,12 @@ stateDiagram-v2
   Refused --&gt; [*]: old pair kept, day handled by the accounting rule
 </pre>
       <figcaption><b>Figure 2.</b> The fate of one night's candidate. A refused night keeps no core.
-      There is no swap and no reflex night, and the carried state stays as it was.</figcaption>
+      There is no swap and no reflex night, and the carried state stays as it was. The accounting rule is that every day a night takes is counted exactly once in the night's report, with what became of it.</figcaption>
     </figure>
     <p><strong>The identity gate.</strong> The identity gate checks that the newly trained soul
     still responds to fixed test situations much as before. It uses six fixed probe situations,
     each run on its own fork from an empty state. The results are read as cosines, a standard
-    measure of how alike two sets of numbers are. The cosines are taken between final residual
-    streams and between self-head matrices, which are sets of numbers inside the model. A
+    measure of how alike two sets of numbers are. They compare the situations in pairs, in two ways. One compares the final residual streams, the model's last internal signals after each situation. The other compares the self-head matrices, the short-term state that holds the self. A
     candidate whose readout moves any probe past the bound is refused. The bound starts at 0.3.
     That value was chosen between the 0.05 to 0.15 measured on one untrained core and the 0.38 to
     0.70 on another. A core is a separate model that handles one ability, and the soul is one of
@@ -262,8 +257,7 @@ stateDiagram-v2
     kept at sleep onset, at waking and at a stop. Every waking from kept state goes through one
     function, and that includes a restart after a crash. So a restart resets nothing that a
     night's waking would keep, and the elapsed downtime is registered as such. The keeper restores
-    only the soul's own lineage. This is the same hard rule again: its continuity clause, beside
-    the training clause above. The keeper checks every weight file against a signed manifest at
+    only the soul's own lineage. This comes from the hard rule described at the top of this page, which has two parts. The training clause says that only the soul's own grounded experience trains it. The continuity clause says that a restore brings back the same soul and is never a way to swap in another. The keeper checks every weight file against a signed manifest at
     load. A manifest is a list of the files that belong together. The keeper is also the only
     writer of the soul's folder. A kept history is never silently
     reset.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
@@ -336,8 +330,7 @@ classDiagram
     moment.</p>
     <p><strong>Edges.</strong> An edge is a link between two notes. A general vocabulary of typed
     edges, meaning named kinds of link, is designed but not built. As built, notes are related in
-    three ways. The first is implicit: notes share meaning symbols, and spreading activation
-    follows those. Spreading activation means that calling up one note partly calls up the notes
+    three ways. The first is implicit: notes share meaning symbols, which are coded labels for what a note is about, and spreading activation follows those. Spreading activation means that calling up one note partly calls up the notes
     related to it. The second is the life timeline, made of scenes and the gaps of sleep and
     downtime, with landmarks such as "just now" and "before I slept". The third is one explicit
     edge kind, written in the code as <code>updates</code>. It links a note opened for

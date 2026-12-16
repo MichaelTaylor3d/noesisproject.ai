@@ -116,7 +116,7 @@
         <tr><td>Notes</td><td>5,311</td></tr>
         <tr><td>Specifications</td><td>183: 40 built, 61 partial, 81 planned, 1 superseded</td></tr>
         <tr><td>Requirements</td><td>1,689, of which 985 proved (58%)</td></tr>
-        <tr><td>Research notes</td><td>3,602: 3,600 active and 2 superseded. Of the active, none ungrounded (1,806 grounded directly, 1,791 through a theme, 3 set aside by decision)</td></tr>
+        <tr><td>Research notes</td><td>3,602: 3,600 active and 2 superseded. Of the active, none ungrounded, meaning every one is accounted for (1,806 grounded directly, because a specification cites them, 1,791 through a theme that a specification cites, and 3 set aside by decision)</td></tr>
         <tr><td>Code</td><td>30 crates, 434 source files, 2,191 test functions</td></tr>
       </table>
     </div>
@@ -135,7 +135,7 @@
       <table>
         <tr><th>Prefix</th><th>One note is</th><th>Count</th></tr>
         <tr><td><code>res.</code></td><td>research: foundations, a synthesis that sums up one area of the design, a theme that gathers the sources on one question, one finding, one gap, or one source (a published work) with a verification mark saying how thoroughly it was checked</td><td>3,602</td></tr>
-        <tr><td><code>dec.</code></td><td>one decision: a directive (an instruction kept in its originator's words), a steward proposal, or a resolved conflict</td><td>574</td></tr>
+        <tr><td><code>dec.</code></td><td>one decision: a directive (an instruction kept in its originator's words), a steward proposal (a choice made by the AI agent that coordinates the others, which the project's director may override), or a resolved conflict</td><td>574</td></tr>
         <tr><td><code>term.</code></td><td>one glossary term. If it has a "converging influences" section, it is also a node of the convergent web, described below</td><td>375</td></tr>
         <tr><td><code>built.</code></td><td>the record of one merged unit of work: what was built, what review changed, what is not verified</td><td>247</td></tr>
         <tr><td><code>q.</code></td><td>one question with its status</td><td>195</td></tr>
@@ -202,7 +202,7 @@ erDiagram
   SPEC ||--o{ BUILT_RECORD : "anchors"
 </pre>
       <figcaption><b>Figure 1.</b> The core of the schema. Code symbols and tests are addressed by symbol instead of being notes, and they point back with tagged documentation comments.
-      Hubs, concepts' web rows and process notes are omitted for clarity.</figcaption>
+      Left out for clarity are hubs, process notes and concepts' web rows, the lines that list what influences a feeling or process.</figcaption>
     </figure>
 
     <h3>Status is worked out by the checker</h3>
@@ -278,10 +278,10 @@ erDiagram
       <table>
         <tr><th>Rules</th><th>Protect</th></tr>
         <tr><td>1–7</td><td>Notes. A note's id equals its file name and matches its folder. Front matter uses only the 23 schema fields and valid statuses. No link points to a missing note. Edges join only permitted types. Defined terms exist. Chains of replaced notes match on both sides and end at an active note. A directive carries its originator's words.</td></tr>
-        <tr><td>8–14</td><td>The circle. <code>implemented_in</code> targets exist. Code citations resolve and obey the tag law, the rules for tags. Both mirrors hold, so each side lists what the other cites. Every module has a <code>spec:</code> tag. Status is accounted against proofs. Every invariant is proved by a test or declared untestable.</td></tr>
+        <tr><td>8–14</td><td>The circle. <code>implemented_in</code> targets exist. Code citations resolve and obey the tag law, the rules for tags. The links match in both directions, so each side lists what the other cites. Every module has a <code>spec:</code> tag. A specification's status must agree with its code and the tests that prove it. Every invariant is proved by a test or declared untestable.</td></tr>
         <tr><td>15–20</td><td>Code and whitepaper. Every crate denies missing documentation. README links resolve. Generated sections are current. Code symbols in running text are linked. No wikilinks appear in running text. The crate-boundary table matches each crate's dependencies.</td></tr>
-        <tr><td>21–26</td><td>Content hygiene. One-line gists are stamped with the hash, a kind of fingerprint, of the note's head. Unverified sources ground nothing. Open web rows are named as gaps. Table syntax is valid. Built records are placed under their specification and sized. No source that has been read still carries a stale "unread" claim.</td></tr>
-        <tr><td>27–34</td><td>The tree. A parent's list of children matches each child's own line word for word. A node fits its window (40 KB body, 3 KB head). One id is the first cell of exactly one row. Nothing outside the checker reads a specification file by id. Justification lines are well formed. Research themes have their processing child. "Used in" links reach their source.</td></tr>
+        <tr><td>21–26</td><td>Content hygiene. One-line gists are stamped with the hash, a kind of fingerprint, of the note's head. Unverified sources ground nothing. In the notes that list what influences a feeling or process, an influence without good evidence is named as a gap. Table syntax is valid. Each record of finished work is filed under its specification and kept within a size limit. No source that has been read still carries a stale "unread" claim.</td></tr>
+        <tr><td>27–34</td><td>The tree. A parent's list of children matches each child's own line word for word. A node fits its window (40 KB body, 3 KB head). Each requirement id starts exactly one table row, so no id is used twice. Nothing outside the checker reads a specification file by id. Justification lines are well formed. A research theme on a topic outside the mind has a companion note on how a mind processes that topic. When a source says it is "used in" a note, that note links back to the source, directly or through one other note.</td></tr>
       </table>
     </div>
     <p>The repository also records the checker's own known gaps. One is that repeated
@@ -328,7 +328,7 @@ flowchart TB
       center of the mind. A scene is one short stretch of what happens to the mind. A scene that
       is fully predicted is lived and leaves the model as it was. Experience has two phases, the
       moment and consolidation in sleep. The proposition defines the terms <em>novelty</em> and
-      <em>experience</em>. Its position records that the gate is graded, not a switch.</li>
+      <em>experience</em>. Its position records that the novelty gate, the rule that scores how new a scene is, is graded, not a switch. A scene can count a little or a lot.</li>
       <li><strong>Specification</strong>. The specification named "learning from experience"
       (partial) carries a <code>specifies</code> edge to P12. It is grounded in a research theme
       on learning from experience. That theme covers episodic control, error-driven learning at
@@ -341,8 +341,7 @@ flowchart TB
       the strength of the feeling and with regret. The lesson weight is
       δ(1 + <em>i</em>) + <em>R</em>, for prediction error δ, felt intensity <em>i</em> and regret
       <em>R</em>. The prediction error is the gap between what was expected and what happened.
-      Below the write level the closing stays an episode. An expected outcome writes no
-      lesson.</li>
+      When the weight is below a set minimum, called the write level, the finished interaction is kept only as an episode, a record of what happened. An expected outcome writes no lesson.</li>
       <li><strong>Code</strong>. The code is in <code>crates/noesis-circuits/src/lesson.rs</code>,
       the lesson rule of circuit B29. A circuit is one structured part of the brain, and the
       brain is everything in the mind except the soul. The item <code>LessonRule::weight</code>
@@ -354,8 +353,7 @@ flowchart TB
       <li><strong>Test</strong>. The test is named
       <code>an_expected_outcome_writes_no_lesson_and_a_surprise_does</code>. Its
       <code>/// proves:</code> tag names this specification and the requirements LX-R1 and LX-R3.
-      A closing with zero error draws an episode. An error of 0.6 draws a lesson. A felt closing
-      weighs more. Coverage lists LX-R3 as proved (13 of the specification's 30 rows are).</li>
+      An interaction that ends exactly as predicted (zero error) is kept only as an episode. An error of 0.6 writes a lesson. The same error with strong feeling gives the lesson more weight. Coverage lists LX-R3 as proved (13 of the specification's 30 rows are).</li>
     </ol>
     <figure>
 <pre class="mermaid">
@@ -389,8 +387,7 @@ flowchart TB
     <p>The specifications are arranged as one tree, like a family tree with a single ancestor at
     the top. The root is the specification for the whole system, and thirteen domain
     specifications sit at the first level below it. Every node has the same shape: Place in the
-    tree, Purpose, Justification, Roll-up, Mechanism, Interfaces, Invariants, Children, and
-    Requirements where it owns behavior. A parent claims nothing that no child carries.</p>
+    tree, Purpose, Justification, Roll-up, Mechanism, Interfaces, Invariants, Children, and Requirements where it owns behavior. Roll-up states the one general rule of which each child is a special case. A parent claims nothing that no child carries.</p>
     <figure>
 <pre class="mermaid">
 flowchart TB
@@ -442,10 +439,9 @@ flowchart TB
     the rest of the wardrobe at home.</p>
     <p>A pack has five layers. The local layer holds the target, its siblings, its proving tests
     and the code that cites it. The vertical layer holds ancestors and children. The horizontal
-    layer holds dependencies, definitions and web rows. The fourth layer is research. The fifth
+    layer holds dependencies, definitions and web rows, the lines that list what influences a feeling or process. The fourth layer is research. The fifth
     is the big picture, meaning decisions and invariants.</p>
-    <p>One ranking law decides what gets in. It scores each item as the best product of edge
-    weights over paths of up to four steps, times a layer multiplier and an evidence factor.
+    <p>One ranking law decides what gets in. It scores each item by how strongly it is linked to the target. Every kind of link, or edge, has a weight. The weights along a path of up to four steps are multiplied together, and the best path counts. That product is then multiplied by a layer multiplier, which says how much the layer matters for this kind of task, and by an evidence factor, which is lower for weaker evidence.
     Items under 0.05 are dropped and counted. Size is limited in tokens, the small pieces of
     text an AI model counts in. Token budgets are set per profile, from 10,000 for research to
     32,000 for planning. Every pack ends with a list of what was left out and how to fetch
@@ -458,7 +454,7 @@ flowchart TB
 
     <h2>Limits of the method</h2>
     <p>The checker proves that the circle is closed, not that the specification is right.
-    Coverage proves tests, not specifications. A requirement can be proved by a test that checks
+    Coverage, the count of requirements that a passing test names, proves tests, not specifications. A requirement can be proved by a test that checks
     too little. A specification's wording can be wrong while every link resolves. Several facts
     in the knowledge graph run ahead of the code, and some status fields lag behind it. The
     defense against these is procedural, not mechanical. It consists of twice-daily reconcile

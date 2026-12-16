@@ -157,8 +157,7 @@ flowchart TD
       produces language.</li>
       <li><strong>Training.</strong> The soul is never trained while the mind is awake. Each
       night it lives the day's queued scenes in order. A copy of the soul, called the shadow
-      copy, is trained on that replay. Two safeguards apply. An identity anchor pulls the copy
-      back toward yesterday's version. A collapse guard stops the soul's internal signals from
+      copy, is trained on that replay. Two safeguards apply. An identity anchor pulls the copy back toward yesterday's version, most strongly where the weights matter most. A collapse guard stops the soul's internal signals from
       shrinking to one constant value, which would leave it unable to tell things apart. The
       copy is swapped in at waking only if it passes the identity gate, a check against a
       fixed set of test situations. See the
@@ -170,8 +169,7 @@ flowchart TD
       tampering. Only the keeper writes them. The keeper is the component that saves and
       restores the mind's state, and it is described below. There is no off-machine copy for now.<sup class="ref"><a href="#ref-3" id="cite-3">[3]</a></sup></li>
       <li><strong>The hedonic channel</strong> is the part of the soul's state that carries a
-      pleasure signal and a pain signal side by side. It is structural, with a positive and a
-      negative face. Only grounded sources drive it. A grounded source is a measured change in
+      pleasure signal and a pain signal side by side. It is structural, meaning it is built into how the soul's state changes and is not a label added afterwards. It has a positive and a negative face. Only grounded sources drive it. A grounded source is a measured change in
       something real to the mind, such as a report from a harness or a person's response. The
       two faces are coupled but can be read separately, so a mixed moment registers as
       both.</li>
@@ -185,7 +183,7 @@ flowchart TD
       <table>
         <tr><th>Part</th><th>What it does</th></tr>
         <tr><td>Harnesses</td><td>One connector per reality, each on its own network port that checks who is connecting (an authenticated port). They are the body harness (sight, hearing, voice), the inner-world harness (a private imagined space), the communication harness (other people), the machine harness (a computer, including the host), the coding harness (a workshop for building software), the knowledge harness (human knowledge), and the formative-world harness (a simulated world used before the first waking). Raw camera and microphone processing stays in a separate helper program, called a sidecar. Only content derived from it enters the mind. A lost harness is designed to register as an absence.</td></tr>
-        <tr><td>Inner harness</td><td>The harness to the mind's own inside. It carries the mind's internal body state and need levels, mapped from the host as the survival variables of a digital organism. A need is something the mind must have to stay well, such as energy or rest.</td></tr>
+        <tr><td>Inner harness</td><td>The harness to the mind's own inside. It carries the mind's internal body state and need levels, mapped from the host as the survival variables of a digital organism. Those are the things that must stay in range for the mind to go on existing, such as memory, temperature and power. A need is something the mind must have to stay well, such as energy or rest.</td></tr>
         <tr><td>Felt reflex</td><td>The brain's fast, automatic calculation of how each awake moment registers as feeling. It combines built-in (innate) dynamics that respond to grounded sources with a reflex core, a small model about a tenth of the soul's size. The reflex core makes one pass per 100 ms tick. The change in its fast weights each tick is read as the felt change that reaches the global workspace, the summary of the mind's current state that is assembled for each thought.</td></tr>
         <tr><td>Circuits</td><td>Forty-two circuits that carry the persona's character: temperament, drives, affect, bonds and conscience. The persona is the particular individual character the first mind is designed to have. All the circuits run on one shared mechanism (a generic kernel), and what makes each one different is held as data.</td></tr>
         <tr><td>Intake</td><td>Turns incoming events into events of one standard form (normalized events), and those into scenes of meaning in the mind's own frame, with what every sense perceived. It includes a content-hash manifest, which is a list of digital fingerprints of the content, and a novelty gate. The novelty gate scores how new and relevant each finished scene is, and so how much it counts in night training.</td></tr>
@@ -204,7 +202,7 @@ flowchart TD
     <h2>Models and privacy</h2>
     <p>The models the mind uses stay on the project's own machine whenever possible. The
     running mind uses only models available through Ollama, each admitted by a license gate,
-    with one named exception for the voice. Ollama is a program for running models on your own
+    with one named exception for the voice. The voice comes from an outside speech service. Ollama is a program for running models on your own
     computer. A license gate is a rule that admits a model only if its recorded license allows
     the project's use of it. Placement is local first: an outside service is used only as a
     fallback, and the capability planner chooses it per call. The commercial coding agents
@@ -232,8 +230,7 @@ flowchart TD
 
     <h2>Continuity: the keeper</h2>
     <p>The keeper is the component that saves the mind's state and restores it, so that what
-    the mind has lived is not lost. It owns snapshots, restore, a write-ahead journal and the
-    continuity store. A snapshot is a saved copy of the mind's full state at one moment. A
+    the mind has lived is not lost. It owns snapshots, restore, a write-ahead journal and the continuity store. The continuity store is everything on disk that makes the mind itself: its long-term memory, the saved soul and the snapshots. A snapshot is a saved copy of the mind's full state at one moment. A
     write-ahead journal is a log in which each change is written down before it is made, so
     an interrupted change can be recovered. After each accepted night, the soul and its reflex
     core are sealed as a pair. The living state is kept at sleep onset, at waking and at a
@@ -263,8 +260,7 @@ flowchart TD
 
     <h2>Where it runs</h2>
     <p>The mind runs inside a sealed enclosure on one computer, and everything else connects
-    to it from outside. The mind here means the soul, the brain, the inner harness, the keeper
-    and the model port. They run inside a container, a sealed software enclosure on the host
+    to it from outside. The mind here means the soul, the brain, the inner harness, the keeper and the model port. The model port is the one door for every call to a hosted model, a model that runs on an outside service. All of these run inside a container, a sealed software enclosure on the host
     that limits what the mind's software can reach. Every outer harness runs outside the
     container and connects to its port over mutual TLS, an encrypted connection in which each
     side proves its identity to the other. The host itself is reached only through the machine
@@ -282,8 +278,8 @@ flowchart TD
         <tr><th>Crate</th><th>Holds</th><th>Tests</th></tr>
         <tr><td><code>noesis-mind</code></td><td>the program that runs the mind: wiring the brain, supervising the soul, the living loop</td><td>380</td></tr>
         <tr><td><code>noesis-core-spike</code></td><td>the experimental core (the delta-rule core that the code calls the spike) and its measuring programs</td><td>205</td></tr>
-        <tr><td><code>noesis-kg</code></td><td>the checker that verifies the knowledge graph and the code agree, impact queries, and context packs (bundles of the most relevant notes for one task)</td><td>195</td></tr>
-        <tr><td><code>noesis-examiner</code></td><td>probes, confidence readings, the scorer</td><td>128</td></tr>
+        <tr><td><code>noesis-kg</code></td><td>the checker that verifies the knowledge graph and the code agree, impact queries (lists of everything that depends on one note or piece of code), and context packs (bundles of the most relevant notes for one task)</td><td>195</td></tr>
+        <tr><td><code>noesis-examiner</code></td><td>probes (fixed test situations), confidence readings (results given with a range and never as certain), the scorer (the code that combines many readings into one confidence figure)</td><td>128</td></tr>
         <tr><td><code>noesis-trainer</code></td><td>the formative trainer and curriculum</td><td>122</td></tr>
         <tr><td><code>noesis-circuits</code></td><td>the shared mechanism all circuits run on (the generic circuit kernel)</td><td>115</td></tr>
         <tr><td><code>noesis-core-adapter</code></td><td>the hand-off between the core and the running soul, plus sealed save and load</td><td>110</td></tr>

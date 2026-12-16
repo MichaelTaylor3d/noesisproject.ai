@@ -67,8 +67,7 @@
           <li>The runtime knowledge graph is what the running system knows about its owner's
           world. Every fact in it is a claim with a named source, and no fact is deleted. It
           is partial, meaning only some of it is built.</li>
-          <li>Recall is the planned way to search that knowledge. It is specified but not
-          built.</li>
+          <li>Recall is the way to search that knowledge. It is partly built as of 15 December 2026.</li>
           <li>Pairing is how two devices come to trust each other. Both pairing methods are
           built and proved by tests.</li>
         </ul>
@@ -82,8 +81,7 @@
         <em>runtime</em> knowledge graph. In it the unit of knowledge is a sourced claim, the
         claim's confidence is computed by programs, and no fact is ever deleted. The third is
         its two pairing protocols, with the security model around them. Both pairing protocols
-        are built and proved by tests. The runtime graph is partial. Its unified recall is
-        specified but not built.</p>
+        are built and proved by tests. The runtime graph is partial. Its unified recall is partly built as of 15 December 2026.</p>
       </div>
     </header>
 
@@ -147,7 +145,7 @@ flowchart TB
         <tr><th>Note type</th><th>One note is</th><th>Count</th></tr>
         <tr><td>research</td><td>a research source, finding, gap, theme or synthesis, with a verification mark that says how thoroughly it was checked</td><td>1,027</td></tr>
         <tr><td>built record</td><td>the record of one built unit: what it is, the decisions taken, what is and is not verified</td><td>748</td></tr>
-        <tr><td>decision</td><td>an owner directive or a steward proposal</td><td>236</td></tr>
+        <tr><td>decision</td><td>an owner directive or a steward proposal, a choice made by the coordinating AI agent that the owner may override</td><td>236</td></tr>
         <tr><td>specification</td><td>one node of the specification tree, with numbered requirements</td><td>191</td></tr>
         <tr><td>term</td><td>one glossary term</td><td>76</td></tr>
         <tr><td>process</td><td>a workflow or audit record</td><td>67</td></tr>
@@ -166,13 +164,11 @@ flowchart TB
       <li><strong>Replaced.</strong> Noesis's several decision families became two: owner
       directives and steward proposals. The Rust-only citation forms became one tag grammar
       that reads comments in five languages. Rust is the programming language Noesis is
-      written in. The emergent-properties hub became <em>quality goals</em>.</li>
+      written in. Noesis's emergent-properties hub, a note on abilities expected to arise from the parts working together, became <em>quality goals</em>, a note on what the whole system aims at.</li>
       <li><strong>Dropped as specific to a mind.</strong> Propositions, the convergent web,
       context packs and the credence report. In Noesis a proposition is a core statement
-      about how a mind works, and a context pack is a bounded bundle of the most relevant
-      notes for one task.</li>
-      <li><strong>Added.</strong> Records of built units, a guarded kind for personal seed
-      data, and an id law for many agents working at once.</li>
+      about how a mind works, and a context pack is a bounded bundle of the most relevant notes for one task. The convergent web is the set of notes that list everything influencing each feeling or process. The credence report gives confidence figures for claims about the mind.</li>
+      <li><strong>Added.</strong> Records of built units, a guarded kind of note for the owner's personal data, with checks that keep that data there, and an id law. The id law gives each machine its own range of ids, so many agents working at once never use the same one.</li>
     </ul>
     <p>The checker has 46 numbered rules and 365 tests of its own.</p>
 
@@ -181,8 +177,7 @@ flowchart TB
     the design knowledge graph: it is the knowledge the running system keeps about its owner's world.
     The project calls it the connectome. It is a family of graphs under one root folder on the
     home computer. The graphs share one id space, so an id means one thing across all of
-    them. Each graph owns its id prefixes. A page's level is derived from its graph and its
-    type, and is never stored.</p>
+    them. Each graph owns its id prefixes. A page's level, its place in the hierarchy, is worked out from its graph and its type, and is never stored.</p>
     <p>The table lists each graph in the family, what it holds and its status.</p>
     <div class="table-wrap">
       <table>
@@ -261,9 +256,8 @@ erDiagram
     conflict is shown side by side: the system may say "newer" or "from a more exact source,"
     never "correct".<sup class="ref"><a href="#ref-4" id="cite-4">[4]</a></sup></p>
 
-    <h2>Recall (specified, not built)</h2>
-    <p>Recall is the single way to search everything the system holds, and it exists as a
-    specification only. The unified recall has one entry point that returns a single cited
+    <h2>Recall (partly built)</h2>
+    <p>Recall is the single way to search everything the system holds, and as of 15 December 2026 it is partly built. The unified recall has one entry point that returns a single cited
     brief. Access rules are applied before ranking. Seven channels, which are seven different
     ways of searching, each return at most 200 ranked addresses:</p>
     <ul>
@@ -280,8 +274,7 @@ erDiagram
     </ul>
     <p>The seven lists then have to become one. The formula below does that and gives each
     item <em>u</em> its final score. An item scores more the nearer the top it sits in each
-    channel's list. Each channel has its own weight, and the sum is multiplied by the item's
-    trust value. The lists are fused by
+    channel's list. Each channel has its own weight, and the sum is multiplied by the item's trust value, <em>trust</em>(u), which is lower for facts that are uncertain or out of date. The lists are fused by
     reciprocal rank,<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
     <p style="text-align:center"><em>score</em>(u) = <em>trust</em>(u) · Σ<sub>c</sub> <em>w</em><sub>c</sub> / (60 + <em>rank</em><sub>c</sub>(u)),</p>
     <p>with exact-address hits placed first, then diversified (maximal marginal relevance, MMR, λ = 0.7, at most three per
@@ -290,12 +283,11 @@ erDiagram
     <p>An effort ladder sets how much work a question gets. It escalates from E0 (no model,
     50 ms at p95) to E4 (a background map-reduce, 120 s). Here p95 means the time that 95 of
     every 100 requests stay within. A map-reduce splits a large job into pieces and then
-    combines the answers. The ladder escalates only when a judge rules the brief insufficient
-    and the caller allows it.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    combines the answers. The ladder escalates only when a judge rules the brief insufficient and the caller allows it. The judge checks whether the evidence found covers every part of the question. It is a fixed rule at the lower levels and a model, with a rule as backup, above them.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
     <p>Model-written words may appear only on summary, reason and gap lines. Content lines
     are copied from the graph. A stage is kept only if it gains 0.03 nDCG@10 at equal cost on
     a held-out set. nDCG@10 is a standard score for the quality of the top ten results, and a
-    held-out set is test data kept aside from tuning. None of this is built yet.</p>
+    held-out set is test data kept aside from tuning. As of 15 December 2026 part of this is built, and the rest is specified only.</p>
     <p>The dense channel is switched off on the daemon. The daemon is restricted to one hosted
     model service, meaning models run by an outside provider, and that service offers no embedding
     model. An embedding model turns text into the vectors that the dense channel compares.
@@ -313,8 +305,7 @@ flowchart TB
   J -- yes --&gt; B["one cited brief&lt;br/&gt;content copied from the graph"]
   J -- "no, caller allows" --&gt; E["escalate E0 → E4"] --&gt; A
 </pre>
-      <figcaption><b>Figure 3.</b> The specified recall pipeline. Planned: no part of it is
-      built on the daemon at the time of writing.</figcaption>
+      <figcaption><b>Figure 3.</b> The recall pipeline as specified. Part of it is built as of 15 December 2026.</figcaption>
     </figure>
 
     <h2>Pairing and the security model</h2>
@@ -455,7 +446,7 @@ sequenceDiagram
     <ul>
       <li>whether full-text search is present in the shipped encrypted-SQLite build</li>
       <li>latency and memory at 20,000 items</li>
-      <li>recall and precision at eight of the fused ranker with and without a model, and
+      <li>recall and precision at eight of the fused ranker with and without a model (how many of the right items appear in its first eight results, and how many of those eight are right), and
       whether a second graph hop helps</li>
       <li>whether the hosted service offers an embedding model</li>
       <li>the scale targets of the connectome</li>

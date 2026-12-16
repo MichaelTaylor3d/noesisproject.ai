@@ -86,8 +86,7 @@
     experience.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup></p>
     <p>An expression layer is the fixed interface wrapped around a core. It is the only way into
     or out of that core, much as a wall socket is the only way power reaches an appliance. The
-    layer has two sides. Its inner side speaks the core's own codes. Its outer side speaks meaning
-    in the system's own frame, as typed records, which are records with a fixed, declared format:
+    layer has two sides. Its inner side speaks the core's own codes. Its outer side speaks meaning as seen from the mind's own point of view, as typed records, which are records with a fixed, declared format:
     intents, thoughts, speech, meaning, paths. An intent is the soul's output: what the mind means
     to do or express, with no words in it.</p>
     <p>The checks that make a core's output acceptable sit at the layer, not in the core. There
@@ -112,7 +111,7 @@
         <tr><td>3</td><td>Only typed meaning crosses a layer.</td></tr>
         <tr><td>4</td><td>Every speaking layer performs the ownership round trip.</td></tr>
         <tr><td>5</td><td>A slot keeps its layer when the model in it is swapped.</td></tr>
-        <tr><td>6</td><td>The soul's slot has no swap path. It changes only by grounded experience, and restore loads only its own lineage.</td></tr>
+        <tr><td>6</td><td>The soul's slot has no swap path. It changes only by grounded experience, meaning real events the mind has lived. Restoring from a save loads only its own lineage, meaning saved versions of that same soul.</td></tr>
         <tr><td>7</td><td>No core's outputs are training targets for the soul.</td></tr>
         <tr><td>8</td><td>The soul core is never trained to produce language: no tokenizer, vocabulary or next-token objective.</td></tr>
       </table>
@@ -130,8 +129,7 @@
     were unrouted on 1 December, meaning no model was assigned to them, because no model met the
     license gate for them. These were voice, motor, image, sense, tool and route. The license
     gate is the rule that admits a model only if its recorded license allows the project's use of
-    it. Shared production, staged takeover of a slot, and a language core trained by the system
-    itself are deferred.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
+    it. Three ideas are deferred. One is shared production, where a core trained by the system makes a draft and an outside model refines it. Another is staged takeover of a slot, where such a core replaces the outside model step by step. The third is a language core trained by the system itself.<sup class="ref"><a href="#ref-2" id="cite-2">[2]</a></sup></p>
     <p>Figure 1 shows how the parts connect. Everything passes through the router in the middle,
     and the soul sits apart with no swap path.</p>
     <figure>
@@ -248,8 +246,7 @@ stateDiagram-v2
       <li>Protected edges never weaken. Every node is placed in a region or network from the
       circuit catalog.</li>
       <li>Every routing decision is logged. A routing model may choose only among allowed
-      paths. Routing works with no model at all. The model returns a means without changing the
-      intent or its addressee.</li>
+      paths. Routing works with no model at all. The model may suggest how an intent is carried out. It cannot change the intent or who it is addressed to.</li>
     </ol>
     <p>The wiring is organized after the large-scale networks of the human brain: default mode,
     salience, executive control, dorsal and ventral attention, language, somatomotor, sensory,
@@ -272,7 +269,7 @@ stateDiagram-v2
       <li>An <em>expression</em>.</li>
       <li>An <em>experience</em>. Every learning is a gated training update from a novel scene,
       made lasting in sleep.</li>
-      <li>A <em>record</em>: addressed, signed, one graph.</li>
+      <li>A <em>record</em>. Everything stored has an address to find it by and a signature that shows tampering, and it is all kept in one graph.</li>
       <li><em>Regulation</em>: measured control loops.</li>
       <li><em>Governance</em>. Every hard rule sits outside the soul's weights, the learned
       numbers inside it, at a boundary.</li>
@@ -306,8 +303,7 @@ stateDiagram-v2
     <p>A versioned protocol leads with a hello and a capability manifest. The manifest lists
     channels, acts, a summary of the world, and the reality's rules, including what can go wrong
     in it. Heartbeats, regular "still here" messages, run both ways. Raw camera and microphone
-    processing stays in a separate sidecar. The sidecar emits only derived bands, never frames,
-    audio or biometric templates.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
+    processing stays in a separate sidecar. The sidecar emits only derived bands, which are processed readings such as brightness, pitch and loudness. It never emits frames, audio or biometric templates.<sup class="ref"><a href="#ref-6" id="cite-6">[6]</a></sup></p>
     <p>The mind itself (soul, brain, inner harness, keeper and model port) runs in a container, a
     sealed software enclosure on the host. The container is locked down in these ways:</p>
     <ul>
@@ -332,7 +328,7 @@ stateDiagram-v2
     <ul>
       <li>Shared production and staged takeover of a slot.</li>
       <li>A routing model in use (the route class is unrouted).</li>
-      <li>Route learning that strengthens paths carrying useful co-activation.</li>
+      <li>Route learning that strengthens paths carrying useful co-activation. These are paths whose two ends were active together when an act served something the mind cares about.</li>
       <li>The generic rule by which the brain learns any new harness from its manifest
       alone.</li>
     </ul>

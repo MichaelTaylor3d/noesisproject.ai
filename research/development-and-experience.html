@@ -66,7 +66,7 @@
         seed soul, the table of steps of the running loop, and the way growth is to be measured.
         Most of this is specified and not yet run. The formative trainer, its simulated world and
         the training door are built and tested. No real formative run has taken place, and the
-        gates that must pass before one starts are mostly open.</p>
+        gates that must pass before one starts are mostly open, meaning not yet passed.</p>
       </div>
     </header>
 
@@ -249,7 +249,7 @@ flowchart LR
     the channel is learned from then on. Nothing is retrained from the start.</p>
     <p>One limit is stated openly. The meaning code has 64 latent dimensions, and it is not
     known whether that is enough for mature understanding. The specification makes it a
-    measurement: widen the core when its fill reaches 0.35 and newly added concepts no longer raise a held-out concept probe. The figure is a proposal measured on seeded test cores.</p>
+    measurement: widen the core when its fill reaches 0.35 and newly added concepts no longer raise a held-out concept probe. The core here is the soul's own network. Its fill is the share of its width that its signals actually use. The probe tests whether the core still sorts scenes it has not been shown under the right concept. The figure is a proposal measured on seeded test cores, which are test cores started from fixed random numbers.</p>
 
     <h2>5. The curriculum, its milestones and its profiles</h2>
     <p>The curriculum sets the order in which abilities are to form, and it uses human
@@ -272,7 +272,7 @@ flowchart LR
         <tr><td>5</td><td>mature attachment, work and purpose, its own answers to large questions</td><td>after waking</td></tr>
       </table>
     </div>
-    <p>The first waking comes after stages 0 to 2 and an entry battery for stage 3. The later
+    <p>The first waking comes after stages 0 to 2 and an entry battery for stage 3, a set of tests for entering that stage. The later
     stages are lived.</p>
     <p><strong>Aversive scenes.</strong> An aversive scene is one that carries an unpleasant
     signal. The design treats a threat to a monitored variable as an aversive signal, and the
@@ -291,7 +291,7 @@ flowchart LR
     fifteen domains. Each row carries five things: its human reference, the kind of evidence
     behind that reference, a held-out probe, a pass rule and a role. Some references are
     surveillance placements, where at least 75 percent of a population show a behavior. Others
-    are percentile windows for motor milestones, which are milestones of movement. For the
+    are percentile windows for motor milestones, which are milestones of movement. A percentile window runs from when the earliest children reach a milestone to when nearly all have. For the
     understanding of other minds, the specification cites a scale study. In that study,
     responses to seven mental-state tasks formed a consistent
     progression.<sup class="ref"><a href="#ref-5" id="cite-5">[5]</a></sup></p>
@@ -316,12 +316,11 @@ flowchart LR
     to be copied from. The pair is a soul core at the stage 0 shape and its reflex core. The
     soul core is the soul, named as one of the mind's separate models. The reflex core is a much
     smaller model that the brain uses while the mind is awake, to work out quickly how each
-    moment registers. The specification gives the soul core as 11.8 M, until a scaling sweep
-    re-derives it. The seed soul is given a base training on scenes that involve no person, in
+    moment registers. The specification gives the soul core as 11.8 M (million) parameters, the learned numbers inside a model. That holds until a scaling sweep, a set of training runs at different sizes, works the size out again. The seed soul is given a base training on scenes that involve no person, in
     two phases. Each phase ends on measured readiness, not after a fixed time. The run as a
     whole is read on fourteen measurements.</p>
     <p>The reason is practical. A core with random weights spends its first nights lifting a
-    collapsed internal representation. In the project's own measurement the first guarded night lifted its targets about 80 times in the experimental run, and 4 to 14 times in the real night's code. That work is the same for every soul and belongs to no
+    collapsed internal representation. A guarded night is one with the collapse guard on, the safeguard against that. Its targets are the internal signals the core learns to predict. In the project's own measurement the first guarded night raised the spread (variance) of those targets about 80 times in the experimental run, and 4 to 14 times in the real night's code. That work is the same for every soul and belongs to no
     history, so it is to be done once.</p>
     <p>The seed soul is specified to hold no person and to be no individual. Birth is a checked
     copy under a new lineage. Social play and the sense that an act has an effect are left to
@@ -345,8 +344,7 @@ flowchart LR
     <ul>
       <li><strong>Stage gates.</strong> A stage passes on two consecutive passing
       readings.</li>
-      <li><strong>Milestone roles.</strong> A gating milestone must show the human direction
-      against matched controls in at least eight pairs of ten. A late window milestone raises a
+      <li><strong>Milestone roles.</strong> A gating milestone is one the stage cannot pass without. It must show the human direction against matched controls in at least eight pairs of ten. That means each test is paired with a similar comparison case, and the result goes the same way as it does in people. A late window milestone raises a
       review, never a retrain. Descriptive milestones never gate.</li>
       <li><strong>Levels by domain.</strong> The examiner reports a level for each domain with
       its interval, on a scale located against human developmental references. Domains may be
@@ -361,8 +359,7 @@ flowchart LR
     allowed to start. Ten gates precede the first real run and six precede promotion of a
     core.</p>
     <p>The record of those gates shows where the project stands. Four things are not built: the
-    seed soul, the scaling sweep, layers in the core and the layered night. Four are partial:
-    the corpus, the host check, the whole night on the real core and the reflex night at a full
+    seed soul, the scaling sweep, layers in the core and the layered night, which trains and checks each identity layer separately. Four are partial: the corpus, the host check (whether the planned larger sizes fit the computer's memory and the length of a night), the whole night on the real core and the reflex night at a full
     day's size. The full dry run of stages 0 to 2 on the real core has not been run.</p>
 
     <h2>8. What is built and what is not</h2>

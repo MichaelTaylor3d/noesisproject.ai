@@ -114,7 +114,7 @@
         <tr><td>Focus</td><td>where attention went</td><td>forever</td></tr>
         <tr><td>Thoughts</td><td>each conscious thought: its prompt, its form, the address of the saved global workspace, its words</td><td>forever (the global workspace as it was assembled for 30 nights)</td></tr>
         <tr><td>Acts</td><td>what was done and what came of it</td><td>forever</td></tr>
-        <tr><td>Media features</td><td>keyframes and audio windows as features, never raw media by default</td><td>30 nights, then keyframes at moment changes</td></tr>
+        <tr><td>Media features</td><td>keyframes (single still images) and audio windows (short stretches of sound) as features, which are numbers computed from them, never raw media by default</td><td>30 nights, then only the keyframes where one moment changes to the next</td></tr>
       </table>
     </div>
     <p>Some words in the table need a short explanation. A <em>tick</em> is one step of the mind's
@@ -134,8 +134,7 @@
     trained on, checked and sealed is described in
     <a href="day-and-night.html">the day and the night</a>. This part of the design is built, with
     three items open. They are media features from the sensing side, the address of the saved
-    global workspace, and the parts of the feeling beyond pleasure, pain and the moral
-    feeling.</p>
+    global workspace, and the parts of the feeling beyond pleasure, pain and the moral feeling, a reading of how right or wrong a moment registered.</p>
 
     <h2>Recall and forgetting</h2>
     <p>The mind's memory can fade or make mistakes, but the record underneath it never changes.
@@ -174,10 +173,8 @@
     <p><strong>What exists.</strong> The following parts are built in an in-memory store and
     covered by unit tests, which are small programs that check each piece of code. They are
     ranking by activation, the spacing rule, spreading from cues, the threshold and recall time,
-    familiarity without content, strengthening by recall, the rival penalty, the store's side of
-    suppression, the open window with its link, and versioned facts. The act of suppressing and
-    the night's pairing of an opened note are planned. So are recall cued by feeling, the encoding
-    weight, reconstruction and the night pass that turns repeated scenes into general notes. That
+    familiarity without content, strengthening by recall, the rival penalty, the store's side of suppression, the open window with its link, and versioned facts. The store's side of suppression means that a note the mind chooses not to think of becomes harder to recall, up to a cap. Versioned facts means that a changed fact is saved as a new version and the old one stays. The act of suppressing and
+    the night's pairing of an opened note are planned. So are recall cued by feeling, the encoding weight (how strongly a scene is stored, depending on things such as attention), reconstruction and the night pass that turns repeated scenes into general notes. That
     pass is to write a general note only from a pattern seen in at least three scenes on at least
     two days.</p>
 
@@ -410,7 +407,7 @@
         <tr><td>Layered training</td><td>planned</td><td>specified; all numbers are proposals</td></tr>
         <tr><td>Composition, valuing a situation from one scene, and related learning</td><td>planned</td><td>specified</td></tr>
         <tr><td>Dream cycles and window order; the dream on a copy; no dream content in training</td><td>built</td><td>tested code; the dream itself runs on the experimental core, the first small test build of the soul</td></tr>
-        <tr><td>REM replay, perturbed replay, shares of the starting material, the dream record</td><td>partial</td><td>the calmer input and the denoising window (the window for perturbed replay) exist; the starting material draws from the day's residues only; the signed night scene is not yet written</td></tr>
+        <tr><td>REM replay, perturbed replay, shares of the starting material, the dream record</td><td>partial</td><td>the calmer input and the denoising window (the window for perturbed replay) exist; the starting material draws from the day's residues only; the dream's own signed record, kept as a scene of the night, is not yet written</td></tr>
         <tr><td>Held-dream rule and faster fading</td><td>partial</td><td>the 10-minute rule and the steeper fading exist; keeping a dream by early use is planned</td></tr>
         <tr><td>Nightmare awakening</td><td>partial</td><td>awakening, no repeat, no clamp; the health marker and rescripting are planned</td></tr>
         <tr><td>Dream battery</td><td>partial</td><td>the reader and the counts-only report exist; no results</td></tr>
