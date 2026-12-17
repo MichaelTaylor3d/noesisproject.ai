@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L6XX0BSN6Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L6XX0BSN6Z');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A save that survives a crash | Noesis Project Journal</title>
+<meta name="description" content="In Noesis the mind learns only at night. This entry explains how each night&#x27;s new version is saved so that a crash or a power cut leaves the whole old version or the whole new one, and never half of each.">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://noesisproject.ai/blog/2026-12-17-a-save-that-survives-a-crash.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="noesisproject.ai">
+<meta property="og:url" content="https://noesisproject.ai/blog/2026-12-17-a-save-that-survives-a-crash.html">
+<meta property="og:title" content="A save that survives a crash | Noesis Project Journal">
+<meta property="og:description" content="In Noesis the mind learns only at night. This entry explains how each night&#x27;s new version is saved so that a crash or a power cut leaves the whole old version or the whole new one, and never half of each.">
+<meta property="og:image" content="https://noesisproject.ai/og.png">
+<meta property="og:image:secure_url" content="https://noesisproject.ai/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Noesis research project banner: building a mind from one blueprint of what is known about minds">
+<meta name="author" content="Michael Taylor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A save that survives a crash | Noesis Project Journal">
+<meta name="twitter:description" content="In Noesis the mind learns only at night. This entry explains how each night&#x27;s new version is saved so that a crash or a power cut leaves the whole old version or the whole new one, and never half of each.">
+<meta name="twitter:image" content="https://noesisproject.ai/og.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Noesis <span>Project</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Journal</a>
+      <a href="../research/index.html">Research</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap prose paper">
+    <header class="title-block">
+      <div class="entry-type">Entry type: Design Note</div>
+      <h1>A save that survives a crash</h1>
+      <p class="byline">Michael Taylor</p>
+      <p class="byline date"><time datetime="2026-12-17">17 December 2026</time> · covers 26 November</p>
+      <aside class="plain">
+        <h2>In plain words</h2>
+        <p>This is a dated journal entry, written on 17 December 2026 about work built on 26
+        November. In Noesis the mind learns only at night. After a night that passes its checks, a
+        new version of the part that learns replaces the old one. This entry explains how that new
+        version is saved, so that a crash or a power cut can never leave half a mind on the disk.</p>
+        <p>The short version: the new save is written beside the old one, opened and checked, and
+        only then swapped in. After a crash at any moment, a restart finds the whole old version or
+        the whole new one. Fifteen named tests hold this in place.</p>
+        <p>Any word you do not know is in the <a href="../research/glossary.html">glossary</a>.</p>
+      </aside>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>On 26 November 2026 the project built the save that follows every accepted night. It
+        has three steps: write the new files beside the old ones, open them the way a restart
+        would, then swap them in. At every start, one rule decides what a folder left by a crash
+        means. Fifteen tests cover it. They include a crash planted at each step, a night that was
+        refused, and the program being killed between the save and the waking. The requirement is recorded as
+        proven.</p>
+      </div>
+    </header>
+
+    <h2>Why this save matters</h2>
+    <p>The soul core is the small model at the center of the mind. It does not change while the
+    mind is awake. At night a copy of it trains on the day. If the copy passes its checks, the
+    night is accepted and the copy becomes the version that wakes up. The
+    <a href="../research/day-and-night.html">day and night page</a> describes the whole cycle.</p>
+    <p>That makes one moment each night unusually important: the moment the new version is
+    written to disk. A seal is the project's word for this save. It holds the soul core and its
+    reflex core, with a signature that shows if a file was changed afterwards. If the power fails
+    halfway through a careless save, the old version is gone and the new one is incomplete.</p>
+    <p>This is a common weakness in software. One study examined eleven widely used systems,
+    databases and version control among them, and found 60 ways a crash could damage what they
+    had saved.<sup class="ref"><a href="#ref-1" id="cite-1">[1]</a></sup> A mind that is meant to
+    live for a long time cannot carry that risk every night.</p>
+
+    <h2>Three steps: write beside, open, swap</h2>
+    <ol>
+      <li><strong>Write beside.</strong> The new version is written next to the old one under a
+      temporary name. First comes the model file, then the manifest. The manifest is a short
+      signed file that says what the save contains. Both are forced onto the disk before anything
+      else happens. The old seal is not touched.</li>
+      <li><strong>Open.</strong> The new files are opened through the same code a restart uses.
+      If they do not open, they are thrown away and the old seal stays exactly as it was.</li>
+      <li><strong>Swap.</strong> The new model file is renamed over the old one. That single
+      rename is the point of no return. Then the manifest is renamed too.</li>
+    </ol>
+    <p>One detail follows from step 2. The mind does not wake as the copy that was in memory. It
+    wakes as the copy that was just read back from the disk. So the version that lives the next
+    day is always one that has been proven to load.</p>
+
+    <h2>One rule after a crash</h2>
+    <p>A crash can leave temporary files behind. Every time the mind starts, the folder is put in
+    order before anything is loaded. One rule does it: <strong>a leftover model file means the
+    swap did not happen, and a leftover manifest alone means it did.</strong></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>What the folder holds</th><th>What it means</th><th>The mind wakes as</th></tr>
+        <tr><td>Only the seal</td><td>Nothing was interrupted</td><td>The version that is there</td></tr>
+        <tr><td>A leftover model file, whole or cut short</td><td>The crash came before the
+        swap</td><td>The old version. The leftovers are removed.</td></tr>
+        <tr><td>A leftover manifest and nothing else</td><td>The crash came between the two
+        renames</td><td>The new version. The second rename is finished.</td></tr>
+      </table>
+    </div>
+    <p>There is no fourth row where the software guesses. If a leftover manifest does not open the
+    model file beside it, the start is refused, nothing in the folder is changed, and the operator
+    is left to look at it. A wrong guess here would mean waking a different mind.</p>
+
+    <h2>What the tests check</h2>
+    <p>Fifteen named tests hold the behavior in place. In plain words, they show that:</p>
+    <ul>
+      <li>a crash planted between the two writes opens as the old version;</li>
+      <li>a crash planted after the swap opens as the new version;</li>
+      <li>a crash planted in the middle of cleaning up still opens as the old version;</li>
+      <li>a new save that does not open never takes the old one's place;</li>
+      <li>a night that was refused leaves every byte of the seal unchanged;</li>
+      <li>if the program is killed between the save and the waking, the restart wakes the new version;</li>
+      <li>a save that fails keeps the mind asleep, and it is tried again once a minute until it
+      holds.</li>
+    </ul>
+    <p>The rest cover the edges: a clean or empty folder is left alone, a folder left mid-save
+    wakes in order, an accepted night is saved and a restart then lives it, the mind's state is
+    kept when it falls asleep and when it wakes, and a stop during sleep still saves it.</p>
+
+    <h2>Two choices behind the design</h2>
+    <p><strong>Only one part may save.</strong> The seal is written by the part that runs the
+    night and by nothing else. A test reads the source code and fails if any other file calls the
+    save. This follows from the project's rule that the soul core never changes while the mind is
+    awake.</p>
+    <p><strong>A failed save does not wake the mind.</strong> If the save cannot be completed,
+    the mind stays asleep and the save is retried once a minute. It never starts a day on a
+    version that is not safely on the disk.</p>
+
+    <h2>What this does not cover</h2>
+    <p>The crashes in these tests are planted. Each test arranges the files the way a crash at
+    that step would leave them and then starts the mind. No test cuts real power.</p>
+    <p>On Windows one safety step, forcing the folder itself onto the disk after a rename, is not
+    available and is skipped. The mind's living host is a container, where that step runs.</p>
+    <p>The save is one piece of a larger whole. The full system has not yet lived its first
+    complete day and night.</p>
+
+    <section class="references">
+      <h2>Notes and references</h2>
+      <ol>
+        <li id="ref-1">Pillai, T. S., Chidambaram, V., Alagappan, R., Al-Kiswany, S., Arpaci-Dusseau, A. C., &amp; Arpaci-Dusseau, R. H. (2014). All file systems are not created equal: on the complexity of crafting crash-consistent applications. <em>11th USENIX Symposium on Operating Systems Design and Implementation (OSDI 14)</em>, 433&ndash;448. <a href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">usenix.org</a>. Only the abstract was read. <a href="#cite-1" aria-label="back to text">&#8617;</a></li>
+      </ol>
+    </section>
+
+    <nav class="post-nav">
+      <a href="2026-12-15-the-night-fix-built-and-tested.html">Previous: The night that trained nothing, fixed and tested</a>
+      <a href="index.html">All journal entries</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Noesis Project</div>
+</footer>
+</body>
+</html>
